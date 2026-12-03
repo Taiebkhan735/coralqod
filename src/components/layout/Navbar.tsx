@@ -38,12 +38,12 @@ export function Navbar() {
           aria-label="CoralQod Home"
         >
           <CoralqodLogo markClassName="h-7 w-auto transition-transform group-hover:scale-105" textClassName="text-lg" />
-          <span className="hidden font-mono text-xs tracking-wider text-muted lg:inline">
-            / APP FARM
+          <span className="hidden whitespace-nowrap font-mono text-xs tracking-wider text-muted lg:inline">
+            / SOFTWARE SOLUTIONS
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main Navigation">
+        <nav className="hidden items-center gap-0.5 md:flex xl:gap-1" aria-label="Main Navigation">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (
@@ -51,7 +51,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onMouseEnter={() => playTone(480, 0.05)}
-                className={`group flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                className={`group flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-3.5 ${
                   active ? 'bg-surface-2 text-primary' : 'text-muted hover:text-fg'
                 }`}
               >

@@ -64,7 +64,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 font-mono text-xs uppercase tracking-wider text-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} CORALQOD APPLICATION FARM. ALL RIGHTS RESERVED.</p>
+          <p>© {new Date().getFullYear()} CORALQOD SOFTWARE SOLUTIONS. ALL RIGHTS RESERVED.</p>
           <p>STRIPE SECURED · INSTANT KEYS · 14-DAY GUARANTEE</p>
         </div>
       </div>

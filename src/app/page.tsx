@@ -27,7 +27,7 @@ export default function HomePage() {
 
         {/* Top Editorial Metadata Strip */}
         <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-4 pt-8 font-mono text-xs uppercase tracking-widest text-muted sm:px-6 lg:px-8">
-          <span>[ EST. 2026 · DIGITAL APPLICATION FARM ]</span>
+          <span>[ EST. 2026 · SOFTWARE SOLUTIONS ]</span>
           <span className="hidden sm:inline">DIRECT WEB STOREFRONT · 0% MIDDLEMEN</span>
         </div>
 

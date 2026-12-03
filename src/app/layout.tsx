@@ -34,9 +34,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Coralqod — Digital Application Farm & Direct Software Studio',
+  title: 'CoralQod — Software Solutions & Direct Software Studio',
   description:
-    'Coralqod is an experimental application farm crafting fast, local-first software products sold directly through the web.',
+    'CoralQod Software Solutions crafts fast, local-first software products sold directly through the web.',
   path: '/',
 });
 
