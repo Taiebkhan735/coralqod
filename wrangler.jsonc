@@ -8,10 +8,14 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "routes": [
+    { "pattern": "coralqod.com", "custom_domain": true },
+    { "pattern": "www.coralqod.com", "custom_domain": true }
+  ],
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://coralqod.taiebkhan735.workers.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://coralqod.com",
     "NEXT_PUBLIC_BRAND_NAME": "Coralqod",
-    "NEXTAUTH_URL": "https://coralqod.taiebkhan735.workers.dev",
+    "NEXTAUTH_URL": "https://coralqod.com",
     "EMAIL_FROM": "Coralqod Harvest <harvest@coralqod.com>",
     "NEXT_PUBLIC_PLAUSIBLE_DOMAIN": "coralqod.com"
   }
