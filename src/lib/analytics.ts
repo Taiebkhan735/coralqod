@@ -19,7 +19,7 @@ export function trackEvent(name: AnalyticsEventName, props?: Record<string, stri
     window.plausible?.(name, { props });
     window.gtag?.('event', name, props);
     if (process.env.NODE_ENV === 'development') {
-      console.debug('[Coralqod Analytics]', name, props ?? {});
+      console.debug('[CoralQod Analytics]', name, props ?? {});
     }
   } catch {
     // Non-blocking telemetry
