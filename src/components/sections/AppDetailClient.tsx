@@ -148,7 +148,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <MagneticButton onClick={handleBuy}>
                   <ShoppingBag className="h-4 w-4" />
-                  <span className="font-mono text-xs uppercase tracking-widest">
+                  <span className="text-sm font-bold">
                     Harvest · {formatPrice(app.priceCents)}
                   </span>
                 </MagneticButton>

@@ -117,15 +117,15 @@ export function HeroSeedScene() {
     <div ref={containerRef} className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* Decorative WebGL, Grid & Aurora Backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="editorial-grid absolute inset-0 opacity-45" />
+        <div className="editorial-grid absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_85%_80%_at_55%_45%,black_35%,transparent_100%)]" />
 
         {/* GPU-friendly atmospheric aurora wash */}
         <div className="absolute -left-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-primary/10 blur-[80px] will-change-transform" />
-        <div className="absolute right-[-8%] top-[18%] h-[26rem] w-[26rem] rounded-full bg-secondary/12 blur-[80px] will-change-transform" />
+        <div className="absolute right-[-6%] top-[16%] h-[28rem] w-[28rem] rounded-full bg-secondary/12 blur-[90px] will-change-transform" />
 
         {/* Custom GLSL WebGL Seed Core (idle-mounted, auto-paused offscreen) */}
         {!reduced && mountCanvas && (
-          <div className="absolute inset-0 opacity-90">
+          <div className="absolute inset-0 opacity-95">
             <HeroSeedCanvas mouseRef={mouseRef} active={inView} />
           </div>
         )}
@@ -167,9 +167,9 @@ export function HeroSeedScene() {
               onMouseLeave={() => setActiveSlug((prev) => (prev === node.app.slug ? null : prev))}
               data-cursor="view"
               data-cursor-label="OPEN"
-              className={`pointer-events-auto glass-panel group absolute ${node.position} z-20 w-[285px] xl:w-[310px] rounded-2xl border transition-colors duration-200 will-change-transform ${
+              className={`pointer-events-auto glass-panel group absolute ${node.position} z-20 w-[285px] xl:w-[310px] rounded-2xl border shadow-[0_8px_28px_rgba(12,12,16,0.06)] transition-colors duration-200 will-change-transform ${
                 isHovered
-                  ? 'border-primary/80 shadow-[0_14px_40px_rgba(0,0,0,0.35)]'
+                  ? 'border-primary/80 shadow-[0_14px_40px_rgba(0,0,0,0.22)]'
                   : 'border-border hover:border-primary/50'
               }`}
               style={

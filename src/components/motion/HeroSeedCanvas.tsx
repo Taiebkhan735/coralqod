@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -8,44 +8,114 @@ const VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform vec2 uMouse;
   varying vec3 vNormal;
-  varying vec3 vPosition;
+  varying vec3 vWorldPos;
+  varying vec3 vViewDir;
   varying float vWave;
 
+  float organicDisplacement(vec3 p, float t) {
+    float n1 = sin(p.x * 2.1 + t * 0.9) * cos(p.y * 2.1 + t * 0.7) * sin(p.z * 2.0 + t * 0.6);
+    float n2 = sin(p.x * 3.7 - t * 0.6 + 1.4) * sin(p.y * 3.3 + t * 0.8) * 0.35;
+    return (n1 + n2) * 0.14;
+  }
+
+  vec3 displacePoint(vec3 p, vec3 n, float t, vec2 mouse) {
+    float d = organicDisplacement(p, t);
+    vec3 outPos = p + n * d;
+    outPos.x += mouse.x * 0.08;
+    outPos.y += mouse.y * 0.08;
+    return outPos;
+  }
+
   void main() {
-    vNormal = normalize(normalMatrix * normal);
-    float wave = sin(position.x * 2.4 + uTime * 1.2)
-               * cos(position.y * 2.4 + uTime * 0.9)
-               * sin(position.z * 2.2 + uTime * 0.7);
+    float wave = organicDisplacement(position, uTime);
     vWave = wave;
-    vec3 displaced = position + normal * (wave * 0.22);
-    displaced.x += uMouse.x * 0.1;
-    displaced.y += uMouse.y * 0.1;
-    vPosition = displaced;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+
+    // Recompute smooth normal via tangent-space finite differences
+    vec3 up = abs(normal.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+    vec3 tangent = normalize(cross(up, normal));
+    vec3 bitangent = normalize(cross(normal, tangent));
+
+    float eps = 0.015;
+    vec3 p0 = displacePoint(position, normal, uTime, uMouse);
+    vec3 p1 = displacePoint(position + tangent * eps, normalize(position + tangent * eps), uTime, uMouse);
+    vec3 p2 = displacePoint(position + bitangent * eps, normalize(position + bitangent * eps), uTime, uMouse);
+
+    vec3 displacedNormal = normalize(cross(p1 - p0, p2 - p0));
+    if (dot(displacedNormal, normal) < 0.0) {
+      displacedNormal = -displacedNormal;
+    }
+
+    vNormal = normalize(normalMatrix * displacedNormal);
+    vec4 mvPos = modelViewMatrix * vec4(p0, 1.0);
+    vWorldPos = p0;
+    vViewDir = normalize(-mvPos.xyz);
+
+    gl_Position = projectionMatrix * mvPos;
   }
 `;
 
 const FRAGMENT_SHADER = /* glsl */ `
   uniform float uTime;
   varying vec3 vNormal;
-  varying vec3 vPosition;
+  varying vec3 vWorldPos;
+  varying vec3 vViewDir;
   varying float vWave;
 
   void main() {
-    vec3 viewDir = normalize(vec3(0.0, 0.0, 1.0));
-    float fresnel = pow(1.0 - max(dot(vNormal, viewDir), 0.0), 2.4);
+    vec3 N = normalize(vNormal);
+    vec3 V = normalize(vViewDir);
 
+    float ndotv = clamp(dot(N, V), 0.0, 1.0);
+    float fresnel = pow(1.0 - ndotv, 2.2);
+
+    // Key light + soft fill light for sculptural depth in both light & dark themes
+    vec3 keyDir = normalize(vec3(0.65, 0.8, 0.95));
+    vec3 fillDir = normalize(vec3(-0.7, -0.4, 0.6));
+    float diffuse = max(dot(N, keyDir), 0.0) * 0.65 + max(dot(N, fillDir), 0.0) * 0.25 + 0.35;
+
+    vec3 halfVec = normalize(keyDir + V);
+    float spec = pow(max(dot(N, halfVec), 0.0), 36.0) * 0.45;
+
+    // Luminous organic-tech palette (mint, seafoam, soft iris, warm coral rim)
     vec3 mint = vec3(0.063, 0.96, 0.627);
-    vec3 lavender = vec3(0.714, 0.651, 1.0);
-    vec3 coral = vec3(1.0, 0.369, 0.302);
+    vec3 seafoam = vec3(0.18, 0.83, 0.75);
+    vec3 iris = vec3(0.56, 0.48, 0.96);
+    vec3 coral = vec3(1.0, 0.42, 0.34);
 
-    vec3 base = mix(lavender * 0.35, mint, clamp(vWave * 1.6 + 0.5, 0.0, 1.0));
-    vec3 rim = mix(mint, coral, 0.5 + 0.5 * sin(uTime * 0.7 + vPosition.y * 2.0));
-    vec3 finalColor = mix(base, rim, fresnel * 0.88);
+    float blend = clamp(vWave * 3.2 + 0.5 + 0.15 * sin(vWorldPos.y * 1.8 + uTime * 0.5), 0.0, 1.0);
+    vec3 coreColor = mix(iris * 0.85, seafoam, smoothstep(0.15, 0.75, blend));
+    coreColor = mix(coreColor, mint, smoothstep(0.55, 1.0, blend));
 
-    gl_FragColor = vec4(finalColor, 0.78);
+    vec3 rimColor = mix(mint, coral, 0.45 + 0.45 * sin(uTime * 0.6 + vWorldPos.y * 2.2 - vWorldPos.x));
+    vec3 shaded = coreColor * diffuse + vec3(spec);
+    vec3 finalColor = mix(shaded, rimColor, fresnel * 0.75);
+
+    // Smooth edge alpha so silhouette blends cleanly without harsh pixels
+    float edgeAlpha = mix(0.84, 0.96, fresnel);
+    gl_FragColor = vec4(finalColor, edgeAlpha);
   }
 `;
+
+function createParticleTexture(): THREE.CanvasTexture {
+  const size = 64;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    const half = size / 2;
+    const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.85)');
+    grad.addColorStop(0.7, 'rgba(255, 255, 255, 0.25)');
+    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
+}
 
 function LiquidCrystalSeed({
   mouseRef,
@@ -64,21 +134,29 @@ function LiquidCrystalSeed({
     []
   );
 
+  const particleMap = useMemo(() => createParticleTexture(), []);
+
+  useEffect(() => {
+    return () => {
+      particleMap.dispose();
+    };
+  }, [particleMap]);
+
   const { positions, colors } = useMemo(() => {
-    const count = 180;
+    const count = 140;
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
 
     const c1 = new THREE.Color('#10F5A0');
-    const c2 = new THREE.Color('#B6A6FF');
+    const c2 = new THREE.Color('#8E7BFF');
     const c3 = new THREE.Color('#FF5E4D');
 
     for (let i = 0; i < count; i++) {
       const t = i / count;
       const angle = t * Math.PI * 14;
-      const radius = 1.9 + Math.sin(t * Math.PI * 3) * 1.45 + (i % 6) * 0.22;
+      const radius = 1.85 + Math.sin(t * Math.PI * 3) * 1.25 + (i % 5) * 0.22;
       pos[i * 3] = Math.cos(angle) * radius;
-      pos[i * 3 + 1] = (t - 0.5) * 4.4 + Math.cos(angle * 2) * 0.2;
+      pos[i * 3 + 1] = (t - 0.5) * 4.0 + Math.cos(angle * 2) * 0.2;
       pos[i * 3 + 2] = Math.sin(angle) * radius * 0.65;
 
       const palette = i % 5 === 0 ? c3 : i % 2 === 0 ? c1 : c2;
@@ -98,32 +176,32 @@ function LiquidCrystalSeed({
     );
 
     if (coreRef.current) {
-      coreRef.current.rotation.y += delta * 0.22;
+      coreRef.current.rotation.y += delta * 0.18;
       coreRef.current.rotation.x = THREE.MathUtils.lerp(
         coreRef.current.rotation.x,
-        mouseRef.current.y * 0.35,
+        mouseRef.current.y * 0.28,
         0.04
       );
     }
 
     if (pointsRef.current) {
-      pointsRef.current.rotation.y -= delta * 0.06;
+      pointsRef.current.rotation.y -= delta * 0.05;
     }
 
     if (ringsRef.current) {
-      ringsRef.current.rotation.y = t * 0.08;
+      ringsRef.current.rotation.y = t * 0.07;
       ringsRef.current.position.x = THREE.MathUtils.lerp(
         ringsRef.current.position.x,
-        mouseRef.current.x * 0.35,
+        mouseRef.current.x * 0.28,
         0.05
       );
     }
   });
 
   return (
-    <group position={[1.45, 0, 0]}>
+    <group position={[1.65, 0.04, 0]}>
       <mesh ref={coreRef}>
-        <icosahedronGeometry args={[1.18, 6]} />
+        <sphereGeometry args={[1.15, 128, 128]} />
         <shaderMaterial
           vertexShader={VERTEX_SHADER}
           fragmentShader={FRAGMENT_SHADER}
@@ -148,10 +226,12 @@ function LiquidCrystalSeed({
           />
         </bufferGeometry>
         <pointsMaterial
-          size={0.052}
+          size={0.11}
+          map={particleMap}
           vertexColors
           transparent
-          opacity={0.78}
+          opacity={0.85}
+          alphaTest={0.01}
           sizeAttenuation
           depthWrite={false}
         />
@@ -159,12 +239,16 @@ function LiquidCrystalSeed({
 
       <group ref={ringsRef}>
         <mesh rotation={[Math.PI / 3, 0.25, 0]}>
-          <torusGeometry args={[2.15, 0.008, 12, 64]} />
-          <meshBasicMaterial color="#10F5A0" transparent opacity={0.28} />
+          <torusGeometry args={[1.72, 0.005, 16, 160]} />
+          <meshBasicMaterial color="#059669" transparent opacity={0.28} />
+        </mesh>
+        <mesh rotation={[Math.PI / 2.6, -0.3, 0.15]}>
+          <torusGeometry args={[2.18, 0.008, 16, 160]} />
+          <meshBasicMaterial color="#10F5A0" transparent opacity={0.32} />
         </mesh>
         <mesh rotation={[-Math.PI / 4, 0.45, 0.2]}>
-          <torusGeometry args={[2.7, 0.007, 12, 64]} />
-          <meshBasicMaterial color="#B6A6FF" transparent opacity={0.22} />
+          <torusGeometry args={[2.68, 0.007, 16, 160]} />
+          <meshBasicMaterial color="#8E7BFF" transparent opacity={0.26} />
         </mesh>
       </group>
     </group>
@@ -181,9 +265,14 @@ export default function HeroSeedCanvas({
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, 1.25]}
-      camera={{ position: [0, 0, 6.2], fov: 46 }}
-      gl={{ antialias: false, alpha: true, powerPreference: 'high-performance' }}
+      dpr={[1, 2]}
+      camera={{ position: [0, 0, 6.2], fov: 45 }}
+      gl={{
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+        toneMapping: THREE.ACESFilmicToneMapping,
+      }}
       className="h-full w-full"
     >
       <LiquidCrystalSeed mouseRef={mouseRef} />
