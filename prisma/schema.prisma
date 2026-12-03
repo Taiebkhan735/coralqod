@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  REFUNDED
+  FAILED
+}
+
+enum PricingModel {
+  ONE_TIME
+  SUBSCRIPTION
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  passwordHash  String?
+  role          Role      @default(USER)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  orders        Order[]
+  licenses      License[]
+  reviews       Review[]
+}
+
+model AppProduct {
+  id              String       @id @default(cuid())
+  slug            String       @unique
+  name            String
+  tagline         String
+  description     String
+  longDescription String
+  category        String
+  platforms       String[]
+  priceCents      Int
+  yearlyPriceCents Int?
+  pricingModel    PricingModel @default(ONE_TIME)
+  featured        Boolean      @default(false)
+  published       Boolean      @default(true)
+  popularityScore Int          @default(80)
+  rating          Float        @default(4.9)
+  reviewCount     Int          @default(0)
+  badge           String?
+  accentColor     String       @default("#10F5A0")
+  heroImage       String?
+  screenshots     String[]
+  features        Json
+  requirements    Json
+  faqs            Json
+  demoUrl         String?
+  latestVersion   String       @default("1.0.0")
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  releases        Release[]
+  reviews         Review[]
+  orderItems      OrderItem[]
+  licenses        License[]
+}
+
+model Release {
+  id          String     @id @default(cuid())
+  appId       String
+  app         AppProduct @relation(fields: [appId], references: [id], onDelete: Cascade)
+  version     String
+  notes       String
+  downloadKey String
+  fileSizeMb  Float      @default(42.5)
+  releasedAt  DateTime   @default(now())
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  userId          String?
+  user            User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerEmail   String
+  customerName    String?
+  stripeSessionId String?     @unique
+  gateway         String      @default("stripe")
+  status          OrderStatus @default(PENDING)
+  subtotalCents   Int
+  discountCents   Int         @default(0)
+  totalCents      Int
+  couponCode      String?
+  invoiceNumber   String      @unique
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+  licenses        License[]
+}
+
+model OrderItem {
+  id         String     @id @default(cuid())
+  orderId    String
+  order      Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  appId      String
+  app        AppProduct @relation(fields: [appId], references: [id], onDelete: Restrict)
+  tier       String     @default("standard")
+  quantity   Int        @default(1)
+  priceCents Int
+}
+
+model License {
+  id          String     @id @default(cuid())
+  key         String     @unique
+  appId       String
+  app         AppProduct @relation(fields: [appId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  orderId     String
+  order       Order      @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ownerEmail  String
+  maxSeats    Int        @default(2)
+  active      Boolean    @default(true)
+  expiresAt   DateTime?
+  createdAt   DateTime   @default(now())
+}
+
+model Coupon {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  percentOff  Int
+  maxUses     Int?
+  usedCount   Int       @default(0)
+  active      Boolean   @default(true)
+  expiresAt   DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model Review {
+  id        String     @id @default(cuid())
+  appId     String
+  app       AppProduct @relation(fields: [appId], references: [id], onDelete: Cascade)
+  userId    String?
+  user      User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  author    String
+  role      String
+  rating    Int
+  comment   String
+  createdAt DateTime   @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  topic     String
+  message   String
+  createdAt DateTime @default(now())
+}

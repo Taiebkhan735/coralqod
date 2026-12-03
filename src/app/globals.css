@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  /* Unseen / BDSN / Uncommon Architectural Dark Surfaces */
+  --bg: #070709;
+  --bg-rgb: 7 7 9;
+  --surface: #0e0e13;
+  --surface-rgb: 14 14 19;
+  --surface-2: #15151d;
+  --surface-2-rgb: 21 21 29;
+  --fg: #f3f2ed;
+  --fg-rgb: 243 242 237;
+  --muted: #8b8b96;
+  --muted-rgb: 139 139 150;
+  --border: rgba(243, 242, 237, 0.11);
+
+  /* Editorial Organic-Tech Accents */
+  --primary: #10f5a0;
+  --primary-rgb: 16 245 160;
+  --primary-fg: #031a11;
+  --primary-fg-rgb: 3 26 17;
+  --secondary: #b6a6ff;
+  --secondary-rgb: 182 166 255;
+  --accent: #ff5e4d;
+  --accent-rgb: 255 94 77;
+
+  /* Glass & Mesh */
+  --glass-bg: rgba(14, 14, 19, 0.72);
+  --glass-border: rgba(243, 242, 237, 0.12);
+  --mesh-1: rgba(16, 245, 160, 0.12);
+  --mesh-2: rgba(182, 166, 255, 0.12);
+  --mesh-3: rgba(255, 94, 77, 0.09);
+
+  /* 8px Spacing Scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+
+  /* Editorial Fluid Type Scale */
+  --text-xs: clamp(0.72rem, 0.7rem + 0.14vw, 0.8rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.95rem);
+  --text-base: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
+  --text-lg: clamp(1.125rem, 1.04rem + 0.45vw, 1.35rem);
+  --text-xl: clamp(1.4rem, 1.15rem + 1vw, 2rem);
+  --text-2xl: clamp(1.85rem, 1.35rem + 2.1vw, 3.1rem);
+  --text-3xl: clamp(2.4rem, 1.65rem + 3.4vw, 4.5rem);
+  --text-hero: clamp(3rem, 1.9rem + 5.6vw, 6.75rem);
+}
+
+[data-theme='light'] {
+  /* Editorial Gallery Paper Light Theme */
+  --bg: #f4f3ef;
+  --bg-rgb: 244 243 239;
+  --surface: #ffffff;
+  --surface-rgb: 255 255 255;
+  --surface-2: #eae8e1;
+  --surface-2-rgb: 234 232 225;
+  --fg: #0c0c10;
+  --fg-rgb: 12 12 16;
+  --muted: #5a5a66;
+  --muted-rgb: 90 90 102;
+  --border: rgba(12, 12, 16, 0.12);
+
+  --primary: #059669;
+  --primary-rgb: 5 150 105;
+  --primary-fg: #ffffff;
+  --primary-fg-rgb: 255 255 255;
+  --secondary: #5b46e8;
+  --secondary-rgb: 91 70 232;
+  --accent: #e04636;
+  --accent-rgb: 224 70 54;
+
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(12, 12, 16, 0.1);
+  --mesh-1: rgba(5, 150, 105, 0.1);
+  --mesh-2: rgba(91, 70, 232, 0.1);
+  --mesh-3: rgba(224, 70, 54, 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: var(--text-base);
+    line-height: 1.55;
+    overflow-x: clip;
+    transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle Architectural Hairline Grid */
+.editorial-grid {
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.organic-mesh {
+  background-image: radial-gradient(circle at 18% 22%, var(--mesh-1), transparent 46%),
+    radial-gradient(circle at 82% 24%, var(--mesh-2), transparent 44%),
+    radial-gradient(circle at 52% 84%, var(--mesh-3), transparent 50%);
+}
+
+/* Subtle Tiled Grain Overlay (low GPU cost vs full-viewport SVG filter) */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.03;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.45) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid var(--glass-border);
+}
+
+.gradient-text {
+  background: linear-gradient(125deg, var(--fg) 0%, var(--primary) 48%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-fluid-hero {
+  font-size: var(--text-hero);
+  line-height: 0.94;
+}
+.text-fluid-3xl {
+  font-size: var(--text-3xl);
+  line-height: 1.02;
+}
+.text-fluid-2xl {
+  font-size: var(--text-2xl);
+  line-height: 1.08;
+}
+.text-fluid-xl {
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
