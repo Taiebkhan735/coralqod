@@ -10,6 +10,7 @@ interface AnimatedCounterProps {
 }
 
 export function AnimatedCounter({ target, suffix = '', prefix = '' }: AnimatedCounterProps) {
+  const decimals = Number.isInteger(target) ? 0 : 1;
   const [value, setValue] = useState(target);
   const ref = useRef<HTMLSpanElement>(null);
   const hasAnimated = useRef(false);
@@ -28,12 +29,13 @@ export function AnimatedCounter({ target, suffix = '', prefix = '' }: AnimatedCo
           hasAnimated.current = true;
           setValue(0);
           const start = performance.now();
-          const duration = 1200;
+          const duration = 900;
 
           const tick = (now: number) => {
             const progress = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - progress, 3);
-            setValue(Math.round(target * eased));
+            const next = target * eased;
+            setValue(decimals > 0 ? Number(next.toFixed(decimals)) : Math.round(next));
             if (progress < 1) {
               rafId = requestAnimationFrame(tick);
             }
@@ -50,12 +52,12 @@ export function AnimatedCounter({ target, suffix = '', prefix = '' }: AnimatedCo
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [target, reduced]);
+  }, [target, decimals, reduced]);
 
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
-      {value.toLocaleString('en-US')}
+      {decimals > 0 ? value.toFixed(decimals) : value.toLocaleString('en-US')}
       {suffix}
     </span>
   );

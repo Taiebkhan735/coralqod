@@ -82,7 +82,7 @@ export function AppCard({
               {formatPrice(app.priceCents)}
             </span>
             <span className="ml-2 font-mono text-xs uppercase tracking-wider text-muted">
-              {app.pricingModel === 'SUBSCRIPTION' ? '/ yr or mo' : 'one-time'}
+              {app.pricingModel === 'SUBSCRIPTION' ? '/ year' : 'one-time'}
             </span>
           </div>
 
@@ -100,11 +100,11 @@ export function AppCard({
                   tier: 'standard',
                 });
               }}
-              aria-label={`Add ${app.name} to basket`}
+              aria-label={`Buy ${app.name}`}
               className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-fg transition-transform hover:scale-105"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>Harvest</span>
+              <span>Buy Now</span>
             </button>
 
             <Link

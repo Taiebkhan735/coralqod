@@ -3,9 +3,9 @@ import { buildPageMetadata } from '@/lib/seo';
 import { SplitText } from '@/components/motion/SplitText';
 
 export const metadata = buildPageMetadata({
-  title: 'Journal & Field Updates — Coralqod',
+  title: 'Journal & Field Updates — CoralQod',
   description:
-    'Engineering notes, shader studies, and product releases from the Coralqod application farm.',
+    'Engineering notes, shader studies, and product releases from the CoralQod application farm.',
   path: '/blog',
 });
 

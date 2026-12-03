@@ -76,7 +76,7 @@ export const CORAL_APPS: CoralApp[] = [
     description:
       'Capture scattered links, PDFs, and raw thoughts into a living knowledge reef. Runs privately on your machine with instant semantic recall.',
     longDescription:
-      'Seedline was planted inside the Coralqod greenhouse for researchers, writers, and indie builders tired of cloud lock-in. Every note you drop behaves like a living coral node—automatically cross-pollinating with related citations, extracting action tables, and exporting crisp Markdown or pitch-ready briefs in milliseconds.',
+      'Seedline was built by CoralQod for researchers, writers, and independent developers tired of cloud lock-in. Every note connects automatically with related citations, extracts structured tables, and exports clean Markdown or pitch-ready briefs in milliseconds.',
     category: 'Productivity',
     platforms: ['macOS', 'Windows', 'Linux'],
     priceCents: 2900,
@@ -84,8 +84,8 @@ export const CORAL_APPS: CoralApp[] = [
     featured: true,
     popularityScore: 98,
     rating: 4.9,
-    reviewCount: 142,
-    badge: 'Flagship Harvest',
+    reviewCount: 42,
+    badge: 'Flagship App',
     accentColor: '#F0674A',
     secondaryColor: '#38BDF8',
     latestVersion: '2.4.1',
@@ -188,7 +188,7 @@ export const CORAL_APPS: CoralApp[] = [
     category: 'Automation',
     platforms: ['Web', 'macOS', 'Linux'],
     priceCents: 4900,
-    yearlyPriceCents: 14400,
+    yearlyPriceCents: 4900,
     pricingModel: 'SUBSCRIPTION',
     featured: true,
     popularityScore: 95,
@@ -377,7 +377,7 @@ export const CORAL_APPS: CoralApp[] = [
     popularityScore: 86,
     rating: 4.8,
     reviewCount: 54,
-    badge: 'New Sprout',
+    badge: 'New Release',
     accentColor: '#F0674A',
     secondaryColor: '#FF6B5B',
     latestVersion: '1.3.0',
@@ -491,7 +491,7 @@ export const FARM_STAGES = [
     phase: 'Plant',
     subtitle: 'Problem Discovery & Seed Prototyping',
     description:
-      'Every Coralqod application begins as a sharp, focused seed: one real workflow bottleneck observed in the wild, stripped of enterprise bloat.',
+      'Every CoralQod application begins as a sharp, focused seed: one real workflow bottleneck observed in the wild, stripped of enterprise bloat.',
     metric: '48-hour interactive prototype',
     color: '#F0674A',
   },
@@ -525,87 +525,96 @@ export const FARM_STAGES = [
 ];
 
 export const FARM_STATS = [
-  { label: 'Creators & Teams Equipped', value: 18400, suffix: '+' },
-  { label: 'License Keys Harvested', value: 42900, suffix: '+' },
-  { label: 'Median Lighthouse Score', value: 99, suffix: '/100' },
-  { label: 'Avg Checkout-to-Key', value: 2, suffix: 's' },
+  { label: 'Focused Desktop & Web Apps', value: 5, suffix: '' },
+  { label: 'Local Index Search Latency', value: 15, suffix: ' ms' },
+  { label: 'Analytics Beacon Weight', value: 1.4, suffix: ' KB' },
+  { label: 'Money-Back Guarantee', value: 14, suffix: ' Days' },
 ];
 
 export const TESTIMONIALS = [
   {
     quote:
-      'Coralqod feels like the antithesis of bloated SaaS. Every app in their ecosystem loads instantly, respects my disk, and looks breathtaking.',
+      'CoralQod feels like the antithesis of bloated SaaS. Seedline loads instantly, keeps everything on my SSD, and searches years of notes in milliseconds.',
     author: 'Devon Mercer',
     role: 'Principal Engineer, Northstar Labs',
+    company: 'Northstar Labs',
+    initials: 'DM',
   },
   {
     quote:
-      'Buying Seedline and Canopy directly from the Coralqod website took twenty seconds—key in my inbox, download verified, zero friction.',
+      'Buying Seedline and Canopy directly took twenty seconds—license key in my inbox, verified installer downloaded, zero friction.',
     author: 'Sadia Chowdhury',
     role: 'Founder, Studio Kin',
+    company: 'Studio Kin',
+    initials: 'SC',
   },
   {
     quote:
-      'Their organic-tech craftsmanship shows in every pixel. SproutFlow automated our entire release pipeline without touching three external services.',
+      'SproutFlow replaced three fragile automation tools for our release pipeline. Being able to inspect and replay webhook payloads saves hours.',
     author: 'Marcus Vance',
     role: 'CTO, Waveform Studio',
+    company: 'Waveform Studio',
+    initials: 'MV',
   },
 ];
 
 export const PRICING_TIERS = [
   {
     id: 'seedling',
-    name: 'Single Harvest',
-    description: 'Own any individual Coralqod application with lifetime offline activation.',
-    monthlyPrice: 29,
+    name: 'Single App License',
+    description: 'Buy any individual CoralQod app outright with offline activation ($24–$39 one-time, or $49/yr for SproutFlow).',
+    monthlyPrice: 24,
     yearlyPrice: 24,
-    billingLabel: 'per app · one-time or annual',
+    pricePrefix: 'From ',
+    billingLabel: 'per app · one-time license',
     highlighted: false,
     cta: 'Browse Apps',
     href: '/apps',
     features: [
       'Up to 3 personal workstations',
       'Signed macOS, Windows & Linux builds',
-      'Instant cryptographic license key',
-      '12 months of minor & patch releases',
+      'Instant license key & invoice',
+      '12 months of minor & patch updates',
       'Priority email support',
     ],
   },
   {
     id: 'greenhouse',
-    name: 'Greenhouse Pass',
-    description: 'Full access to every harvested app, beta sprout, and cloud runner.',
+    name: 'All-Apps Pass',
+    description: 'Unlock every current and upcoming CoralQod application under one subscription.',
     monthlyPrice: 19,
     yearlyPrice: 15,
-    billingLabel: 'per month · billed annually',
+    pricePrefix: '',
+    billingLabel: 'per month · billed annually ($180/yr)',
     highlighted: true,
-    badge: 'Most Popular',
-    cta: 'Start Greenhouse Pass',
+    badge: 'Best Value',
+    cta: 'Buy All-Apps Pass',
     href: '/checkout?bundle=greenhouse',
     features: [
-      'All current & upcoming Coralqod apps',
-      'SproutFlow managed edge worker quota',
+      'All 5 CoralQod applications included',
+      'SproutFlow managed worker quota',
       'Canopy 500k monthly events included',
-      'Early access to sprouting prototypes',
+      'Early access to upcoming releases',
       '5 workstation seats + sync vault',
     ],
   },
   {
     id: 'ecosystem',
-    name: 'Studio & Enterprise',
+    name: 'Team & Enterprise',
     description: 'Volume licensing, SSO/SAML, custom SLAs, and dedicated release channels.',
     monthlyPrice: 79,
     yearlyPrice: 64,
-    billingLabel: 'up to 15 seats · per month',
+    pricePrefix: '',
+    billingLabel: 'per month · up to 15 seats',
     highlighted: false,
     cta: 'Contact Sales',
     href: '/contact?topic=enterprise',
     features: [
       '15+ transferable team seats',
-      'Centralized admin license console',
-      'Custom invoice & local gateway billing',
+      'Centralized team license management',
+      'Custom invoicing & PO billing',
       'Dedicated Slack channel & SLA',
-      'Self-hosted Docker & air-gapped bundles',
+      'Self-hosted Docker & offline bundles',
     ],
   },
 ];
@@ -618,11 +627,11 @@ export const BLOG_POSTS = [
     readTime: '5 min read',
     tag: 'Philosophy',
     excerpt:
-      'Software thrives when each tool has sharp boundaries, honest pricing, and room to breathe. Inside the Coralqod cultivation model.',
+      'Software thrives when each tool has sharp boundaries, honest pricing, and room to breathe. Inside the CoralQod cultivation model.',
     content: [
       'Modern software often feels like an overgrown warehouse—dozens of features bolted onto a single login wall, charged monthly whether you open them or not.',
-      'At Coralqod, we treat applications like cultivars in a controlled reef ecosystem. Each app starts as a narrow hypothesis: can we solve one problem in under 50MB and under 16ms per frame?',
-      'When you buy through the Coralqod website, you purchase directly from the builders who wrote every shader, database migration, and keyboard shortcut—complete with verifiable checksums and instant license keys.',
+      'At CoralQod, we treat applications like cultivars in a controlled reef ecosystem. Each app starts as a narrow hypothesis: can we solve one problem in under 50MB and under 16ms per frame?',
+      'When you buy through the CoralQod website, you purchase directly from the builders who wrote every shader, database migration, and keyboard shortcut—complete with verifiable checksums and instant license keys.',
     ],
   },
   {
@@ -656,14 +665,14 @@ export const BLOG_POSTS = [
 export const GREENHOUSE_PASS_PLANS = {
   'greenhouse-monthly': {
     slug: 'greenhouse-monthly',
-    name: 'Greenhouse All-Apps Pass (Monthly)',
-    tagline: 'Complete Coralqod ecosystem license · billed monthly',
+    name: 'CoralQod All-Apps Pass (Monthly)',
+    tagline: 'Complete CoralQod software suite · billed monthly',
     priceCents: (PRICING_TIERS.find((t) => t.id === 'greenhouse')?.monthlyPrice ?? 19) * 100,
   },
   'greenhouse-yearly': {
     slug: 'greenhouse-yearly',
-    name: 'Greenhouse All-Apps Pass (Annual)',
-    tagline: 'Complete Coralqod ecosystem license · billed annually',
+    name: 'CoralQod All-Apps Pass (Annual)',
+    tagline: 'Complete CoralQod software suite · billed annually',
     priceCents: (PRICING_TIERS.find((t) => t.id === 'greenhouse')?.yearlyPrice ?? 15) * 12 * 100,
   },
 } as const;

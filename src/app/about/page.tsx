@@ -4,9 +4,9 @@ import { buildPageMetadata } from '@/lib/seo';
 import { SplitText } from '@/components/motion/SplitText';
 
 export const metadata = buildPageMetadata({
-  title: 'Studio & Philosophy — Coralqod Application Farm',
+  title: 'Studio & Philosophy — CoralQod Application Farm',
   description:
-    'Learn how Coralqod cultivates fast, local-first software applications and sells them directly through our web storefront.',
+    'Learn how CoralQod cultivates fast, local-first software applications and sells them directly through our web storefront.',
   path: '/about',
 });
 
@@ -53,7 +53,7 @@ export default function AboutPage() {
             className="mt-4 max-w-4xl font-display text-fluid-3xl font-extrabold text-fg"
           />
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
-            Coralqod began with a simple observation: great tools keep getting acquired, bloated,
+            CoralQod began with a simple observation: great tools keep getting acquired, bloated,
             and locked behind mandatory monthly bundles. We built an independent application farm
             that cultivates focused software and delivers it directly to builders.
           </p>
@@ -83,7 +83,7 @@ export default function AboutPage() {
               [ NEXT STEP ]
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">
-              Inspect the latest Coralqod harvest.
+              Inspect the latest CoralQod harvest.
             </h2>
           </div>
           <Link

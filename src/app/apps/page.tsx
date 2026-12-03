@@ -62,7 +62,7 @@ export default function CatalogPage() {
         <div className="organic-mesh pointer-events-none absolute inset-0 opacity-50" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted">
-            <span className="text-primary">[ 01 / CULTIVAR CATALOG ]</span>
+            <span className="text-primary">[ 01 / SOFTWARE CATALOG ]</span>
             <span>SHOWING {String(filtered.length).padStart(2, '0')} OF {String(CORAL_APPS.length).padStart(2, '0')} RELEASES</span>
           </div>
 
@@ -70,13 +70,13 @@ export default function CatalogPage() {
             <div className="lg:col-span-8">
               <SplitText
                 as="h1"
-                text="Harvested software, built to own."
+                text="Focused software, built to own."
                 className="font-display text-fluid-3xl font-extrabold text-fg"
               />
             </div>
             <p className="text-sm leading-relaxed text-muted lg:col-span-4">
-              Every application in the Coralqod index ships directly through this storefront with
-              instant cryptographic license keys and signed cross-platform builds.
+              Every application in the CoralQod catalog ships directly through this storefront with
+              instant license keys and signed cross-platform builds.
             </p>
           </div>
         </div>
@@ -198,7 +198,7 @@ export default function CatalogPage() {
               [ 0 MATCHES FOUND ]
             </p>
             <p className="mt-3 font-display text-2xl font-bold text-fg">
-              No cultivars match your active filters.
+              No apps match your active filters.
             </p>
             <button
               type="button"
@@ -210,7 +210,7 @@ export default function CatalogPage() {
               }}
               className="mt-6 rounded-full bg-primary px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-primary-fg"
             >
-              Reset Index
+              Reset Filters
             </button>
           </div>
         )}
@@ -219,10 +219,10 @@ export default function CatalogPage() {
         <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-border bg-surface p-8 sm:p-10">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-secondary">
-              [ ALL-ACCESS ECOSYSTEM ]
+              [ ALL-ACCESS SUITE ]
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-fg sm:text-3xl">
-              Unlock every Coralqod release with Greenhouse Pass.
+              Unlock every CoralQod app with the All-Apps Pass.
             </h2>
           </div>
           <Link

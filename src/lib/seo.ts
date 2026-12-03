@@ -22,7 +22,7 @@ export function buildPageMetadata({
       title,
       description,
       url,
-      siteName: 'Coralqod',
+      siteName: 'CoralQod',
       type: 'website',
     },
     twitter: {
@@ -37,10 +37,10 @@ export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Coralqod',
+    name: 'CoralQod',
     url: SITE_URL,
     description:
-      'Coralqod is an organic-tech application farm cultivating fast, local-first software applications sold directly through the web.',
+      'CoralQod is an organic-tech application farm cultivating fast, local-first software applications sold directly through the web.',
   };
 }
 

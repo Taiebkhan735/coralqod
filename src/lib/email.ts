@@ -12,8 +12,8 @@ export interface OrderConfirmationPayload {
  */
 export async function sendOrderConfirmationEmail(payload: OrderConfirmationPayload) {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM || 'Coralqod Harvest <harvest@coralqod.com>';
-  const subject = `Your Coralqod Harvest is Ready — Invoice ${payload.invoiceNumber}`;
+  const from = process.env.EMAIL_FROM || 'CoralQod Harvest <harvest@coralqod.com>';
+  const subject = `Your CoralQod Harvest is Ready — Invoice ${payload.invoiceNumber}`;
 
   const licenseRows = payload.items
     .map(
@@ -39,7 +39,7 @@ export async function sendOrderConfirmationEmail(payload: OrderConfirmationPaylo
   </div>`;
 
   if (!apiKey) {
-    console.info('[Coralqod Email Preview]', { to: payload.to, subject, items: payload.items.length });
+    console.info('[CoralQod Email Preview]', { to: payload.to, subject, items: payload.items.length });
     return { delivered: false, preview: true };
   }
 

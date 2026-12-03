@@ -149,7 +149,8 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
                 <MagneticButton onClick={handleBuy}>
                   <ShoppingBag className="h-4 w-4" />
                   <span className="text-sm font-bold">
-                    Harvest · {formatPrice(app.priceCents)}
+                    Buy · {formatPrice(app.priceCents)}
+                    {app.pricingModel === 'SUBSCRIPTION' ? '/yr' : ''}
                   </span>
                 </MagneticButton>
 
@@ -163,7 +164,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
                   className="glass-panel inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-xs font-semibold uppercase tracking-widest text-fg transition-colors hover:border-primary/50"
                 >
                   <Play className="h-3.5 w-3.5 text-primary" />
-                  <span>Live Sandbox</span>
+                  <span>Interactive Demo</span>
                 </button>
               </div>
 
@@ -370,8 +371,8 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
         </div>
       </section>
 
-      {/* Sticky Studio Purchase Bar */}
-      <div className="fixed bottom-14 left-1/2 z-40 w-[94%] max-w-3xl -translate-x-1/2 md:bottom-16">
+      {/* Sticky Purchase Bar */}
+      <div className="fixed bottom-4 left-1/2 z-40 w-[94%] max-w-3xl -translate-x-1/2">
         <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-full px-5 py-3 shadow-2xl">
           <div className="flex items-center gap-3">
             <span

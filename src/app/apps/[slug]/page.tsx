@@ -11,10 +11,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const app = getAppBySlug(params.slug);
   if (!app) {
-    return buildPageMetadata({ title: 'App Not Found — Coralqod', description: 'Application not found.' });
+    return buildPageMetadata({ title: 'App Not Found — CoralQod', description: 'Application not found.' });
   }
   return buildPageMetadata({
-    title: `${app.name} — ${app.tagline} | Coralqod`,
+    title: `${app.name} — ${app.tagline} | CoralQod`,
     description: app.description,
     path: `/apps/${app.slug}`,
   });

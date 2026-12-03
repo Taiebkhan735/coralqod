@@ -22,7 +22,7 @@ export function NewsletterBox() {
       const data = await res.json();
       if (res.ok) {
         setStatus('done');
-        setMessage(data.message || 'You are on the Coralqod Harvest Dispatch.');
+        setMessage(data.message || 'You are on the CoralQod Harvest Dispatch.');
         setEmail('');
         trackEvent('newsletter_signup', { source: 'footer_cta' });
       } else {
@@ -78,7 +78,7 @@ export function NewsletterBox() {
                   disabled={status === 'loading'}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-fg transition-transform hover:scale-[1.02] disabled:opacity-60"
                 >
-                  <span>{status === 'loading' ? 'Planting...' : 'Join Dispatch'}</span>
+                  <span>{status === 'loading' ? 'Subscribing...' : 'Subscribe'}</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </form>

@@ -8,7 +8,6 @@ import { SoundProvider } from '@/components/providers/SoundProvider';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CartDrawer } from '@/components/layout/CartDrawer';
-import { StudioHud } from '@/components/layout/StudioHud';
 import { CustomCursor } from '@/components/motion/CustomCursor';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { buildPageMetadata, organizationJsonLd } from '@/lib/seo';
@@ -64,7 +63,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   </main>
                   <Footer />
                 </div>
-                <StudioHud />
                 <CartDrawer />
               </CartProvider>
             </MotionProvider>

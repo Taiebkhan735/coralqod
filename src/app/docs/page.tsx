@@ -4,9 +4,9 @@ import { buildPageMetadata } from '@/lib/seo';
 import { SplitText } from '@/components/motion/SplitText';
 
 export const metadata = buildPageMetadata({
-  title: 'Documentation & Support — Coralqod',
+  title: 'Documentation & Support — CoralQod',
   description:
-    'License activation, CLI workflows, checksum verification, and support guides for Coralqod apps.',
+    'License activation, CLI workflows, checksum verification, and support guides for CoralQod apps.',
   path: '/docs',
 });
 
@@ -85,7 +85,7 @@ export default function DocsPage() {
           <div>
             <h2 className="font-display text-xl font-bold text-fg">Need direct engineering help?</h2>
             <p className="mt-1 text-sm text-muted">
-              Real Coralqod builders answer every support request.
+              Real CoralQod builders answer every support request.
             </p>
           </div>
           <Link

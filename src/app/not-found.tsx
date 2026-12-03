@@ -29,7 +29,7 @@ export default function NotFoundPage() {
           This seed hasn&apos;t sprouted yet.
         </h1>
         <p className="mt-3 text-sm text-muted">
-          The route you requested drifted outside the Coralqod reef. Return to the main showcase
+          The route you requested drifted outside the CoralQod reef. Return to the main showcase
           or browse harvested applications.
         </p>
 

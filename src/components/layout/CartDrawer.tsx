@@ -72,7 +72,7 @@ export function CartDrawer() {
                 <div className="flex h-full flex-col items-center justify-center text-center">
                   <p className="font-display text-base font-semibold text-fg">Your basket is empty</p>
                   <p className="mt-2 max-w-xs text-sm text-muted">
-                    Explore Coralqod apps and add a license to receive instant download links and keys.
+                    Explore CoralQod apps and add a license to receive instant download links and keys.
                   </p>
                   <Link
                     href="/apps"
@@ -143,7 +143,7 @@ export function CartDrawer() {
                       type="text"
                       value={codeInput}
                       onChange={(e) => setCodeInput(e.target.value)}
-                      placeholder="Coupon (e.g. HARVEST20)"
+                      placeholder="Promo code"
                       className="w-full rounded-full border border-border bg-surface py-2 pl-9 pr-3 text-xs text-fg placeholder:text-muted focus:border-primary focus:outline-none"
                     />
                   </div>

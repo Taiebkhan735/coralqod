@@ -44,8 +44,8 @@ export default function PricingPage() {
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm text-muted">
-                Own individual applications outright, or unlock every harvested and sprouting cultivar
-                inside the Greenhouse Pass.
+                Buy individual apps outright ($24–$39 one-time, or $49/yr for SproutFlow), or unlock
+                all 5 CoralQod applications with the All-Apps Pass.
               </p>
 
               {/* Segmented Billing Switch */}
@@ -121,7 +121,7 @@ export default function PricingPage() {
                         transition={{ duration: 0.2 }}
                         className="font-display text-5xl font-extrabold text-fg"
                       >
-                        ${price}
+                        {tier.pricePrefix}${price}
                       </motion.span>
                     </AnimatePresence>
                     <span className="font-mono text-xs text-muted">{tier.billingLabel}</span>
@@ -188,9 +188,9 @@ export default function PricingPage() {
               <thead className="border-b border-border bg-surface-2/60 font-mono text-xs uppercase tracking-wider text-muted">
                 <tr>
                   <th className="px-6 py-4">Capability</th>
-                  <th className="px-6 py-4">Single Harvest</th>
-                  <th className="px-6 py-4 text-primary">Greenhouse Pass</th>
-                  <th className="px-6 py-4">Studio & Enterprise</th>
+                  <th className="px-6 py-4">Single App License</th>
+                  <th className="px-6 py-4 text-primary">All-Apps Pass</th>
+                  <th className="px-6 py-4">Team & Enterprise</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">

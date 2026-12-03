@@ -11,7 +11,7 @@ const LEGAL_DOCS: Record<
     sections: [
       {
         heading: 'Minimal Data Collection',
-        body: 'Coralqod collects only the email address and payment metadata needed to issue license keys, deliver receipts, and prevent fraudulent key abuse.',
+        body: 'CoralQod collects only the email address and payment metadata needed to issue license keys, deliver receipts, and prevent fraudulent key abuse.',
       },
       {
         heading: 'Zero Third-Party Ad Trackers',
@@ -39,7 +39,7 @@ const LEGAL_DOCS: Record<
     sections: [
       {
         heading: 'No-Questions Guarantee',
-        body: 'If a Coralqod application does not fit your workflow within 14 days of purchase, contact support with your invoice number for a full refund.',
+        body: 'If a CoralQod application does not fit your workflow within 14 days of purchase, contact support with your invoice number for a full refund.',
       },
       {
         heading: 'License Deactivation',
@@ -57,8 +57,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   const doc = LEGAL_DOCS[params.slug];
   if (!doc) return {};
   return buildPageMetadata({
-    title: `${doc.title} — Coralqod`,
-    description: `${doc.title} for Coralqod Application Farm.`,
+    title: `${doc.title} — CoralQod`,
+    description: `${doc.title} for CoralQod Application Farm.`,
     path: `/legal/${params.slug}`,
   });
 }

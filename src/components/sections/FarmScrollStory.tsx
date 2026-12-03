@@ -74,7 +74,7 @@ export function FarmScrollStory() {
               id="farm-story-heading"
               className="mt-3 font-display text-fluid-2xl font-extrabold text-fg"
             >
-              How the Coralqod farm works
+              How the CoralQod farm works
             </h2>
           </div>
           <p className="max-w-md text-sm text-muted">

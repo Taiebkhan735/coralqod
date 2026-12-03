@@ -22,7 +22,7 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
   }
 
   const manifest = {
-    brand: 'Coralqod Application Farm',
+    brand: 'CoralQod Application Farm',
     application: app.name,
     version: app.latestVersion,
     platforms: app.platforms,

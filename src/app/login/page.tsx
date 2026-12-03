@@ -60,7 +60,7 @@ export default function LoginPage() {
           [ PORTAL ACCESS ]
         </span>
         <h1 className="mt-2 font-display text-3xl font-extrabold text-fg">
-          {mode === 'login' ? 'Sign in to Coralqod' : 'Register Grower'}
+          {mode === 'login' ? 'Sign in to CoralQod' : 'Create Account'}
         </h1>
         <p className="mt-2 text-xs text-muted">
           Access purchased applications, license keys, invoices, and signed updates.

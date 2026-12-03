@@ -31,7 +31,7 @@ export async function POST(req: Request) {
         if (app) {
           return {
             slug: app.slug,
-            name: `${app.name} (Coralqod License)`,
+            name: `${app.name} (CoralQod License)`,
             tagline: app.tagline,
             tier: item.tier || 'standard',
             quantity: Math.max(1, item.quantity || 1),

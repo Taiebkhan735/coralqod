@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowDownRight, ArrowRight, ShieldCheck, Terminal } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import {
   CORAL_APPS,
   FARM_STATS,
@@ -8,12 +8,45 @@ import {
 } from '@/lib/apps-data';
 import { HeroSeedScene } from '@/components/motion/HeroSeedScene';
 import { SplitText } from '@/components/motion/SplitText';
-import { LogoMarquee } from '@/components/motion/LogoMarquee';
 import { AnimatedCounter } from '@/components/motion/AnimatedCounter';
 import { AppCard } from '@/components/sections/AppCard';
 import { FarmScrollStory } from '@/components/sections/FarmScrollStory';
 import { NewsletterBox } from '@/components/sections/NewsletterBox';
 import { DevicePreview } from '@/components/ui/DevicePreview';
+
+function CompanyLogo({ company }: { company: string }) {
+  if (company === 'Northstar Labs') {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 text-primary" fill="none" aria-hidden="true">
+        <path
+          d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (company === 'Studio Kin') {
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 text-primary" fill="none" aria-hidden="true">
+        <circle cx="9" cy="12" r="5" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="15" cy="12" r="5" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5 text-primary" fill="none" aria-hidden="true">
+      <path
+        d="M3 12H6L9 6L13 18L16 10L18 12H21"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   const featured = CORAL_APPS.filter((a) => a.featured);
@@ -21,102 +54,51 @@ export default function HomePage() {
 
   return (
     <div className="relative">
-      {/* 1. Monumental Studio Hero (Unseen + BDSN + Uncommon DNA) */}
-      <section className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden border-b border-border">
+      {/* 1. Focused Hero */}
+      <section className="relative flex min-h-[84vh] items-center overflow-hidden border-b border-border">
         <HeroSeedScene />
 
-        {/* Top Editorial Metadata Strip */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-4 pt-8 font-mono text-xs uppercase tracking-widest text-muted sm:px-6 lg:px-8">
-          <span>[ EST. 2026 · SOFTWARE SOLUTIONS ]</span>
-          <span className="hidden sm:inline">DIRECT WEB STOREFRONT · 0% MIDDLEMEN</span>
-        </div>
-
-        {/* Main Hero Typography */}
-        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="pointer-events-auto max-w-4xl lg:max-w-[560px] xl:max-w-[680px] 2xl:max-w-3xl">
+        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="pointer-events-auto max-w-2xl">
             <SplitText
               as="h1"
-              text="Software cultivated to feel alive & ship fast."
+              text="Software built to feel fast and stay yours."
               className="font-display text-fluid-hero font-extrabold tracking-tight text-fg"
             />
 
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Coralqod is an independent application farm. We plant focused ideas, nurture them
-              with creators, and sell the finished software directly through this website—with
-              instant license keys and signed builds.
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              CoralQod builds focused, local-first desktop and developer tools—sold directly with
+              instant license keys, verified installers, and zero subscription bloat.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-9 flex flex-col items-start gap-4">
               <Link
                 href="/apps"
-                className="inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-fg shadow-[0_0_36px_rgba(240,103,74,0.3)] transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2.5 rounded-full bg-primary px-8 py-4 text-sm font-bold text-primary-fg shadow-[0_0_36px_rgba(240,103,74,0.3)] transition-transform hover:scale-[1.02]"
               >
-                <span>Explore Catalog</span>
+                <span>Browse Apps</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link
-                href="/pricing"
-                className="glass-panel inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-semibold text-fg transition-colors hover:border-primary/60"
-              >
-                <span>Greenhouse Pass</span>
-              </Link>
-            </div>
 
-            {/* Interactive Product Strip for mobile / tablet (< lg) */}
-            <div className="mt-8 flex flex-wrap gap-2.5 lg:hidden">
-              {featured.map((app) => (
-                <Link
-                  key={app.slug}
-                  href={`/apps/${app.slug}`}
-                  className="glass-panel inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs text-fg transition-colors hover:border-primary/60"
-                >
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: app.accentColor }}
-                  />
-                  <span className="font-semibold">{app.name}</span>
-                  <span className="text-muted">v{app.latestVersion}</span>
-                </Link>
-              ))}
+              <p className="inline-flex items-center gap-2 text-xs text-muted">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <span>Direct download · Instant license key · 14-day money-back guarantee</span>
+              </p>
             </div>
           </div>
-        </div>
-
-        {/* Bottom Architectural Bar */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-border px-4 py-5 font-mono text-xs uppercase tracking-wider text-muted sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-6">
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-              SHA-256 Verified Releases
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Terminal className="h-3.5 w-3.5 text-secondary" />
-              ~2s Key Fulfillment
-            </span>
-          </div>
-          <a
-            href="#selected-harvest"
-            className="inline-flex items-center gap-1.5 text-fg transition-colors hover:text-primary"
-          >
-            <span>Scroll to Harvest</span>
-            <ArrowDownRight className="h-3.5 w-3.5" />
-          </a>
         </div>
       </section>
 
-      {/* 2. Kinetic Studio Manifesto Marquee */}
-      <LogoMarquee />
-
-      {/* 3. Asymmetrical Editorial Case-Study Showcase */}
+      {/* 2. Featured Applications & Interactive Product Preview */}
       <section
-        id="selected-harvest"
-        className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8"
+        id="featured-apps"
+        className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"
         aria-labelledby="featured-heading"
       >
         <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 sm:flex-row sm:items-end">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-primary">
-              [ 01 / Selected Harvest ]
+              [ 01 / Featured Software ]
             </span>
             <h2
               id="featured-heading"
@@ -129,7 +111,7 @@ export default function HomePage() {
             href="/apps"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fg transition-colors hover:text-primary"
           >
-            <span>All {CORAL_APPS.length} Cultivars</span>
+            <span>View All {CORAL_APPS.length} Apps</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -146,10 +128,10 @@ export default function HomePage() {
 
         {flagship && (
           <div className="mt-14">
-            <div className="mb-4 flex items-center justify-between font-mono text-xs uppercase tracking-widest text-muted">
-              <span>[ LIVE SPECIMEN PREVIEW · {flagship.name.toUpperCase()} ]</span>
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-widest text-muted">
+              <span>[ INTERACTIVE PRODUCT PREVIEW · {flagship.name.toUpperCase()} ]</span>
               <Link href={`/apps/${flagship.slug}`} className="text-primary hover:underline">
-                Open Case Study &rarr;
+                Open Full App Details &rarr;
               </Link>
             </div>
             <DevicePreview app={flagship} />
@@ -157,19 +139,19 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* 4. Scroll-Driven Farm Story (Plant -> Grow -> Harvest -> Ship) */}
+      {/* 3. How CoralQod Builds Software */}
       <div className="border-y border-border bg-surface/35">
         <FarmScrollStory />
       </div>
 
-      {/* 5. Architectural Metrics Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8" aria-label="Farm Metrics">
+      {/* 4. Engineering Benchmarks */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8" aria-label="Product Benchmarks">
         <div className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {FARM_STATS.map((stat, i) => (
             <div key={stat.label} className="flex flex-col justify-between bg-surface p-6 xl:p-8">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                  [ METRIC 0{i + 1} ]
+                  [ BENCHMARK 0{i + 1} ]
                 </span>
                 <span className="h-1.5 w-1.5 rounded-full bg-primary/70" aria-hidden="true" />
               </div>
@@ -186,50 +168,60 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Editorial Voices */}
+      {/* 5. Customer Feedback with Company Marks */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="testimonials-heading">
         <div className="mb-8 flex items-end justify-between border-b border-border pb-6">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-secondary">
-              [ 02 / Field Reports ]
+              [ 02 / Customer Stories ]
             </span>
             <h2 id="testimonials-heading" className="mt-2 font-display text-fluid-2xl font-extrabold text-fg">
-              Built for people who care about feel.
+              Built for teams who value speed.
             </h2>
           </div>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((t, idx) => (
+          {TESTIMONIALS.map((t) => (
             <blockquote
               key={t.author}
               className="flex flex-col justify-between rounded-3xl border border-border bg-surface p-7"
             >
               <div>
-                <span className="font-mono text-xs text-primary">0{idx + 1}</span>
-                <p className="mt-4 text-base leading-relaxed text-fg/90">“{t.quote}”</p>
+                <div className="flex items-center gap-2.5 text-xs font-semibold text-muted">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-surface-2">
+                    <CompanyLogo company={t.company} />
+                  </span>
+                  <span>{t.company}</span>
+                </div>
+                <p className="mt-5 text-base leading-relaxed text-fg/90">“{t.quote}”</p>
               </div>
-              <footer className="mt-8 border-t border-border pt-4">
-                <p className="font-display text-base font-bold text-fg">{t.author}</p>
-                <p className="font-mono text-xs text-muted">{t.role}</p>
+              <footer className="mt-8 flex items-center gap-3 border-t border-border pt-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 font-display text-xs font-bold text-primary">
+                  {t.initials}
+                </span>
+                <div>
+                  <p className="font-display text-base font-bold text-fg">{t.author}</p>
+                  <p className="font-mono text-xs text-muted">{t.role}</p>
+                </div>
               </footer>
             </blockquote>
           ))}
         </div>
       </section>
 
-      {/* 7. Licensing Teaser */}
+      {/* 6. Transparent Licensing */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="pricing-teaser">
         <div className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-accent">
-              [ 03 / Licensing ]
+              [ 03 / Pricing ]
             </span>
             <h2 id="pricing-teaser" className="mt-2 font-display text-fluid-2xl font-extrabold text-fg">
-              Own single tools or unlock the entire reef.
+              Buy one app or unlock the whole suite.
             </h2>
           </div>
           <Link href="/pricing" className="font-mono text-xs uppercase tracking-widest text-primary hover:underline">
-            Compare Plans &rarr;
+            Compare All Plans &rarr;
           </Link>
         </div>
 
@@ -254,7 +246,7 @@ export default function HomePage() {
                 </div>
                 <p className="mt-2 text-sm text-muted">{tier.description}</p>
                 <p className="mt-6 font-display text-4xl font-extrabold text-fg">
-                  ${tier.yearlyPrice}
+                  {tier.pricePrefix}${tier.yearlyPrice}
                   <span className="ml-2 font-mono text-xs font-normal text-muted">
                     {tier.billingLabel}
                   </span>
@@ -275,7 +267,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Newsletter */}
+      {/* 7. Newsletter */}
       <NewsletterBox />
     </div>
   );

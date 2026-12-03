@@ -32,7 +32,7 @@ const providers: NextAuthOptions['providers'] = [
       // Demo fallback account when Postgres is not connected yet
       if (!process.env.DATABASE_URL) {
         if (email === 'admin@coralqod.com' && credentials.password === 'coralqod-admin') {
-          return { id: 'demo_admin', email, name: 'Coralqod Curator', role: 'ADMIN' };
+          return { id: 'demo_admin', email, name: 'CoralQod Curator', role: 'ADMIN' };
         }
         return { id: 'demo_user', email, name: email.split('@')[0], role: 'USER' };
       }

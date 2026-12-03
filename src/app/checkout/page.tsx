@@ -77,7 +77,7 @@ export default function CheckoutPage() {
             Nothing selected yet.
           </h1>
           <p className="mt-3 text-sm text-muted">
-            Choose a cultivar from the Coralqod catalog to generate your license key at checkout.
+            Choose an application from the CoralQod catalog to generate your license key at checkout.
           </p>
           <Link
             href="/apps"
