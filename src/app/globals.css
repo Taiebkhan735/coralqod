@@ -50,9 +50,9 @@
   --text-base: clamp(1rem, 0.97rem + 0.18vw, 1.0625rem);
   --text-lg: clamp(1.125rem, 1.06rem + 0.35vw, 1.3rem);
   --text-xl: clamp(1.25rem, 1.12rem + 0.65vw, 1.65rem);
-  --text-2xl: clamp(1.45rem, 1.25rem + 1vw, 2rem);
-  --text-3xl: clamp(1.75rem, 1.4rem + 1.5vw, 2.55rem);
-  --text-hero: clamp(2rem, 1.45rem + 2vw, 3.2rem);
+  --text-2xl: clamp(1.6rem, 1.35rem + 1.3vw, 2.35rem);
+  --text-3xl: clamp(2rem, 1.55rem + 2.1vw, 3.25rem);
+  --text-hero: clamp(2.25rem, 1.65rem + 2.4vw, 3.6rem);
 }
 
 [data-theme='light'] {
@@ -147,7 +147,7 @@
 
 .text-fluid-hero {
   font-size: var(--text-hero);
-  line-height: 1.12;
+  line-height: 1.08;
 }
 .text-fluid-3xl {
   font-size: var(--text-3xl);

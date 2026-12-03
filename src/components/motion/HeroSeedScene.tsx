@@ -56,21 +56,23 @@ export function HeroSeedScene() {
   return (
     <div ref={containerRef} className="pointer-events-none absolute inset-0 overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="editorial-grid absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_85%_80%_at_55%_45%,black_35%,transparent_100%)]" />
+
         <div
-          className="absolute right-[2%] top-[10%] h-[32rem] w-[32rem] rounded-full opacity-70"
+          className="absolute -left-24 -top-24 h-[30rem] w-[30rem] rounded-full opacity-80"
           style={{
-            background: 'radial-gradient(circle, rgba(var(--primary-rgb) / 0.12) 0%, transparent 66%)',
+            background: 'radial-gradient(circle, rgba(var(--primary-rgb) / 0.14) 0%, transparent 68%)',
           }}
         />
         <div
-          className="absolute right-[16%] bottom-[4%] h-[26rem] w-[26rem] rounded-full opacity-60"
+          className="absolute right-[-6%] top-[16%] h-[30rem] w-[30rem] rounded-full opacity-80"
           style={{
-            background: 'radial-gradient(circle, rgba(var(--secondary-rgb) / 0.10) 0%, transparent 68%)',
+            background: 'radial-gradient(circle, rgba(var(--secondary-rgb) / 0.14) 0%, transparent 68%)',
           }}
         />
 
         {!reduced && mountCanvas && (
-          <div className="absolute inset-0 hidden opacity-90 md:block">
+          <div className="absolute inset-0 opacity-95">
             <HeroSeedCanvas mouseRef={mouseRef} active={inView} />
           </div>
         )}
