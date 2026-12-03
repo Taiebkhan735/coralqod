@@ -76,19 +76,19 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 halfVec = normalize(keyDir + V);
     float spec = pow(max(dot(N, halfVec), 0.0), 36.0) * 0.45;
 
-    // Luminous organic-tech palette (mint, seafoam, soft iris, warm coral rim)
-    vec3 mint = vec3(0.063, 0.96, 0.627);
-    vec3 seafoam = vec3(0.18, 0.83, 0.75);
-    vec3 iris = vec3(0.56, 0.48, 0.96);
-    vec3 coral = vec3(1.0, 0.42, 0.34);
+    // Brand Coral, Light Navy-Gray & Deep Navy iridescent palette (zero green)
+    vec3 coral = vec3(0.941, 0.404, 0.290);      // #F0674A
+    vec3 warmCoral = vec3(1.0, 0.54, 0.42);
+    vec3 navyGray = vec3(0.227, 0.247, 0.361);   // #3A3F5C
+    vec3 navySlate = vec3(0.38, 0.42, 0.62);
 
     float blend = clamp(vWave * 3.2 + 0.5 + 0.15 * sin(vWorldPos.y * 1.8 + uTime * 0.5), 0.0, 1.0);
-    vec3 coreColor = mix(iris * 0.85, seafoam, smoothstep(0.15, 0.75, blend));
-    coreColor = mix(coreColor, mint, smoothstep(0.55, 1.0, blend));
+    vec3 coreColor = mix(navyGray, navySlate, smoothstep(0.15, 0.6, blend));
+    coreColor = mix(coreColor, coral, smoothstep(0.45, 1.0, blend));
 
-    vec3 rimColor = mix(mint, coral, 0.45 + 0.45 * sin(uTime * 0.6 + vWorldPos.y * 2.2 - vWorldPos.x));
+    vec3 rimColor = mix(coral, warmCoral, 0.5 + 0.5 * sin(uTime * 0.6 + vWorldPos.y * 2.2 - vWorldPos.x));
     vec3 shaded = coreColor * diffuse + vec3(spec);
-    vec3 finalColor = mix(shaded, rimColor, fresnel * 0.75);
+    vec3 finalColor = mix(shaded, rimColor, fresnel * 0.8);
 
     // Smooth edge alpha so silhouette blends cleanly without harsh pixels
     float edgeAlpha = mix(0.84, 0.96, fresnel);
@@ -147,9 +147,9 @@ function LiquidCrystalSeed({
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
 
-    const c1 = new THREE.Color('#10F5A0');
-    const c2 = new THREE.Color('#8E7BFF');
-    const c3 = new THREE.Color('#FF5E4D');
+    const c1 = new THREE.Color('#F0674A');
+    const c2 = new THREE.Color('#3A3F5C');
+    const c3 = new THREE.Color('#6C74A6');
 
     for (let i = 0; i < count; i++) {
       const t = i / count;
@@ -240,15 +240,15 @@ function LiquidCrystalSeed({
       <group ref={ringsRef}>
         <mesh rotation={[Math.PI / 3, 0.25, 0]}>
           <torusGeometry args={[1.72, 0.005, 16, 160]} />
-          <meshBasicMaterial color="#059669" transparent opacity={0.28} />
+          <meshBasicMaterial color="#3A3F5C" transparent opacity={0.3} />
         </mesh>
         <mesh rotation={[Math.PI / 2.6, -0.3, 0.15]}>
           <torusGeometry args={[2.18, 0.008, 16, 160]} />
-          <meshBasicMaterial color="#10F5A0" transparent opacity={0.32} />
+          <meshBasicMaterial color="#F0674A" transparent opacity={0.34} />
         </mesh>
         <mesh rotation={[-Math.PI / 4, 0.45, 0.2]}>
           <torusGeometry args={[2.68, 0.007, 16, 160]} />
-          <meshBasicMaterial color="#8E7BFF" transparent opacity={0.26} />
+          <meshBasicMaterial color="#6C74A6" transparent opacity={0.26} />
         </mesh>
       </group>
     </group>

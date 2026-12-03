@@ -49,7 +49,7 @@ export default function HomePage() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/apps"
-                className="inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-fg shadow-[0_0_36px_rgba(16,245,160,0.3)] transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-fg shadow-[0_0_36px_rgba(240,103,74,0.3)] transition-transform hover:scale-[1.02]"
               >
                 <span>Explore Catalog</span>
                 <ArrowRight className="h-4 w-4" />
@@ -239,7 +239,7 @@ export default function HomePage() {
               key={tier.id}
               className={`flex flex-col justify-between rounded-3xl border p-8 ${
                 tier.highlighted
-                  ? 'border-primary/60 bg-surface shadow-[0_0_45px_rgba(16,245,160,0.09)]'
+                  ? 'border-primary/60 bg-surface shadow-[0_0_45px_rgba(240,103,74,0.12)]'
                   : 'border-border bg-surface/70'
               }`}
             >

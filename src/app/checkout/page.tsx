@@ -192,7 +192,7 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-4 font-mono text-xs font-bold uppercase tracking-widest text-primary-fg shadow-[0_0_28px_rgba(16,245,160,0.28)] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-4 font-mono text-xs font-bold uppercase tracking-widest text-primary-fg shadow-[0_0_28px_rgba(240,103,74,0.28)] disabled:opacity-60"
             >
               <Lock className="h-4 w-4" />
               <span>

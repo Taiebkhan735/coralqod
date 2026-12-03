@@ -14,7 +14,7 @@ interface TiltSpotlightCardProps {
 export function TiltSpotlightCard({
   children,
   className = '',
-  accentColor = '#10F5A0',
+  accentColor = '#F0674A',
   cursorMode = 'hover',
   cursorLabel,
 }: TiltSpotlightCardProps) {

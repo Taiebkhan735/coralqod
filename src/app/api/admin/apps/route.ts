@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     popularityScore: 80,
     rating: 5.0,
     reviewCount: 0,
-    accentColor: '#10F5A0',
+    accentColor: '#F0674A',
     secondaryColor: '#38BDF8',
     latestVersion: '1.0.0',
     demoUrl: `/apps/${slug}`,

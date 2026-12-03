@@ -19,23 +19,23 @@ export async function sendOrderConfirmationEmail(payload: OrderConfirmationPaylo
     .map(
       (item) => `
       <tr>
-        <td style="padding:12px 0;border-bottom:1px solid #16302b;">
-          <strong style="color:#eef7f5;">${item.name}</strong><br/>
-          <code style="color:#10f5a0;font-size:13px;">${item.licenseKey}</code>
+        <td style="padding:12px 0;border-bottom:1px solid #3a3f5c;">
+          <strong style="color:#f6f7fb;">${item.name}</strong><br/>
+          <code style="color:#f0674a;font-size:13px;">${item.licenseKey}</code>
         </td>
-        <td style="padding:12px 0;border-bottom:1px solid #16302b;text-align:right;">
-          <a href="${item.downloadUrl}" style="color:#38bdf8;text-decoration:none;">Download Build &rarr;</a>
+        <td style="padding:12px 0;border-bottom:1px solid #3a3f5c;text-align:right;">
+          <a href="${item.downloadUrl}" style="color:#f0674a;text-decoration:none;">Download Build &rarr;</a>
         </td>
       </tr>`
     )
     .join('');
 
   const html = `
-  <div style="background:#050a0c;color:#eef7f5;font-family:Inter,system-ui,sans-serif;padding:32px;border-radius:16px;">
-    <h1 style="margin:0 0 8px;font-size:22px;">Coralqod Harvest Receipt</h1>
-    <p style="color:#8ea8a6;margin:0 0 24px;">Hi ${payload.customerName || 'Builder'}, thank you for cultivating with Coralqod. Invoice <strong>${payload.invoiceNumber}</strong> ($${(payload.totalCents / 100).toFixed(2)}) is confirmed.</p>
+  <div style="background:#1f2340;color:#f6f7fb;font-family:Inter,system-ui,sans-serif;padding:32px;border-radius:16px;">
+    <h1 style="margin:0 0 8px;font-size:22px;">CoralQod Order Receipt</h1>
+    <p style="color:#b6bbd4;margin:0 0 24px;">Hi ${payload.customerName || 'Builder'}, thank you for choosing CoralQod Software Solutions. Invoice <strong>${payload.invoiceNumber}</strong> ($${(payload.totalCents / 100).toFixed(2)}) is confirmed.</p>
     <table style="width:100%;border-collapse:collapse;">${licenseRows}</table>
-    <p style="margin-top:24px;font-size:13px;color:#8ea8a6;">Manage your keys anytime inside your <a href="${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/dashboard" style="color:#10f5a0;">Customer Dashboard</a>.</p>
+    <p style="margin-top:24px;font-size:13px;color:#b6bbd4;">Manage your keys anytime inside your <a href="${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/dashboard" style="color:#f0674a;">Customer Dashboard</a>.</p>
   </div>`;
 
   if (!apiKey) {

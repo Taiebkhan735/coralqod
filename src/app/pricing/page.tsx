@@ -90,7 +90,7 @@ export default function PricingPage() {
                 key={tier.id}
                 className={`flex flex-col justify-between rounded-3xl border p-8 ${
                   tier.highlighted
-                    ? 'border-primary/60 bg-surface shadow-[0_0_50px_rgba(16,245,160,0.09)]'
+                    ? 'border-primary/60 bg-surface shadow-[0_0_50px_rgba(240,103,74,0.12)]'
                     : 'border-border bg-surface/75'
                 }`}
               >
@@ -149,7 +149,7 @@ export default function PricingPage() {
                         name: passPlan.name,
                         tagline: passPlan.tagline,
                         priceCents: passPlan.priceCents,
-                        accentColor: '#10F5A0',
+                        accentColor: '#F0674A',
                         tier: 'team',
                       });
                     }}

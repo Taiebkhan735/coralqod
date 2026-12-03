@@ -46,7 +46,7 @@ export function MagneticButton({
 
   const baseStyles =
     variant === 'primary'
-      ? 'bg-primary text-primary-fg font-semibold shadow-[0_0_30px_rgba(16,245,160,0.28)] hover:shadow-[0_0_42px_rgba(16,245,160,0.45)]'
+      ? 'bg-primary text-primary-fg font-semibold shadow-[0_0_30px_rgba(240,103,74,0.28)] hover:shadow-[0_0_42px_rgba(240,103,74,0.45)]'
       : variant === 'secondary'
       ? 'glass-panel text-fg border border-border hover:border-primary/50'
       : 'text-fg hover:bg-surface-2';

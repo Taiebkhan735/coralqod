@@ -17,7 +17,7 @@ export default function NotFoundPage() {
         <motion.div
           animate={reduced ? undefined : { y: [0, -10, 0], rotate: [0, 3, -3, 0] }}
           transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-primary/50 bg-primary/10 font-mono text-xl font-bold text-primary shadow-[0_0_50px_rgba(16,245,160,0.22)]"
+          className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-primary/50 bg-primary/10 font-mono text-xl font-bold text-primary shadow-[0_0_50px_rgba(240,103,74,0.22)]"
         >
           404
         </motion.div>

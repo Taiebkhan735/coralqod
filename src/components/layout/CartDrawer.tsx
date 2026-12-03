@@ -39,7 +39,7 @@ export function CartDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeCart}
-            className="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] bg-[#1F2340]/60 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -179,7 +179,7 @@ export function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={closeCart}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-fg shadow-[0_0_24px_rgba(16,245,160,0.3)] transition-transform hover:scale-[1.01]"
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-fg shadow-[0_0_24px_rgba(240,103,74,0.3)] transition-transform hover:scale-[1.01]"
                 >
                   <span>Proceed to Secure Checkout</span>
                   <ArrowRight className="h-4 w-4" />

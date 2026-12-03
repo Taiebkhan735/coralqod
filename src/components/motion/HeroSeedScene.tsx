@@ -167,9 +167,9 @@ export function HeroSeedScene() {
               onMouseLeave={() => setActiveSlug((prev) => (prev === node.app.slug ? null : prev))}
               data-cursor="view"
               data-cursor-label="OPEN"
-              className={`pointer-events-auto glass-panel group absolute ${node.position} z-20 w-[285px] xl:w-[310px] rounded-2xl border shadow-[0_8px_28px_rgba(12,12,16,0.06)] transition-colors duration-200 will-change-transform ${
+              className={`pointer-events-auto glass-panel group absolute ${node.position} z-20 w-[285px] xl:w-[310px] rounded-2xl border shadow-[0_8px_28px_rgba(31,35,64,0.08)] transition-colors duration-200 will-change-transform ${
                 isHovered
-                  ? 'border-primary/80 shadow-[0_14px_40px_rgba(0,0,0,0.22)]'
+                  ? 'border-primary/80 shadow-[0_14px_40px_rgba(31,35,64,0.22)]'
                   : 'border-border hover:border-primary/50'
               }`}
               style={

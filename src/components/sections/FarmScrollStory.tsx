@@ -97,7 +97,7 @@ export function FarmScrollStory() {
                   }}
                   className={`group rounded-3xl border p-5 text-left transition-colors ${
                     isActive
-                      ? 'border-primary/60 bg-surface shadow-[0_0_28px_rgba(16,245,160,0.1)]'
+                      ? 'border-primary/60 bg-surface shadow-[0_0_28px_rgba(240,103,74,0.12)]'
                       : 'border-border bg-surface/55 hover:border-primary/30'
                   }`}
                 >

@@ -86,7 +86,7 @@ export const CORAL_APPS: CoralApp[] = [
     rating: 4.9,
     reviewCount: 142,
     badge: 'Flagship Harvest',
-    accentColor: '#10F5A0',
+    accentColor: '#F0674A',
     secondaryColor: '#38BDF8',
     latestVersion: '2.4.1',
     demoUrl: '/apps/seedline#interactive-preview',
@@ -196,7 +196,7 @@ export const CORAL_APPS: CoralApp[] = [
     reviewCount: 98,
     badge: 'Team Favorite',
     accentColor: '#38BDF8',
-    secondaryColor: '#10F5A0',
+    secondaryColor: '#3A3F5C',
     latestVersion: '1.9.0',
     demoUrl: '/apps/sproutflow#interactive-preview',
     growthStage: 'Harvested',
@@ -294,7 +294,7 @@ export const CORAL_APPS: CoralApp[] = [
     reviewCount: 76,
     badge: '1.4 KB Script',
     accentColor: '#FF6B5B',
-    secondaryColor: '#10F5A0',
+    secondaryColor: '#3A3F5C',
     latestVersion: '3.1.2',
     demoUrl: '/apps/canopy#interactive-preview',
     growthStage: 'Harvested',
@@ -378,7 +378,7 @@ export const CORAL_APPS: CoralApp[] = [
     rating: 4.8,
     reviewCount: 54,
     badge: 'New Sprout',
-    accentColor: '#10F5A0',
+    accentColor: '#F0674A',
     secondaryColor: '#FF6B5B',
     latestVersion: '1.3.0',
     demoUrl: '/apps/kelpgrid#interactive-preview',
@@ -493,7 +493,7 @@ export const FARM_STAGES = [
     description:
       'Every Coralqod application begins as a sharp, focused seed: one real workflow bottleneck observed in the wild, stripped of enterprise bloat.',
     metric: '48-hour interactive prototype',
-    color: '#10F5A0',
+    color: '#F0674A',
   },
   {
     step: '02',
@@ -520,7 +520,7 @@ export const FARM_STAGES = [
     description:
       'Buy directly on coralqod.com. Your license key, invoice, and verified download link unlock within two seconds of checkout.',
     metric: '2.1s average fulfillment',
-    color: '#10F5A0',
+    color: '#F0674A',
   },
 ];
 
