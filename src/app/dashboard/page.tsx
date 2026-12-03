@@ -43,27 +43,19 @@ export default function DashboardPage() {
               [ CUSTOMER PORTAL ]
             </span>
             <h1 className="mt-2 font-display text-fluid-2xl font-extrabold text-fg">
-              {session?.user?.name || 'Grower Vault'}
+              {session?.user?.name || 'Your Software Portal'}
             </h1>
-            <p className="mt-1 font-mono text-xs text-muted">
-              {session?.user?.email || 'DEMO VAULT MODE — SIGN IN TO SYNC LIVE POSTGRES ORDERS'}
+            <p className="mt-1 text-sm text-muted">
+              {session?.user?.email || 'Manage your software licenses, downloads, and invoices.'}
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            {(session?.user as { role?: string } | undefined)?.role === 'ADMIN' && (
-              <Link
-                href="/admin"
-                className="rounded-full border border-primary/50 bg-primary/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary"
-              >
-                Admin Console
-              </Link>
-            )}
             {session ? (
               <button
                 type="button"
                 onClick={() => signOut({ callbackUrl: '/' })}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 font-mono text-xs uppercase tracking-wider text-fg hover:border-accent"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-xs font-semibold text-fg hover:border-accent"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign Out</span>
@@ -71,7 +63,7 @@ export default function DashboardPage() {
             ) : (
               <Link
                 href="/login"
-                className="rounded-full bg-primary px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-primary-fg"
+                className="rounded-full bg-primary px-5 py-2.5 text-xs font-bold text-primary-fg"
               >
                 Sign In
               </Link>
@@ -86,7 +78,7 @@ export default function DashboardPage() {
             [ 01 / ACTIVE LICENSES & RELEASES ]
           </span>
           <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">
-            Harvested Applications
+            Purchased Applications
           </h2>
 
           <div className="mt-6 grid gap-6 md:grid-cols-2">

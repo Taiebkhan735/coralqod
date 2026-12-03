@@ -24,17 +24,19 @@ const providers: NextAuthOptions['providers'] = [
     credentials: {
       email: { label: 'Email', type: 'email' },
       password: { label: 'Password', type: 'password' },
+      name: { label: 'Name', type: 'text' },
     },
     async authorize(credentials) {
       if (!credentials?.email || !credentials.password) return null;
       const email = credentials.email.toLowerCase().trim();
 
-      // Demo fallback account when Postgres is not connected yet
+      // Fallback session when Postgres is not connected yet
       if (!process.env.DATABASE_URL) {
         if (email === 'admin@coralqod.com' && credentials.password === 'coralqod-admin') {
           return { id: 'demo_admin', email, name: 'CoralQod Curator', role: 'ADMIN' };
         }
-        return { id: 'demo_user', email, name: email.split('@')[0], role: 'USER' };
+        const displayName = credentials.name?.trim() || email.split('@')[0];
+        return { id: 'demo_user', email, name: displayName, role: 'USER' };
       }
 
       const user = await prisma.user.findUnique({ where: { email } });
