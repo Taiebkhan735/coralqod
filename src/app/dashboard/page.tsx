@@ -54,7 +54,7 @@ export default function DashboardPage() {
             {session ? (
               <button
                 type="button"
-                onClick={() => signOut({ callbackUrl: '/' })}
+                onClick={() => signOut({ callbackUrl: `${window.location.origin}/` })}
                 className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-xs font-semibold text-fg hover:border-accent"
               >
                 <LogOut className="h-3.5 w-3.5" />

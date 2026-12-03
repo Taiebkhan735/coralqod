@@ -35,7 +35,11 @@ const providers: NextAuthOptions['providers'] = [
         if (email === 'admin@coralqod.com' && credentials.password === 'coralqod-admin') {
           return { id: 'demo_admin', email, name: 'CoralQod Curator', role: 'ADMIN' };
         }
-        const displayName = credentials.name?.trim() || email.split('@')[0];
+        const rawName = credentials.name?.trim();
+        const displayName =
+          rawName && rawName !== 'undefined' && rawName !== 'null'
+            ? rawName
+            : email.split('@')[0];
         return { id: 'demo_user', email, name: displayName, role: 'USER' };
       }
 

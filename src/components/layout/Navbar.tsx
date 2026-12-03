@@ -55,7 +55,7 @@ export function Navbar() {
                   active ? 'bg-surface-2 text-primary' : 'text-muted hover:text-fg'
                 }`}
               >
-                <span className="font-mono text-xs opacity-60">{link.idx}</span>
+                <span className="hidden font-mono text-xs opacity-60 lg:inline">{link.idx}</span>
                 <span>{link.label}</span>
               </Link>
             );

@@ -79,12 +79,16 @@ export default function LoginPage() {
         }
       }
 
-      const res = await signIn('credentials', {
+      const credentialsPayload: Record<string, string | boolean> = {
         email: cleanEmail,
         password,
-        name: name.trim() || undefined,
         redirect: false,
-      });
+      };
+      if (mode === 'register' && name.trim()) {
+        credentialsPayload.name = name.trim();
+      }
+
+      const res = await signIn('credentials', credentialsPayload);
 
       if (!res || res.error) {
         setError('Invalid email or password. Please check your details and try again.');
