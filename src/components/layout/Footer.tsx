@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CoralqodLogo } from '@/components/ui/CoralqodLogo';
 
 export function Footer() {
   return (
@@ -6,8 +7,13 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Link href="/" className="font-display text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
-              CORALQOD<span className="text-primary">®</span>
+            <Link href="/" className="inline-block" aria-label="CoralQod Home">
+              <CoralqodLogo
+                layout="stacked"
+                showSubtitle
+                markClassName="h-11 w-auto"
+                textClassName="text-3xl sm:text-4xl"
+              />
             </Link>
             <p className="mt-4 max-w-sm text-sm text-muted">
               An organic-tech application farm cultivating fast, local-first software products sold

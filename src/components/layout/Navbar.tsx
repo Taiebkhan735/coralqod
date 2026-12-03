@@ -8,6 +8,7 @@ import { Menu, Moon, ShoppingBag, Sun, Volume2, VolumeX, X, User } from 'lucide-
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { useCart } from '@/components/providers/CartProvider';
 import { useSound } from '@/components/providers/SoundProvider';
+import { CoralqodLogo } from '@/components/ui/CoralqodLogo';
 
 const NAV_LINKS = [
   { idx: '01', href: '/apps', label: 'Apps' },
@@ -34,12 +35,9 @@ export function Navbar() {
           href="/"
           onMouseEnter={() => playTone(560, 0.06)}
           className="group flex items-center gap-3"
-          aria-label="Coralqod Home"
+          aria-label="CoralQod Home"
         >
-          <span className="flex h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_12px_var(--primary)] transition-transform group-hover:scale-125" />
-          <span className="font-display text-lg font-extrabold uppercase tracking-tight text-fg">
-            Coralqod<span className="text-primary">®</span>
-          </span>
+          <CoralqodLogo markClassName="h-7 w-auto transition-transform group-hover:scale-105" textClassName="text-lg" />
           <span className="hidden font-mono text-xs tracking-wider text-muted lg:inline">
             / APP FARM
           </span>

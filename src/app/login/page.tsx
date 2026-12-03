@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { Github, Mail } from 'lucide-react';
+import { CoralqodMark } from '@/components/ui/CoralqodLogo';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -54,6 +55,7 @@ export default function LoginPage() {
       <div className="organic-mesh pointer-events-none absolute inset-0 opacity-50" />
 
       <div className="glass-panel relative z-10 w-full max-w-md rounded-3xl p-8 shadow-2xl">
+        <CoralqodMark className="mb-4 h-9 w-auto" />
         <span className="font-mono text-xs uppercase tracking-widest text-primary">
           [ PORTAL ACCESS ]
         </span>

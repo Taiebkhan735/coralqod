@@ -1,0 +1,97 @@
+export function CoralqodMark({ className = 'h-8 w-auto' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 84 54"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Left C arc interlocking into the Q ring */}
+      <path
+        d="M 35.8 11.4 A 18 18 0 1 0 35.8 34.6"
+        stroke="#F0674A"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      {/* Right Q ring */}
+      <circle
+        cx="50"
+        cy="23"
+        r="18"
+        stroke="#F0674A"
+        strokeWidth="9"
+      />
+      {/* Q circuit-node tail */}
+      <circle
+        cx="58.5"
+        cy="31"
+        r="2.6"
+        stroke="#F0674A"
+        strokeWidth="2"
+      />
+      <line
+        x1="60.4"
+        y1="32.9"
+        x2="72.2"
+        y2="44.7"
+        stroke="#F0674A"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <circle
+        cx="74.6"
+        cy="47.1"
+        r="3.4"
+        stroke="#F0674A"
+        strokeWidth="2.2"
+      />
+    </svg>
+  );
+}
+
+export function CoralqodLogo({
+  showSubtitle = false,
+  markClassName = 'h-7 w-auto',
+  textClassName = 'text-lg',
+  layout = 'horizontal',
+}: {
+  showSubtitle?: boolean;
+  markClassName?: string;
+  textClassName?: string;
+  layout?: 'horizontal' | 'stacked';
+}) {
+  if (layout === 'stacked') {
+    return (
+      <span className="inline-flex flex-col items-start gap-2">
+        <CoralqodMark className={markClassName} />
+        <span className="flex flex-col leading-none">
+          <span className={`font-display font-extrabold tracking-tight text-fg ${textClassName}`}>
+            CoralQod
+          </span>
+          {showSubtitle && (
+            <span className="mt-1.5 font-mono text-xs tracking-[0.22em] text-muted">
+              SOFTWARE SOLUTIONS
+            </span>
+          )}
+        </span>
+      </span>
+    );
+  }
+
+  return (
+    <span className="inline-flex items-center gap-2.5">
+      <CoralqodMark className={markClassName} />
+      <span className="flex flex-col leading-none">
+        <span className={`font-display font-extrabold tracking-tight text-fg ${textClassName}`}>
+          CoralQod
+        </span>
+        {showSubtitle && (
+          <span className="mt-0.5 font-mono text-xs tracking-[0.2em] text-muted">
+            SOFTWARE SOLUTIONS
+          </span>
+        )}
+      </span>
+    </span>
+  );
+}
