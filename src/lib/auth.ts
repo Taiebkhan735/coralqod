@@ -50,7 +50,7 @@ const providers: NextAuthOptions['providers'] = [
       return {
         id: user.id,
         email: user.email,
-        name: user.name ?? 'Grower',
+        name: user.name ?? 'Customer',
         role: user.role,
       };
     },
@@ -62,6 +62,53 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
     GitHubProvider({
       clientId: process.env.GITHUB_CLIENT_ID,
       clientSecret: process.env.GITHUB_CLIENT_SECRET,
+      // Use standard fetch() instead of openid-client's Node https.request for Cloudflare Workers compatibility
+      token: {
+        url: 'https://github.com/login/oauth/access_token',
+        async request({ provider, params }) {
+          const res = await fetch('https://github.com/login/oauth/access_token', {
+            method: 'POST',
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({
+              client_id: provider.clientId || '',
+              client_secret: provider.clientSecret || '',
+              code: String(params.code || ''),
+              redirect_uri: provider.callbackUrl,
+            }),
+          });
+          const tokens = (await res.json()) as Record<string, unknown>;
+          if (!res.ok || tokens.error) {
+            throw new Error(String(tokens.error_description || tokens.error || 'GitHub token exchange failed'));
+          }
+          return { tokens };
+        },
+      },
+      userinfo: {
+        url: 'https://api.github.com/user',
+        async request({ tokens }) {
+          const headers = {
+            Authorization: `Bearer ${tokens.access_token}`,
+            Accept: 'application/vnd.github+json',
+            'User-Agent': 'CoralQod-Auth',
+          };
+          const userRes = await fetch('https://api.github.com/user', { headers });
+          const profile = (await userRes.json()) as Record<string, unknown>;
+          if (!userRes.ok) {
+            throw new Error(String(profile.message || 'GitHub user fetch failed'));
+          }
+          if (!profile.email) {
+            const emailsRes = await fetch('https://api.github.com/user/emails', { headers });
+            if (emailsRes.ok) {
+              const emails = (await emailsRes.json()) as { email: string; primary: boolean }[];
+              profile.email = (emails.find((e) => e.primary) ?? emails[0])?.email;
+            }
+          }
+          return profile;
+        },
+      },
     })
   );
 }
@@ -71,9 +118,58 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      // Explicit endpoints + fetch() bypass openid-client's Node https.request discovery in Cloudflare Workers
+      wellKnown: undefined,
+      issuer: 'https://accounts.google.com',
+      idToken: false,
+      checks: ['pkce', 'state'],
+      authorization: {
+        url: 'https://accounts.google.com/o/oauth2/v2/auth',
+        params: {
+          scope: 'openid email profile',
+        },
+      },
+      token: {
+        url: 'https://oauth2.googleapis.com/token',
+        async request({ provider, params, checks }) {
+          const body = new URLSearchParams({
+            code: String(params.code || ''),
+            client_id: provider.clientId || '',
+            client_secret: provider.clientSecret || '',
+            redirect_uri: provider.callbackUrl,
+            grant_type: 'authorization_code',
+            ...(checks.code_verifier ? { code_verifier: String(checks.code_verifier) } : {}),
+          });
+          const res = await fetch('https://oauth2.googleapis.com/token', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body,
+          });
+          const tokens = (await res.json()) as Record<string, unknown>;
+          if (!res.ok || tokens.error) {
+            throw new Error(String(tokens.error_description || tokens.error || 'Google token exchange failed'));
+          }
+          return { tokens };
+        },
+      },
+      userinfo: {
+        url: 'https://openidconnect.googleapis.com/v1/userinfo',
+        async request({ tokens }) {
+          const res = await fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+            headers: { Authorization: `Bearer ${tokens.access_token}` },
+          });
+          const profile = (await res.json()) as Record<string, unknown>;
+          if (!res.ok) {
+            throw new Error('Google userinfo fetch failed');
+          }
+          return profile;
+        },
+      },
     })
   );
 }
+
+const useSharedDomainCookie = (process.env.NEXTAUTH_URL || '').includes('coralqod.com');
 
 export const authOptions: NextAuthOptions = {
   session: { strategy: 'jwt' },
@@ -81,6 +177,64 @@ export const authOptions: NextAuthOptions = {
   pages: {
     signIn: '/login',
   },
+  ...(useSharedDomainCookie
+    ? {
+        cookies: {
+          sessionToken: {
+            name: '__Secure-next-auth.session-token',
+            options: {
+              httpOnly: true,
+              sameSite: 'lax',
+              path: '/',
+              secure: true,
+              domain: '.coralqod.com',
+            },
+          },
+          callbackUrl: {
+            name: '__Secure-next-auth.callback-url',
+            options: {
+              httpOnly: true,
+              sameSite: 'lax',
+              path: '/',
+              secure: true,
+              domain: '.coralqod.com',
+            },
+          },
+          pkceCodeVerifier: {
+            name: '__Secure-next-auth.pkce.code_verifier',
+            options: {
+              httpOnly: true,
+              sameSite: 'lax',
+              path: '/',
+              secure: true,
+              maxAge: 60 * 15,
+              domain: '.coralqod.com',
+            },
+          },
+          state: {
+            name: '__Secure-next-auth.state',
+            options: {
+              httpOnly: true,
+              sameSite: 'lax',
+              path: '/',
+              secure: true,
+              maxAge: 60 * 15,
+              domain: '.coralqod.com',
+            },
+          },
+          nonce: {
+            name: '__Secure-next-auth.nonce',
+            options: {
+              httpOnly: true,
+              sameSite: 'lax',
+              path: '/',
+              secure: true,
+              domain: '.coralqod.com',
+            },
+          },
+        },
+      }
+    : {}),
   providers,
   callbacks: {
     async jwt({ token, user }) {

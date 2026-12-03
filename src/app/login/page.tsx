@@ -136,7 +136,7 @@ export default function LoginPage() {
       );
       return;
     }
-    void signIn(provider, { callbackUrl: `${window.location.origin}/dashboard` });
+    void signIn(provider, { callbackUrl: '/dashboard' });
   };
 
   return (
