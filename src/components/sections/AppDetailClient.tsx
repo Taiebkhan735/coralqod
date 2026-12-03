@@ -73,7 +73,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
         <div className="organic-mesh pointer-events-none absolute inset-0 opacity-55" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 font-mono text-[11px] uppercase tracking-widest text-muted">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 font-mono text-xs uppercase tracking-widest text-muted">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                 <li>
@@ -104,7 +104,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
                 </li>
               </ol>
             </nav>
-            <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-surface/80 px-3 py-1 text-[10px]">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-surface/80 px-3 py-1 text-xs">
               <span
                 className="h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: app.accentColor }}
@@ -117,7 +117,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
 
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 font-mono text-[11px] uppercase tracking-wider text-fg">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 font-mono text-xs uppercase tracking-wider text-fg">
                 <span
                   className="h-2 w-2 rounded-full"
                   style={{ backgroundColor: app.accentColor }}
@@ -179,7 +179,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
 
               <div className="glass-panel mt-4 flex items-center justify-between rounded-2xl px-5 py-3.5">
                 <div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
                     [{CAROUSEL_SLIDES[slideIndex].code}] {CAROUSEL_SLIDES[slideIndex].title}
                   </p>
                   <p className="mt-0.5 text-xs text-muted">
@@ -241,7 +241,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="rounded-3xl border border-border bg-surface p-8 lg:col-span-7">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-secondary">
+            <span className="font-mono text-xs uppercase tracking-widest text-secondary">
               [ 02 / RELEASE LEDGER ]
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">Changelog</h2>
@@ -253,7 +253,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
                       v{rel.version}
                     </span>
                     <span className="font-mono text-xs text-muted">{rel.date}</span>
-                    <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 font-mono text-[10px] text-muted">
+                    <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 font-mono text-xs text-muted">
                       {rel.fileSizeMb} MB
                     </span>
                   </div>
@@ -268,7 +268,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
           </div>
 
           <div className="rounded-3xl border border-border bg-surface p-8 lg:col-span-5">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-accent">
+            <span className="font-mono text-xs uppercase tracking-widest text-accent">
               [ 03 / ENVIRONMENT ]
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">System Specs</h2>
@@ -280,7 +280,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
                 ['Network', app.requirements.network],
               ].map(([label, val]) => (
                 <div key={label} className="py-3.5">
-                  <dt className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                  <dt className="font-mono text-xs uppercase tracking-widest text-muted">
                     {label}
                   </dt>
                   <dd className="mt-1 font-medium text-fg">{val}</dd>
@@ -295,7 +295,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+            <span className="font-mono text-xs uppercase tracking-widest text-primary">
               [ 04 / VERIFIED GROWERS ]
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">Field Reviews</h2>
@@ -306,7 +306,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="font-display font-bold text-fg">{rev.author}</p>
-                        <p className="font-mono text-[11px] text-muted">{rev.role}</p>
+                        <p className="font-mono text-xs text-muted">{rev.role}</p>
                       </div>
                       <span className="font-mono text-xs text-primary">
                         {'★'.repeat(rev.rating)}
@@ -324,7 +324,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
           </div>
 
           <div className="lg:col-span-6">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-secondary">
+            <span className="font-mono text-xs uppercase tracking-widest text-secondary">
               [ 05 / ANSWERS ]
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">Licensing FAQ</h2>
@@ -358,7 +358,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
       {/* Related Cultivars */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="border-b border-border pb-5">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
+          <span className="font-mono text-xs uppercase tracking-widest text-muted">
             [ NEXT IN THE REEF ]
           </span>
           <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">Related Applications</h2>
@@ -381,11 +381,11 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
             <div>
               <p className="font-display text-sm font-bold text-fg">
                 {app.name}{' '}
-                <span className="font-mono text-[11px] font-normal text-muted">
+                <span className="font-mono text-xs font-normal text-muted">
                   v{app.latestVersion}
                 </span>
               </p>
-              <p className="font-mono text-[11px] text-primary">
+              <p className="font-mono text-xs text-primary">
                 {formatPrice(app.priceCents)} · INSTANT KEY
               </p>
             </div>
@@ -394,13 +394,13 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
           <div className="flex items-center gap-2">
             <a
               href="#interactive-preview"
-              className="hidden rounded-full border border-border px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-fg hover:border-primary sm:inline-flex"
+              className="hidden rounded-full border border-border px-4 py-2 font-mono text-xs uppercase tracking-wider text-fg hover:border-primary sm:inline-flex"
             >
               Demo
             </a>
             <Link
               href="/dashboard"
-              className="hidden items-center gap-1.5 rounded-full border border-border px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-fg hover:border-primary sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-border px-4 py-2 font-mono text-xs uppercase tracking-wider text-fg hover:border-primary sm:inline-flex"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Portal</span>
@@ -408,7 +408,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
             <button
               type="button"
               onClick={handleBuy}
-              className="rounded-full bg-primary px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-primary-fg"
+              className="rounded-full bg-primary px-5 py-2 font-mono text-xs font-bold uppercase tracking-widest text-primary-fg"
             >
               Buy Now
             </button>

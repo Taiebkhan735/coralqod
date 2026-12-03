@@ -72,7 +72,7 @@ export default function LegalPage({ params }: { params: { slug: string } }) {
       <section className="relative overflow-hidden border-b border-border py-16">
         <div className="editorial-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-primary">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">
             [ LEGAL LEDGER · UPDATED {doc.updated} ]
           </p>
           <h1 className="mt-3 font-display text-fluid-2xl font-extrabold text-fg">{doc.title}</h1>

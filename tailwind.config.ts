@@ -14,6 +14,11 @@ const config: Config = {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
+      fontSize: {
+        xs: ['0.8125rem', { lineHeight: '1.45' }],
+        sm: ['0.9375rem', { lineHeight: '1.55' }],
+        base: ['1.0625rem', { lineHeight: '1.65' }],
+      },
       colors: {
         bg: 'rgb(var(--bg-rgb) / <alpha-value>)',
         surface: 'rgb(var(--surface-rgb) / <alpha-value>)',

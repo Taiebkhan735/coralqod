@@ -39,7 +39,7 @@ export default function DashboardPage() {
         <div className="editorial-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative z-10 mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+            <span className="font-mono text-xs uppercase tracking-widest text-primary">
               [ CUSTOMER PORTAL ]
             </span>
             <h1 className="mt-2 font-display text-fluid-2xl font-extrabold text-fg">
@@ -54,7 +54,7 @@ export default function DashboardPage() {
             {(session?.user as { role?: string } | undefined)?.role === 'ADMIN' && (
               <Link
                 href="/admin"
-                className="rounded-full border border-primary/50 bg-primary/10 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary"
+                className="rounded-full border border-primary/50 bg-primary/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary"
               >
                 Admin Console
               </Link>
@@ -63,7 +63,7 @@ export default function DashboardPage() {
               <button
                 type="button"
                 onClick={() => signOut({ callbackUrl: '/' })}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-fg hover:border-accent"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 font-mono text-xs uppercase tracking-wider text-fg hover:border-accent"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign Out</span>
@@ -71,7 +71,7 @@ export default function DashboardPage() {
             ) : (
               <Link
                 href="/login"
-                className="rounded-full bg-primary px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-widest text-primary-fg"
+                className="rounded-full bg-primary px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-primary-fg"
               >
                 Sign In
               </Link>
@@ -82,7 +82,7 @@ export default function DashboardPage() {
 
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <section>
-          <span className="font-mono text-[11px] uppercase tracking-widest text-secondary">
+          <span className="font-mono text-xs uppercase tracking-widest text-secondary">
             [ 01 / ACTIVE LICENSES & RELEASES ]
           </span>
           <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">
@@ -94,7 +94,7 @@ export default function DashboardPage() {
               <div key={item.key} className="rounded-3xl border border-border bg-surface p-7">
                 <div className="flex items-start justify-between border-b border-border pb-4">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-primary">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-primary">
                       <Sparkles className="h-3.5 w-3.5" />
                       [0{idx + 1}] v{item.app.latestVersion} READY
                     </span>
@@ -102,7 +102,7 @@ export default function DashboardPage() {
                       {item.app.name}
                     </h3>
                   </div>
-                  <span className="rounded-full border border-border bg-surface-2 px-3 py-1 font-mono text-[10px] uppercase text-muted">
+                  <span className="rounded-full border border-border bg-surface-2 px-3 py-1 font-mono text-xs uppercase text-muted">
                     3 seats
                   </span>
                 </div>
@@ -115,7 +115,7 @@ export default function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => handleCopy(item.key)}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-wider text-fg hover:text-primary"
+                    className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-fg hover:text-primary"
                   >
                     <Copy className="h-3.5 w-3.5" />
                     <span>{copied === item.key ? 'Copied' : 'Copy'}</span>
@@ -123,12 +123,12 @@ export default function DashboardPage() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] uppercase text-muted">
+                  <span className="font-mono text-xs uppercase text-muted">
                     {item.app.platforms.join(' · ')}
                   </span>
                   <a
                     href={`/api/downloads/${item.app.slug}?key=${encodeURIComponent(item.key)}`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-primary-fg"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-primary-fg"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download Build</span>
@@ -140,7 +140,7 @@ export default function DashboardPage() {
         </section>
 
         <section className="mt-14">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
+          <span className="font-mono text-xs uppercase tracking-widest text-muted">
             [ 02 / BILLING LEDGER ]
           </span>
           <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">
@@ -148,7 +148,7 @@ export default function DashboardPage() {
           </h2>
           <div className="mt-5 overflow-x-auto rounded-3xl border border-border bg-surface">
             <table className="w-full min-w-[540px] text-left text-sm">
-              <thead className="border-b border-border bg-surface-2/60 font-mono text-[11px] uppercase tracking-wider text-muted">
+              <thead className="border-b border-border bg-surface-2/60 font-mono text-xs uppercase tracking-wider text-muted">
                 <tr>
                   <th className="px-6 py-4">Invoice</th>
                   <th className="px-6 py-4">App</th>
@@ -165,7 +165,7 @@ export default function DashboardPage() {
                     <td className="px-6 py-4 font-mono text-xs text-muted">{item.purchasedAt}</td>
                     <td className="px-6 py-4 font-mono text-xs text-fg">{item.amount}</td>
                     <td className="px-6 py-4 text-right">
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] uppercase text-primary">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs uppercase text-primary">
                         <FileText className="h-3.5 w-3.5" />
                         Paid
                       </span>

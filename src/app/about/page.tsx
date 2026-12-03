@@ -44,7 +44,7 @@ export default function AboutPage() {
         <div className="editorial-grid pointer-events-none absolute inset-0 opacity-45" />
         <div className="organic-mesh pointer-events-none absolute inset-0 opacity-50" />
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+          <span className="font-mono text-xs uppercase tracking-widest text-primary">
             [ 03 / STUDIO MANIFESTO ]
           </span>
           <SplitText
@@ -79,7 +79,7 @@ export default function AboutPage() {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-border bg-surface p-8 sm:p-10">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-secondary">
+            <span className="font-mono text-xs uppercase tracking-widest text-secondary">
               [ NEXT STEP ]
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">

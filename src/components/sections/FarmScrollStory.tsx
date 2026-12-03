@@ -58,7 +58,7 @@ export function FarmScrollStory() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:sticky lg:top-20 lg:px-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-primary">
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-primary">
               [ Cultivation Pipeline ]
             </span>
             <h2
@@ -137,7 +137,7 @@ export function FarmScrollStory() {
             </div>
 
             <div className="mt-6 rounded-2xl border border-border bg-bg/70 p-5">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-muted">
+              <p className="font-mono text-xs uppercase tracking-wider text-muted">
                 Stage Benchmark
               </p>
               <p className="mt-1 font-display text-lg font-bold text-primary">{current.metric}</p>

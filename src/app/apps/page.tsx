@@ -61,7 +61,7 @@ export default function CatalogPage() {
         <div className="editorial-grid pointer-events-none absolute inset-0 opacity-45" />
         <div className="organic-mesh pointer-events-none absolute inset-0 opacity-50" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
+          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted">
             <span className="text-primary">[ 01 / CULTIVAR CATALOG ]</span>
             <span>SHOWING {String(filtered.length).padStart(2, '0')} OF {String(CORAL_APPS.length).padStart(2, '0')} RELEASES</span>
           </div>
@@ -118,7 +118,7 @@ export default function CatalogPage() {
             </div>
 
             <div className="flex items-center gap-3 md:col-span-2">
-              <label htmlFor="price-range" className="whitespace-nowrap font-mono text-[11px] uppercase text-muted">
+              <label htmlFor="price-range" className="whitespace-nowrap font-mono text-xs uppercase text-muted">
                 ≤ ${maxPrice}
               </label>
               <input
@@ -154,7 +154,7 @@ export default function CatalogPage() {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border pt-4">
-            <span className="mr-2 font-mono text-[10px] uppercase tracking-widest text-muted">
+            <span className="mr-2 font-mono text-xs uppercase tracking-widest text-muted">
               Filter:
             </span>
             {CATEGORIES.map((cat) => (
@@ -162,7 +162,7 @@ export default function CatalogPage() {
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+                className={`rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
                   category === cat
                     ? 'bg-primary font-bold text-primary-fg'
                     : 'border border-border bg-bg/60 text-muted hover:border-primary/40 hover:text-fg'
@@ -218,7 +218,7 @@ export default function CatalogPage() {
         {/* Bundle Callout */}
         <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-border bg-surface p-8 sm:p-10">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-secondary">
+            <span className="font-mono text-xs uppercase tracking-widest text-secondary">
               [ ALL-ACCESS ECOSYSTEM ]
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-fg sm:text-3xl">

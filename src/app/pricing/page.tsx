@@ -29,7 +29,7 @@ export default function PricingPage() {
         <div className="editorial-grid pointer-events-none absolute inset-0 opacity-45" />
         <div className="organic-mesh pointer-events-none absolute inset-0 opacity-50" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-muted">
+          <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted">
             <span className="text-primary">[ LICENSING & PASSES ]</span>
             <span>14-DAY HARVEST GUARANTEE · INSTANT DELIVERY</span>
           </div>
@@ -56,7 +56,7 @@ export default function PricingPage() {
                     playTone(460, 0.05);
                     setAnnual(false);
                   }}
-                  className={`rounded-full px-5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+                  className={`rounded-full px-5 py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
                     !annual ? 'bg-primary font-bold text-primary-fg' : 'text-muted hover:text-fg'
                   }`}
                 >
@@ -68,7 +68,7 @@ export default function PricingPage() {
                     playTone(540, 0.05);
                     setAnnual(true);
                   }}
-                  className={`rounded-full px-5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+                  className={`rounded-full px-5 py-2 font-mono text-xs uppercase tracking-wider transition-colors ${
                     annual ? 'bg-primary font-bold text-primary-fg' : 'text-muted hover:text-fg'
                   }`}
                 >
@@ -98,11 +98,11 @@ export default function PricingPage() {
                   <div className="flex items-center justify-between border-b border-border pb-4">
                     <span className="font-mono text-xs text-primary">[0{idx + 1}]</span>
                     {tier.badge ? (
-                      <span className="rounded-full bg-primary/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">
+                      <span className="rounded-full bg-primary/15 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
                         {tier.badge}
                       </span>
                     ) : (
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                      <span className="font-mono text-xs uppercase tracking-widest text-muted">
                         LICENSE TIER
                       </span>
                     )}
@@ -124,7 +124,7 @@ export default function PricingPage() {
                         ${price}
                       </motion.span>
                     </AnimatePresence>
-                    <span className="font-mono text-[11px] text-muted">{tier.billingLabel}</span>
+                    <span className="font-mono text-xs text-muted">{tier.billingLabel}</span>
                   </div>
 
                   <ul className="mt-7 space-y-3 text-sm text-muted">
@@ -185,7 +185,7 @@ export default function PricingPage() {
 
           <div className="overflow-x-auto rounded-3xl border border-border bg-surface">
             <table className="w-full min-w-[600px] text-left text-sm">
-              <thead className="border-b border-border bg-surface-2/60 font-mono text-[11px] uppercase tracking-wider text-muted">
+              <thead className="border-b border-border bg-surface-2/60 font-mono text-xs uppercase tracking-wider text-muted">
                 <tr>
                   <th className="px-6 py-4">Capability</th>
                   <th className="px-6 py-4">Single Harvest</th>

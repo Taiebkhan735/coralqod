@@ -117,12 +117,12 @@ export default function CheckoutPage() {
             className="space-y-8 rounded-3xl border border-border bg-surface p-8 lg:col-span-7"
           >
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+              <span className="font-mono text-xs uppercase tracking-widest text-primary">
                 [ 01 / LICENSE RECIPIENT ]
               </span>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="checkout-name" className="block font-mono text-[11px] uppercase text-muted">
+                  <label htmlFor="checkout-name" className="block font-mono text-xs uppercase text-muted">
                     Full Name
                   </label>
                   <input
@@ -136,7 +136,7 @@ export default function CheckoutPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="checkout-email" className="block font-mono text-[11px] uppercase text-muted">
+                  <label htmlFor="checkout-email" className="block font-mono text-xs uppercase text-muted">
                     Delivery Email
                   </label>
                   <input
@@ -153,7 +153,7 @@ export default function CheckoutPage() {
             </div>
 
             <div>
-              <span className="font-mono text-[11px] uppercase tracking-widest text-secondary">
+              <span className="font-mono text-xs uppercase tracking-widest text-secondary">
                 [ 02 / PAYMENT GATEWAY ]
               </span>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -204,7 +204,7 @@ export default function CheckoutPage() {
           </form>
 
           <aside className="rounded-3xl border border-border bg-surface p-8 lg:col-span-5">
-            <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
+            <span className="font-mono text-xs uppercase tracking-widest text-muted">
               [ HARVEST LEDGER ]
             </span>
             <h2 className="mt-2 font-display text-xl font-bold text-fg">Order Summary</h2>
@@ -216,7 +216,7 @@ export default function CheckoutPage() {
                     <p className="font-display font-bold text-fg">
                       {item.name} × {item.quantity}
                     </p>
-                    <p className="font-mono text-[10px] uppercase text-muted">
+                    <p className="font-mono text-xs uppercase text-muted">
                       {item.tier} license
                     </p>
                   </div>
@@ -244,7 +244,7 @@ export default function CheckoutPage() {
                   const res = await applyCoupon(couponInput);
                   setCouponMsg(res.message);
                 }}
-                className="rounded-full border border-border bg-surface-2 px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-fg hover:border-primary"
+                className="rounded-full border border-border bg-surface-2 px-4 py-2 font-mono text-xs uppercase tracking-wider text-fg hover:border-primary"
               >
                 Apply
               </button>

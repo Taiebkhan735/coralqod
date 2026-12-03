@@ -47,7 +47,7 @@ export default function DocsPage() {
       <section className="relative overflow-hidden border-b border-border py-20">
         <div className="editorial-grid pointer-events-none absolute inset-0 opacity-45" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+          <span className="font-mono text-xs uppercase tracking-widest text-primary">
             [ 04 / DOCUMENTATION ]
           </span>
           <SplitText

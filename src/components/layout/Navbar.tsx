@@ -37,10 +37,10 @@ export function Navbar() {
           aria-label="Coralqod Home"
         >
           <span className="flex h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_12px_var(--primary)] transition-transform group-hover:scale-125" />
-          <span className="font-display text-base font-extrabold uppercase tracking-tight text-fg">
+          <span className="font-display text-lg font-extrabold uppercase tracking-tight text-fg">
             Coralqod<span className="text-primary">®</span>
           </span>
-          <span className="hidden font-mono text-[10px] tracking-widest text-muted lg:inline">
+          <span className="hidden font-mono text-xs tracking-wider text-muted lg:inline">
             / APP FARM
           </span>
         </Link>
@@ -53,11 +53,11 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onMouseEnter={() => playTone(480, 0.05)}
-                className={`group flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors ${
+                className={`group flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                   active ? 'bg-surface-2 text-primary' : 'text-muted hover:text-fg'
                 }`}
               >
-                <span className="font-mono text-[10px] opacity-60">{link.idx}</span>
+                <span className="font-mono text-xs opacity-60">{link.idx}</span>
                 <span>{link.label}</span>
               </Link>
             );
@@ -90,7 +90,7 @@ export function Navbar() {
               openCart();
             }}
             aria-label="Open cart"
-            className="relative flex h-8 items-center gap-2 rounded-full border border-border bg-surface px-3.5 font-mono text-[11px] font-medium uppercase tracking-wider text-fg transition-colors hover:border-primary/50"
+            className="relative flex h-9 items-center gap-2 rounded-full border border-border bg-surface px-4 text-xs font-semibold text-fg transition-colors hover:border-primary/50"
           >
             <ShoppingBag className="h-3.5 w-3.5 text-primary" />
             <span className="hidden sm:inline">Bag</span>
@@ -99,7 +99,7 @@ export function Navbar() {
 
           <Link
             href={session ? '/dashboard' : '/login'}
-            className="hidden items-center gap-1.5 rounded-full border border-border bg-surface-2 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider text-fg transition-colors hover:border-primary/50 hover:text-primary sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-full border border-border bg-surface-2 px-4 text-xs font-semibold text-fg transition-colors hover:border-primary/50 hover:text-primary sm:inline-flex"
           >
             <User className="h-3.5 w-3.5" />
             <span>{session ? 'Portal' : 'Access'}</span>

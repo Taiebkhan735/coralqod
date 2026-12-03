@@ -69,7 +69,7 @@ export function CustomCursor() {
   return (
     <motion.div
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full border-2 border-primary font-mono text-[10px] font-bold uppercase tracking-widest text-primary shadow-[0_0_0_1.5px_var(--bg)] backdrop-blur-sm transition-opacity duration-150 ${
+      className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full border-2 border-primary font-mono text-xs font-bold uppercase tracking-widest text-primary shadow-[0_0_0_1.5px_var(--bg)] backdrop-blur-sm transition-opacity duration-150 ${
         isExpanded ? 'bg-surface/90' : 'bg-primary/20'
       } ${visible ? 'opacity-100' : 'opacity-0'}`}
       style={{
@@ -82,7 +82,7 @@ export function CustomCursor() {
       transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 28 }}
     >
       {isExpanded ? (
-        <span className="text-[10px] font-bold tracking-widest text-primary">
+        <span className="text-xs font-bold tracking-widest text-primary">
           {label || (mode === 'drag' ? 'DRAG' : 'CASE')}
         </span>
       ) : (

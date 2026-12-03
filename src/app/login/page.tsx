@@ -54,7 +54,7 @@ export default function LoginPage() {
       <div className="organic-mesh pointer-events-none absolute inset-0 opacity-50" />
 
       <div className="glass-panel relative z-10 w-full max-w-md rounded-3xl p-8 shadow-2xl">
-        <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+        <span className="font-mono text-xs uppercase tracking-widest text-primary">
           [ PORTAL ACCESS ]
         </span>
         <h1 className="mt-2 font-display text-3xl font-extrabold text-fg">
@@ -67,7 +67,7 @@ export default function LoginPage() {
         <form onSubmit={submit} className="mt-6 space-y-4">
           {mode === 'register' && (
             <div>
-              <label htmlFor="login-name" className="block font-mono text-[11px] uppercase text-muted">
+              <label htmlFor="login-name" className="block font-mono text-xs uppercase text-muted">
                 Name
               </label>
               <input
@@ -82,7 +82,7 @@ export default function LoginPage() {
           )}
 
           <div>
-            <label htmlFor="login-email" className="block font-mono text-[11px] uppercase text-muted">
+            <label htmlFor="login-email" className="block font-mono text-xs uppercase text-muted">
               Email
             </label>
             <input
@@ -97,7 +97,7 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label htmlFor="login-password" className="block font-mono text-[11px] uppercase text-muted">
+            <label htmlFor="login-password" className="block font-mono text-xs uppercase text-muted">
               Password
             </label>
             <input
@@ -121,7 +121,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="my-6 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-muted">
+        <div className="my-6 flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-muted">
           <span className="h-px flex-1 bg-border" />
           <span>OAuth Providers</span>
           <span className="h-px flex-1 bg-border" />

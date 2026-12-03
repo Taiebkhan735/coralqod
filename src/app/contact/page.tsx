@@ -26,7 +26,7 @@ export default function ContactPage() {
       <section className="relative overflow-hidden border-b border-border py-20">
         <div className="editorial-grid pointer-events-none absolute inset-0 opacity-45" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+          <span className="font-mono text-xs uppercase tracking-widest text-primary">
             [ DIRECT LINE ]
           </span>
           <SplitText
@@ -59,7 +59,7 @@ export default function ContactPage() {
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="c-name" className="block font-mono text-[11px] uppercase text-muted">
+                <label htmlFor="c-name" className="block font-mono text-xs uppercase text-muted">
                   Name
                 </label>
                 <input
@@ -72,7 +72,7 @@ export default function ContactPage() {
                 />
               </div>
               <div>
-                <label htmlFor="c-email" className="block font-mono text-[11px] uppercase text-muted">
+                <label htmlFor="c-email" className="block font-mono text-xs uppercase text-muted">
                   Email
                 </label>
                 <input
@@ -87,7 +87,7 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <label htmlFor="c-topic" className="block font-mono text-[11px] uppercase text-muted">
+              <label htmlFor="c-topic" className="block font-mono text-xs uppercase text-muted">
                 Topic
               </label>
               <select
@@ -104,7 +104,7 @@ export default function ContactPage() {
             </div>
 
             <div>
-              <label htmlFor="c-msg" className="block font-mono text-[11px] uppercase text-muted">
+              <label htmlFor="c-msg" className="block font-mono text-xs uppercase text-muted">
                 Message
               </label>
               <textarea

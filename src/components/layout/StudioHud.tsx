@@ -26,7 +26,7 @@ export function StudioHud() {
 
   return (
     <div className="pointer-events-none fixed bottom-4 left-4 right-4 z-30 hidden items-center justify-between md:flex">
-      <div className="pointer-events-auto glass-panel flex items-center gap-3 rounded-full px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-muted">
+      <div className="pointer-events-auto glass-panel flex items-center gap-3 rounded-full px-3.5 py-1.5 font-mono text-xs tracking-wider text-muted">
         <span className="text-primary">CORALQOD.FARM</span>
         <span className="text-border">|</span>
         <span>SCROLL {String(scrollPct).padStart(2, '0')}%</span>
@@ -37,7 +37,7 @@ export function StudioHud() {
           type="button"
           onClick={toggleSound}
           aria-label={enabled ? 'Mute studio audio' : 'Enable subtle UI audio'}
-          className="glass-panel inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-fg transition-colors hover:border-primary/50"
+          className="glass-panel inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs tracking-wider text-fg transition-colors hover:border-primary/50"
         >
           {enabled ? (
             <Volume2 className="h-3.5 w-3.5 text-primary" />
@@ -52,7 +52,7 @@ export function StudioHud() {
             type="button"
             onClick={scrollToTop}
             aria-label="Go back to top"
-            className="glass-panel inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-fg transition-colors hover:border-primary/50 hover:text-primary"
+            className="glass-panel inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs tracking-wider text-fg transition-colors hover:border-primary/50 hover:text-primary"
           >
             <span>TOP</span>
             <ArrowUp className="h-3.5 w-3.5" />

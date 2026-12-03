@@ -17,11 +17,11 @@ export function DevicePreview({ app }: { app: CoralApp }) {
           <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-primary/80" />
         </div>
-        <div className="rounded-full border border-border bg-surface-2 px-3 py-0.5 text-[11px] font-mono text-muted">
+        <div className="rounded-full border border-border bg-surface-2 px-3 py-0.5 text-xs font-mono text-muted">
           coralqod://preview/{app.slug} · v{app.latestVersion}
         </div>
         <span
-          className="rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+          className="rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider"
           style={{ backgroundColor: `${app.accentColor}20`, color: app.accentColor }}
         >
           {app.growthStage}
@@ -50,10 +50,10 @@ export function DevicePreview({ app }: { app: CoralApp }) {
                 className="flex items-center justify-between rounded-xl bg-bg/50 px-3 py-2"
               >
                 <div>
-                  <p className="text-[11px] text-muted">{m.label}</p>
+                  <p className="text-xs text-muted">{m.label}</p>
                   <p className="font-display text-sm font-bold text-fg">{m.value}</p>
                 </div>
-                <span className="text-[11px] font-medium" style={{ color: app.accentColor }}>
+                <span className="text-xs font-medium" style={{ color: app.accentColor }}>
                   {m.trend}
                 </span>
               </motion.div>

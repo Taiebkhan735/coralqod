@@ -15,7 +15,7 @@ export default function BlogPage() {
       <section className="relative overflow-hidden border-b border-border py-20 lg:py-24">
         <div className="editorial-grid pointer-events-none absolute inset-0 opacity-45" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+          <span className="font-mono text-xs uppercase tracking-widest text-primary">
             [ 05 / FIELD JOURNAL ]
           </span>
           <SplitText
@@ -34,7 +34,7 @@ export default function BlogPage() {
               id={post.slug}
               className="rounded-3xl border border-border bg-surface p-8 sm:p-10"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 font-mono text-[11px] uppercase tracking-wider text-muted">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4 font-mono text-xs uppercase tracking-wider text-muted">
                 <div className="flex items-center gap-3">
                   <span className="text-primary">[0{idx + 1}]</span>
                   <span className="rounded-full border border-border bg-surface-2 px-3 py-0.5 text-fg">

@@ -33,7 +33,7 @@ export function AppCard({
             <span className="font-mono text-xs font-semibold" style={{ color: app.accentColor }}>
               [{code}]
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-muted">
+            <span className="font-mono text-xs uppercase tracking-widest text-muted">
               {app.category}
             </span>
           </div>
@@ -54,7 +54,7 @@ export function AppCard({
               {app.name}
             </h3>
             {app.badge && (
-              <span className="rounded-full border border-border bg-surface-2 px-3 py-0.5 font-mono text-[10px] uppercase tracking-widest text-muted">
+              <span className="rounded-full border border-border bg-surface-2 px-3 py-0.5 font-mono text-xs uppercase tracking-wider text-muted">
                 {app.badge}
               </span>
             )}
@@ -69,7 +69,7 @@ export function AppCard({
           {app.platforms.map((platform) => (
             <span
               key={platform}
-              className="rounded-full border border-border bg-bg/60 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted"
+              className="rounded-full border border-border bg-bg/60 px-2.5 py-0.5 font-mono text-xs uppercase tracking-wider text-muted"
             >
               {platform}
             </span>
@@ -81,7 +81,7 @@ export function AppCard({
             <span className="font-display text-2xl font-bold text-fg">
               {formatPrice(app.priceCents)}
             </span>
-            <span className="ml-2 font-mono text-[10px] uppercase tracking-wider text-muted">
+            <span className="ml-2 font-mono text-xs uppercase tracking-wider text-muted">
               {app.pricingModel === 'SUBSCRIPTION' ? '/ yr or mo' : 'one-time'}
             </span>
           </div>
@@ -101,7 +101,7 @@ export function AppCard({
                 });
               }}
               aria-label={`Add ${app.name} to basket`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-primary-fg transition-transform hover:scale-105"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-fg transition-transform hover:scale-105"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Harvest</span>

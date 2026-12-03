@@ -62,7 +62,7 @@ export default function AdminPage() {
         <div className="editorial-grid pointer-events-none absolute inset-0 opacity-40" />
         <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-accent">
+            <span className="font-mono text-xs uppercase tracking-widest text-accent">
               [ GREENHOUSE OPERATIONS ]
             </span>
             <h1 className="mt-2 font-display text-fluid-2xl font-extrabold text-fg">
@@ -85,21 +85,21 @@ export default function AdminPage() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-3">
           <div className="bg-surface p-6">
-            <div className="flex items-center justify-between font-mono text-[11px] uppercase text-muted">
+            <div className="flex items-center justify-between font-mono text-xs uppercase text-muted">
               <span>[ 01 / DIRECT REVENUE ]</span>
               <DollarSign className="h-4 w-4 text-primary" />
             </div>
             <p className="mt-3 font-display text-3xl font-extrabold text-fg">$28,490</p>
           </div>
           <div className="bg-surface p-6">
-            <div className="flex items-center justify-between font-mono text-[11px] uppercase text-muted">
+            <div className="flex items-center justify-between font-mono text-xs uppercase text-muted">
               <span>[ 02 / CATALOG APPS ]</span>
               <Package className="h-4 w-4 text-secondary" />
             </div>
             <p className="mt-3 font-display text-3xl font-extrabold text-fg">{apps.length}</p>
           </div>
           <div className="bg-surface p-6">
-            <div className="flex items-center justify-between font-mono text-[11px] uppercase text-muted">
+            <div className="flex items-center justify-between font-mono text-xs uppercase text-muted">
               <span>[ 03 / LICENSE HOLDERS ]</span>
               <Users className="h-4 w-4 text-accent" />
             </div>
@@ -112,12 +112,12 @@ export default function AdminPage() {
             onSubmit={handleCreateApp}
             className="space-y-4 rounded-3xl border border-border bg-surface p-7 lg:col-span-6"
           >
-            <span className="font-mono text-[11px] uppercase tracking-widest text-primary">
+            <span className="font-mono text-xs uppercase tracking-widest text-primary">
               [ RELEASE PUBLISHER ]
             </span>
             <h2 className="font-display text-xl font-bold text-fg">Plant New Application</h2>
             <div>
-              <label htmlFor="app-name" className="block font-mono text-[11px] uppercase text-muted">
+              <label htmlFor="app-name" className="block font-mono text-xs uppercase text-muted">
                 App Name
               </label>
               <input
@@ -131,7 +131,7 @@ export default function AdminPage() {
               />
             </div>
             <div>
-              <label htmlFor="app-tagline" className="block font-mono text-[11px] uppercase text-muted">
+              <label htmlFor="app-tagline" className="block font-mono text-xs uppercase text-muted">
                 Tagline
               </label>
               <input
@@ -144,7 +144,7 @@ export default function AdminPage() {
               />
             </div>
             <div>
-              <label htmlFor="app-price" className="block font-mono text-[11px] uppercase text-muted">
+              <label htmlFor="app-price" className="block font-mono text-xs uppercase text-muted">
                 Price (USD)
               </label>
               <input
@@ -169,12 +169,12 @@ export default function AdminPage() {
             onSubmit={handleCreateCoupon}
             className="space-y-4 rounded-3xl border border-border bg-surface p-7 lg:col-span-6"
           >
-            <span className="font-mono text-[11px] uppercase tracking-widest text-secondary">
+            <span className="font-mono text-xs uppercase tracking-widest text-secondary">
               [ PROMOTIONS ]
             </span>
             <h2 className="font-display text-xl font-bold text-fg">Create Discount Coupon</h2>
             <div>
-              <label htmlFor="coupon-code" className="block font-mono text-[11px] uppercase text-muted">
+              <label htmlFor="coupon-code" className="block font-mono text-xs uppercase text-muted">
                 Coupon Code
               </label>
               <input
@@ -188,7 +188,7 @@ export default function AdminPage() {
               />
             </div>
             <div>
-              <label htmlFor="coupon-percent" className="block font-mono text-[11px] uppercase text-muted">
+              <label htmlFor="coupon-percent" className="block font-mono text-xs uppercase text-muted">
                 Percent Off
               </label>
               <input
@@ -213,7 +213,7 @@ export default function AdminPage() {
 
         <section className="mt-10 overflow-x-auto rounded-3xl border border-border bg-surface">
           <table className="w-full min-w-[540px] text-left text-sm">
-            <thead className="border-b border-border bg-surface-2/60 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <thead className="border-b border-border bg-surface-2/60 font-mono text-xs uppercase tracking-wider text-muted">
               <tr>
                 <th className="px-6 py-4">App</th>
                 <th className="px-6 py-4">Category</th>

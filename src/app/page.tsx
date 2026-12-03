@@ -26,7 +26,7 @@ export default function HomePage() {
         <HeroSeedScene />
 
         {/* Top Editorial Metadata Strip */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-4 pt-8 font-mono text-[11px] uppercase tracking-widest text-muted sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-4 pt-8 font-mono text-xs uppercase tracking-widest text-muted sm:px-6 lg:px-8">
           <span>[ EST. 2026 · DIGITAL APPLICATION FARM ]</span>
           <span className="hidden sm:inline">DIRECT WEB STOREFRONT · 0% MIDDLEMEN</span>
         </div>
@@ -49,14 +49,14 @@ export default function HomePage() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 href="/apps"
-                className="inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-4 font-mono text-xs font-bold uppercase tracking-widest text-primary-fg shadow-[0_0_36px_rgba(16,245,160,0.3)] transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-fg shadow-[0_0_36px_rgba(16,245,160,0.3)] transition-transform hover:scale-[1.02]"
               >
                 <span>Explore Catalog</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/pricing"
-                className="glass-panel inline-flex items-center gap-2 rounded-full px-7 py-4 font-mono text-xs font-semibold uppercase tracking-widest text-fg transition-colors hover:border-primary/60"
+                className="glass-panel inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-semibold text-fg transition-colors hover:border-primary/60"
               >
                 <span>Greenhouse Pass</span>
               </Link>
@@ -68,7 +68,7 @@ export default function HomePage() {
                 <Link
                   key={app.slug}
                   href={`/apps/${app.slug}`}
-                  className="glass-panel inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] text-fg transition-colors hover:border-primary/60"
+                  className="glass-panel inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs text-fg transition-colors hover:border-primary/60"
                 >
                   <span
                     className="h-2 w-2 rounded-full"
@@ -83,7 +83,7 @@ export default function HomePage() {
         </div>
 
         {/* Bottom Architectural Bar */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-border px-4 py-5 font-mono text-[11px] uppercase tracking-wider text-muted sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 border-t border-border px-4 py-5 font-mono text-xs uppercase tracking-wider text-muted sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-6">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-primary" />
@@ -146,7 +146,7 @@ export default function HomePage() {
 
         {flagship && (
           <div className="mt-14">
-            <div className="mb-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted">
+            <div className="mb-4 flex items-center justify-between font-mono text-xs uppercase tracking-widest text-muted">
               <span>[ LIVE SPECIMEN PREVIEW · {flagship.name.toUpperCase()} ]</span>
               <Link href={`/apps/${flagship.slug}`} className="text-primary hover:underline">
                 Open Case Study &rarr;
@@ -168,7 +168,7 @@ export default function HomePage() {
           {FARM_STATS.map((stat, i) => (
             <div key={stat.label} className="flex flex-col justify-between bg-surface p-6 xl:p-8">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                <span className="font-mono text-xs uppercase tracking-widest text-muted">
                   [ METRIC 0{i + 1} ]
                 </span>
                 <span className="h-1.5 w-1.5 rounded-full bg-primary/70" aria-hidden="true" />
@@ -178,7 +178,7 @@ export default function HomePage() {
                   <AnimatedCounter target={stat.value} suffix={stat.suffix} />
                 </span>
               </p>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-muted">
+              <p className="mt-3 font-mono text-xs uppercase tracking-wider text-muted">
                 {stat.label}
               </p>
             </div>
@@ -205,12 +205,12 @@ export default function HomePage() {
               className="flex flex-col justify-between rounded-3xl border border-border bg-surface p-7"
             >
               <div>
-                <span className="font-mono text-[10px] text-primary">0{idx + 1}</span>
-                <p className="mt-4 text-sm leading-relaxed text-fg/90">“{t.quote}”</p>
+                <span className="font-mono text-xs text-primary">0{idx + 1}</span>
+                <p className="mt-4 text-base leading-relaxed text-fg/90">“{t.quote}”</p>
               </div>
               <footer className="mt-8 border-t border-border pt-4">
-                <p className="font-display text-sm font-bold text-fg">{t.author}</p>
-                <p className="font-mono text-[11px] text-muted">{t.role}</p>
+                <p className="font-display text-base font-bold text-fg">{t.author}</p>
+                <p className="font-mono text-xs text-muted">{t.role}</p>
               </footer>
             </blockquote>
           ))}
@@ -247,7 +247,7 @@ export default function HomePage() {
                 <div className="flex items-center justify-between">
                   <h3 className="font-display text-xl font-bold text-fg">{tier.name}</h3>
                   {tier.badge && (
-                    <span className="rounded-full bg-primary/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-primary">
+                    <span className="rounded-full bg-primary/15 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-primary">
                       {tier.badge}
                     </span>
                   )}
@@ -255,14 +255,14 @@ export default function HomePage() {
                 <p className="mt-2 text-sm text-muted">{tier.description}</p>
                 <p className="mt-6 font-display text-4xl font-extrabold text-fg">
                   ${tier.yearlyPrice}
-                  <span className="ml-2 font-mono text-[11px] font-normal text-muted">
+                  <span className="ml-2 font-mono text-xs font-normal text-muted">
                     {tier.billingLabel}
                   </span>
                 </p>
               </div>
               <Link
                 href={tier.href}
-                className={`mt-8 inline-flex items-center justify-center rounded-full px-5 py-3 font-mono text-xs font-bold uppercase tracking-widest transition-colors ${
+                className={`mt-8 inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold transition-colors ${
                   tier.highlighted
                     ? 'bg-primary text-primary-fg'
                     : 'border border-border bg-surface-2 text-fg hover:border-primary/50'

@@ -45,14 +45,14 @@
   --space-16: 8rem;
 
   /* Editorial Fluid Type Scale */
-  --text-xs: clamp(0.72rem, 0.7rem + 0.14vw, 0.8rem);
-  --text-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.95rem);
-  --text-base: clamp(1rem, 0.96rem + 0.22vw, 1.1rem);
-  --text-lg: clamp(1.125rem, 1.04rem + 0.45vw, 1.35rem);
-  --text-xl: clamp(1.4rem, 1.15rem + 1vw, 2rem);
-  --text-2xl: clamp(1.85rem, 1.35rem + 2.1vw, 3.1rem);
-  --text-3xl: clamp(2.4rem, 1.65rem + 3.4vw, 4.5rem);
-  --text-hero: clamp(3rem, 1.9rem + 5.6vw, 6.75rem);
+  --text-xs: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+  --text-sm: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --text-base: clamp(1rem, 0.97rem + 0.18vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.35vw, 1.3rem);
+  --text-xl: clamp(1.25rem, 1.12rem + 0.65vw, 1.65rem);
+  --text-2xl: clamp(1.6rem, 1.35rem + 1.3vw, 2.35rem);
+  --text-3xl: clamp(2rem, 1.55rem + 2.1vw, 3.25rem);
+  --text-hero: clamp(2.5rem, 1.85rem + 3.1vw, 4.35rem);
 }
 
 [data-theme='light'] {
@@ -109,7 +109,7 @@
   h4,
   .font-display {
     font-family: var(--font-display), system-ui, sans-serif;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.02em;
   }
 
   :focus-visible {
@@ -158,19 +158,19 @@
 
 .text-fluid-hero {
   font-size: var(--text-hero);
-  line-height: 0.94;
+  line-height: 1.06;
 }
 .text-fluid-3xl {
   font-size: var(--text-3xl);
-  line-height: 1.02;
+  line-height: 1.1;
 }
 .text-fluid-2xl {
   font-size: var(--text-2xl);
-  line-height: 1.08;
+  line-height: 1.16;
 }
 .text-fluid-xl {
   font-size: var(--text-xl);
-  line-height: 1.2;
+  line-height: 1.24;
 }
 
 ::-webkit-scrollbar {

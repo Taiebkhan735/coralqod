@@ -167,7 +167,7 @@ export function HeroSeedScene() {
               onMouseLeave={() => setActiveSlug((prev) => (prev === node.app.slug ? null : prev))}
               data-cursor="view"
               data-cursor-label="OPEN"
-              className={`pointer-events-auto glass-panel group absolute ${node.position} z-20 w-[268px] xl:w-[296px] rounded-2xl border transition-colors duration-200 will-change-transform ${
+              className={`pointer-events-auto glass-panel group absolute ${node.position} z-20 w-[285px] xl:w-[310px] rounded-2xl border transition-colors duration-200 will-change-transform ${
                 isHovered
                   ? 'border-primary/80 shadow-[0_14px_40px_rgba(0,0,0,0.35)]'
                   : 'border-border hover:border-primary/50'
@@ -199,7 +199,7 @@ export function HeroSeedScene() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span
-                        className="font-mono text-[10px] font-semibold"
+                        className="font-mono text-xs font-semibold"
                         style={{ color: node.app.accentColor }}
                       >
                         [{node.idx}]
@@ -209,7 +209,7 @@ export function HeroSeedScene() {
                       </p>
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary group-hover:opacity-100" />
                     </div>
-                    <p className="truncate font-mono text-[10px] tracking-wider text-muted">
+                    <p className="truncate font-mono text-xs tracking-wider text-muted">
                       {node.shortMeta} · v{node.app.latestVersion}
                     </p>
                   </div>
@@ -219,7 +219,7 @@ export function HeroSeedScene() {
                   type="button"
                   onClick={() => handleQuickAdd(node.app)}
                   aria-label={`Add ${node.app.name} to basket (${formatPrice(node.app.priceCents)})`}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-surface-2 px-2.5 py-1 font-mono text-[10px] font-bold text-fg transition-colors hover:border-primary hover:bg-primary hover:text-primary-fg"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-surface-2 px-2.5 py-1 font-mono text-xs font-bold text-fg transition-colors hover:border-primary hover:bg-primary hover:text-primary-fg"
                 >
                   <span>{formatPrice(node.app.priceCents)}</span>
                   <Plus className="h-3 w-3" />
@@ -237,7 +237,7 @@ export function HeroSeedScene() {
                   >
                     <Link
                       href={`/apps/${node.app.slug}`}
-                      className="block px-4 py-2.5 text-[11px] leading-snug text-muted transition-colors hover:text-fg"
+                      className="block px-4 py-2.5 text-xs leading-snug text-muted transition-colors hover:text-fg"
                     >
                       {node.app.tagline}
                     </Link>

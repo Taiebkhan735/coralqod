@@ -57,7 +57,7 @@ export default function CheckoutSuccessPage() {
           <div className="flex items-center gap-3.5 text-primary">
             <CheckCircle2 className="h-8 w-8" />
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-widest">
+              <p className="font-mono text-xs uppercase tracking-widest">
                 [ FULFILLMENT COMPLETE ]
               </p>
               <h1 className="font-display text-2xl font-extrabold text-fg sm:text-3xl">
@@ -91,14 +91,14 @@ export default function CheckoutSuccessPage() {
                         <button
                           type="button"
                           onClick={() => copyKey(lic.licenseKey)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 font-mono text-[11px] uppercase tracking-wider text-fg hover:border-primary"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 font-mono text-xs uppercase tracking-wider text-fg hover:border-primary"
                         >
                           <Copy className="h-3.5 w-3.5" />
                           <span>{copiedKey === lic.licenseKey ? 'Copied' : 'Copy'}</span>
                         </button>
                         <a
                           href={lic.downloadUrl}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider text-primary-fg"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-primary-fg"
                         >
                           <Download className="h-3.5 w-3.5" />
                           <span>Download</span>

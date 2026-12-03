@@ -13,14 +13,14 @@ export function Footer() {
               An organic-tech application farm cultivating fast, local-first software products sold
               directly through the web with instant license keys.
             </p>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-muted">
+            <p className="mt-4 font-mono text-xs uppercase tracking-wider text-muted">
               Demo code: <code className="rounded bg-surface-2 px-2 py-0.5 text-primary">HARVEST20</code>
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-muted">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-muted">
                 [ 01 Store ]
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-fg/80">
@@ -32,7 +32,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-muted">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-muted">
                 [ 02 Studio ]
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-fg/80">
@@ -44,7 +44,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-widest text-muted">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-muted">
                 [ 03 Legal ]
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-fg/80">
@@ -57,7 +57,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 font-mono text-[11px] uppercase tracking-wider text-muted sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 font-mono text-xs uppercase tracking-wider text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} CORALQOD APPLICATION FARM. ALL RIGHTS RESERVED.</p>
           <p>STRIPE SECURED · INSTANT KEYS · 14-DAY GUARANTEE</p>
         </div>
