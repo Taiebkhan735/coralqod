@@ -54,27 +54,27 @@ export default function HomePage() {
 
   return (
     <div className="relative">
-      {/* 1. Focused Hero */}
-      <section className="relative flex min-h-[84vh] items-center overflow-hidden border-b border-border">
+      {/* 1. Clean Focused Hero */}
+      <section className="relative flex min-h-[68vh] items-center overflow-hidden border-b border-border">
         <HeroSeedScene />
 
-        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <div className="pointer-events-auto max-w-2xl">
+        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="pointer-events-auto max-w-xl">
             <SplitText
               as="h1"
               text="Software built to feel fast and stay yours."
-              className="font-display text-fluid-hero font-extrabold tracking-tight text-fg"
+              className="font-display text-fluid-hero font-bold tracking-tight text-fg"
             />
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
               CoralQod builds focused, local-first desktop and developer tools—sold directly with
               instant license keys, verified installers, and zero subscription bloat.
             </p>
 
-            <div className="mt-9 flex flex-col items-start gap-4">
+            <div className="mt-8 flex flex-col items-start gap-3.5">
               <Link
                 href="/apps"
-                className="inline-flex items-center gap-2.5 rounded-full bg-primary px-8 py-4 text-sm font-bold text-primary-fg shadow-[0_0_36px_rgba(240,103,74,0.3)] transition-transform hover:scale-[1.02]"
+                className="inline-flex items-center gap-2.5 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-primary-fg shadow-sm transition-all hover:scale-[1.02] hover:shadow-md"
               >
                 <span>Browse Apps</span>
                 <ArrowRight className="h-4 w-4" />

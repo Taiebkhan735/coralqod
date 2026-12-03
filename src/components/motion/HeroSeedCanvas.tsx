@@ -143,7 +143,7 @@ function LiquidCrystalSeed({
   }, [particleMap]);
 
   const { positions, colors } = useMemo(() => {
-    const count = 140;
+    const count = 42;
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
 
@@ -153,11 +153,11 @@ function LiquidCrystalSeed({
 
     for (let i = 0; i < count; i++) {
       const t = i / count;
-      const angle = t * Math.PI * 14;
-      const radius = 1.85 + Math.sin(t * Math.PI * 3) * 1.25 + (i % 5) * 0.22;
+      const angle = t * Math.PI * 10;
+      const radius = 1.65 + Math.sin(t * Math.PI * 3) * 0.95 + (i % 4) * 0.18;
       pos[i * 3] = Math.cos(angle) * radius;
-      pos[i * 3 + 1] = (t - 0.5) * 4.0 + Math.cos(angle * 2) * 0.2;
-      pos[i * 3 + 2] = Math.sin(angle) * radius * 0.65;
+      pos[i * 3 + 1] = (t - 0.5) * 3.4 + Math.cos(angle * 2) * 0.15;
+      pos[i * 3 + 2] = Math.sin(angle) * radius * 0.55;
 
       const palette = i % 5 === 0 ? c3 : i % 2 === 0 ? c1 : c2;
       col[i * 3] = palette.r;
@@ -199,9 +199,9 @@ function LiquidCrystalSeed({
   });
 
   return (
-    <group position={[1.65, 0.04, 0]}>
+    <group position={[1.85, 0, 0]}>
       <mesh ref={coreRef}>
-        <sphereGeometry args={[1.15, 64, 64]} />
+        <sphereGeometry args={[1.05, 64, 64]} />
         <shaderMaterial
           vertexShader={VERTEX_SHADER}
           fragmentShader={FRAGMENT_SHADER}
@@ -226,11 +226,11 @@ function LiquidCrystalSeed({
           />
         </bufferGeometry>
         <pointsMaterial
-          size={0.11}
+          size={0.08}
           map={particleMap}
           vertexColors
           transparent
-          opacity={0.85}
+          opacity={0.55}
           alphaTest={0.01}
           sizeAttenuation
           depthWrite={false}
@@ -238,17 +238,13 @@ function LiquidCrystalSeed({
       </points>
 
       <group ref={ringsRef}>
-        <mesh rotation={[Math.PI / 3, 0.25, 0]}>
-          <torusGeometry args={[1.72, 0.005, 12, 96]} />
-          <meshBasicMaterial color="#3A3F5C" transparent opacity={0.3} />
+        <mesh rotation={[Math.PI / 2.8, -0.28, 0.14]}>
+          <torusGeometry args={[1.95, 0.007, 12, 96]} />
+          <meshBasicMaterial color="#F0674A" transparent opacity={0.28} />
         </mesh>
-        <mesh rotation={[Math.PI / 2.6, -0.3, 0.15]}>
-          <torusGeometry args={[2.18, 0.008, 12, 96]} />
-          <meshBasicMaterial color="#F0674A" transparent opacity={0.34} />
-        </mesh>
-        <mesh rotation={[-Math.PI / 4, 0.45, 0.2]}>
-          <torusGeometry args={[2.68, 0.007, 12, 96]} />
-          <meshBasicMaterial color="#6C74A6" transparent opacity={0.26} />
+        <mesh rotation={[-Math.PI / 4, 0.42, 0.18]}>
+          <torusGeometry args={[2.38, 0.006, 12, 96]} />
+          <meshBasicMaterial color="#3A3F5C" transparent opacity={0.22} />
         </mesh>
       </group>
     </group>
