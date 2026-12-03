@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 interface TiltSpotlightCardProps {
@@ -19,24 +19,42 @@ export function TiltSpotlightCard({
   cursorLabel,
 }: TiltSpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number>(0);
   const reduced = useReducedMotion();
-  const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)');
-  const [spotlight, setSpotlight] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduced || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * 9;
-    const rotateX = (0.5 - py) * 9;
-    setTransform(`perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01,1.01,1.01)`);
-    setSpotlight({ x: px * 100, y: py * 100, opacity: 1 });
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      const card = cardRef.current;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const px = (clientX - rect.left) / rect.width;
+      const py = (clientY - rect.top) / rect.height;
+      const rotateY = (px - 0.5) * 7;
+      const rotateX = (0.5 - py) * 7;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01,1.01,1.01)`;
+      if (spotlightRef.current) {
+        spotlightRef.current.style.opacity = '1';
+        spotlightRef.current.style.background = `radial-gradient(380px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, ${accentColor}22, transparent 55%)`;
+      }
+    });
   };
 
   const handleLeave = () => {
-    setTransform('perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)');
-    setSpotlight((prev) => ({ ...prev, opacity: 0 }));
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    if (cardRef.current) {
+      cardRef.current.style.transform =
+        'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+    }
+    if (spotlightRef.current) {
+      spotlightRef.current.style.opacity = '0';
+    }
   };
 
   return (
@@ -46,19 +64,13 @@ export function TiltSpotlightCard({
       data-cursor-label={cursorLabel}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      style={{ transform }}
-      className={`group relative overflow-hidden rounded-3xl border border-border bg-surface/90 p-6 transition-transform duration-200 ease-out will-change-transform ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-border bg-surface/95 p-6 transition-transform duration-200 ease-out will-change-transform ${className}`}
     >
-      {/* Animated cursor-following spotlight */}
       <div
+        ref={spotlightRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          opacity: spotlight.opacity,
-          background: `radial-gradient(420px circle at ${spotlight.x}% ${spotlight.y}%, ${accentColor}22, transparent 55%)`,
-        }}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300"
       />
-      {/* Animated gradient border glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"

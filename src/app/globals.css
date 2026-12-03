@@ -131,21 +131,10 @@
     radial-gradient(circle at 52% 84%, var(--mesh-3), transparent 50%);
 }
 
-/* Subtle Tiled Grain Overlay (low GPU cost vs full-viewport SVG filter) */
-.noise-overlay {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  opacity: 0.02;
-  background-image: radial-gradient(rgba(128, 128, 140, 0.4) 0.5px, transparent 0.5px);
-  background-size: 4px 4px;
-}
-
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px) saturate(130%);
-  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--glass-border);
 }
 

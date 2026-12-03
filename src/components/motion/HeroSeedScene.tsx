@@ -52,8 +52,8 @@ export function HeroSeedScene() {
   const { addItem } = useCart();
   const { playTone } = useSound();
   const containerRef = useRef<HTMLDivElement>(null);
+  const orbitalLayerRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
-  const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [mountCanvas, setMountCanvas] = useState(false);
   const [inView, setInView] = useState(true);
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -82,15 +82,24 @@ export function HeroSeedScene() {
       observer.observe(el);
     }
 
+    let rafId = 0;
     const onMove = (e: MouseEvent) => {
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * -2;
       mouseRef.current = { x: nx, y: ny };
-      setParallax({ x: nx * 12, y: ny * -10 });
+      if (!rafId && orbitalLayerRef.current) {
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          if (orbitalLayerRef.current) {
+            orbitalLayerRef.current.style.transform = `translate3d(${(nx * 10).toFixed(1)}px, ${(ny * -8).toFixed(1)}px, 0)`;
+          }
+        });
+      }
     };
     window.addEventListener('mousemove', onMove, { passive: true });
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       if (typeof idleId === 'number' && 'cancelIdleCallback' in window) {
         window.cancelIdleCallback(idleId);
       } else {
@@ -119,9 +128,19 @@ export function HeroSeedScene() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="editorial-grid absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_85%_80%_at_55%_45%,black_35%,transparent_100%)]" />
 
-        {/* GPU-friendly atmospheric aurora wash */}
-        <div className="absolute -left-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-primary/10 blur-[80px] will-change-transform" />
-        <div className="absolute right-[-6%] top-[16%] h-[28rem] w-[28rem] rounded-full bg-secondary/12 blur-[90px] will-change-transform" />
+        {/* Lightweight CSS radial atmospheric wash (zero GPU blur filter cost) */}
+        <div
+          className="absolute -left-24 -top-24 h-[30rem] w-[30rem] rounded-full opacity-80"
+          style={{
+            background: 'radial-gradient(circle, rgba(var(--primary-rgb) / 0.14) 0%, transparent 68%)',
+          }}
+        />
+        <div
+          className="absolute right-[-6%] top-[16%] h-[30rem] w-[30rem] rounded-full opacity-80"
+          style={{
+            background: 'radial-gradient(circle, rgba(var(--secondary-rgb) / 0.14) 0%, transparent 68%)',
+          }}
+        />
 
         {/* Custom GLSL WebGL Seed Core (idle-mounted, auto-paused offscreen) */}
         {!reduced && mountCanvas && (
@@ -132,33 +151,26 @@ export function HeroSeedScene() {
       </div>
 
       {/* Interactive Animated Product Nodes (Desktop Orbital Layer) */}
-      <div className="hidden lg:block" aria-label="Featured Coralqod Products">
+      <div
+        ref={orbitalLayerRef}
+        className="hidden will-change-transform lg:block"
+        aria-label="Featured Coralqod Products"
+      >
         {productNodes.map((node, index) => {
           const isHovered = activeSlug === node.app.slug;
           return (
             <motion.div
               key={node.app.slug}
-              initial={reduced ? false : { opacity: 0, y: 18, scale: 0.94 }}
+              initial={reduced ? false : { opacity: 0, y: 16, scale: 0.96 }}
               animate={{
                 opacity: 1,
-                scale: isHovered ? 1.04 : 1,
-                x: reduced ? 0 : parallax.x * node.parallaxScale,
-                y: reduced ? 0 : isHovered ? 0 : [...node.floatOffset],
+                scale: isHovered ? 1.03 : 1,
+                y: 0,
               }}
               transition={{
-                opacity: { duration: 0.5, delay: 0.12 + index * 0.1 },
-                scale: { type: 'spring', stiffness: 360, damping: 24 },
-                x: { type: 'spring', stiffness: 120, damping: 20 },
-                y:
-                  reduced || isHovered
-                    ? { type: 'spring', stiffness: 260, damping: 22 }
-                    : {
-                        duration: node.floatDuration,
-                        repeat: Infinity,
-                        repeatType: 'mirror',
-                        ease: 'easeInOut',
-                        delay: index * 0.45,
-                      },
+                opacity: { duration: 0.35, delay: 0.06 + index * 0.06 },
+                scale: { type: 'spring', stiffness: 360, damping: 26 },
+                y: { duration: 0.35, delay: 0.06 + index * 0.06 },
               }}
               onMouseEnter={() => {
                 setActiveSlug(node.app.slug);

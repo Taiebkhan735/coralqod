@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
@@ -13,10 +13,14 @@ export function CustomCursor() {
   const [mode, setMode] = useState<CursorMode>('default');
   const [label, setLabel] = useState('');
 
+  const visibleRef = useRef(false);
+  const modeRef = useRef<CursorMode>('default');
+  const labelRef = useRef('');
+
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const smoothX = useSpring(x, { damping: 26, stiffness: 380, mass: 0.35 });
-  const smoothY = useSpring(y, { damping: 26, stiffness: 380, mass: 0.35 });
+  const smoothX = useSpring(x, { damping: 28, stiffness: 450, mass: 0.25 });
+  const smoothY = useSpring(y, { damping: 28, stiffness: 450, mass: 0.25 });
 
   useEffect(() => {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -30,27 +34,37 @@ export function CustomCursor() {
     document.documentElement.classList.add('custom-cursor-active');
 
     const onMove = (e: MouseEvent) => {
-      setVisible(true);
       x.set(e.clientX);
       y.set(e.clientY);
 
-      const target = (e.target as HTMLElement | null)?.closest('[data-cursor]');
-      const cursorType = target?.getAttribute('data-cursor') as CursorMode | null;
-      const cursorLabel = target?.getAttribute('data-cursor-label') || '';
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
 
-      if (cursorType) {
-        setMode(cursorType);
-        setLabel(cursorLabel);
-      } else if ((e.target as HTMLElement | null)?.closest('a, button, [role="button"]')) {
-        setMode('hover');
-        setLabel('');
-      } else {
-        setMode('default');
-        setLabel('');
+      const el = e.target as HTMLElement | null;
+      const target = el?.closest('[data-cursor]');
+      const nextMode: CursorMode =
+        (target?.getAttribute('data-cursor') as CursorMode | null) ||
+        (el?.closest('a, button, [role="button"]') ? 'hover' : 'default');
+      const nextLabel = target?.getAttribute('data-cursor-label') || '';
+
+      if (nextMode !== modeRef.current) {
+        modeRef.current = nextMode;
+        setMode(nextMode);
+      }
+      if (nextLabel !== labelRef.current) {
+        labelRef.current = nextLabel;
+        setLabel(nextLabel);
       }
     };
 
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setVisible(false);
+      }
+    };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     document.documentElement.addEventListener('mouseleave', onLeave);
@@ -63,14 +77,14 @@ export function CustomCursor() {
 
   if (!enabled) return null;
 
-  const size = mode === 'view' || mode === 'drag' ? 84 : mode === 'hover' ? 38 : 16;
+  const size = mode === 'view' || mode === 'drag' ? 76 : mode === 'hover' ? 36 : 16;
   const isExpanded = mode === 'view' || mode === 'drag';
 
   return (
     <motion.div
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full border-2 border-primary font-mono text-xs font-bold uppercase tracking-widest text-primary shadow-[0_0_0_1.5px_var(--bg)] backdrop-blur-sm transition-opacity duration-150 ${
-        isExpanded ? 'bg-surface/90' : 'bg-primary/20'
+      className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full border-2 border-primary font-mono text-xs font-bold uppercase tracking-widest text-primary shadow-[0_0_0_1.5px_var(--bg)] transition-opacity duration-150 will-change-transform ${
+        isExpanded ? 'bg-surface/95' : 'bg-primary/20'
       } ${visible ? 'opacity-100' : 'opacity-0'}`}
       style={{
         x: reducedMotion ? x : smoothX,
@@ -79,7 +93,7 @@ export function CustomCursor() {
         translateY: '-50%',
       }}
       animate={{ width: size, height: size }}
-      transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 28 }}
+      transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 28 }}
     >
       {isExpanded ? (
         <span className="text-xs font-bold tracking-widest text-primary">

@@ -56,7 +56,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SoundProvider>
             <MotionProvider>
               <CartProvider>
-                <div className="noise-overlay" aria-hidden="true" />
                 <CustomCursor />
                 <div className="relative flex min-h-screen flex-col">
                   <Navbar />

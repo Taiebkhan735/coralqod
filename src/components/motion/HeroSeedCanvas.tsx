@@ -35,10 +35,10 @@ const VERTEX_SHADER = /* glsl */ `
     vec3 tangent = normalize(cross(up, normal));
     vec3 bitangent = normalize(cross(normal, tangent));
 
-    float eps = 0.015;
+    float eps = 0.025;
     vec3 p0 = displacePoint(position, normal, uTime, uMouse);
-    vec3 p1 = displacePoint(position + tangent * eps, normalize(position + tangent * eps), uTime, uMouse);
-    vec3 p2 = displacePoint(position + bitangent * eps, normalize(position + bitangent * eps), uTime, uMouse);
+    vec3 p1 = displacePoint(position + tangent * eps, normal, uTime, uMouse);
+    vec3 p2 = displacePoint(position + bitangent * eps, normal, uTime, uMouse);
 
     vec3 displacedNormal = normalize(cross(p1 - p0, p2 - p0));
     if (dot(displacedNormal, normal) < 0.0) {
@@ -201,7 +201,7 @@ function LiquidCrystalSeed({
   return (
     <group position={[1.65, 0.04, 0]}>
       <mesh ref={coreRef}>
-        <sphereGeometry args={[1.15, 128, 128]} />
+        <sphereGeometry args={[1.15, 64, 64]} />
         <shaderMaterial
           vertexShader={VERTEX_SHADER}
           fragmentShader={FRAGMENT_SHADER}
@@ -239,15 +239,15 @@ function LiquidCrystalSeed({
 
       <group ref={ringsRef}>
         <mesh rotation={[Math.PI / 3, 0.25, 0]}>
-          <torusGeometry args={[1.72, 0.005, 16, 160]} />
+          <torusGeometry args={[1.72, 0.005, 12, 96]} />
           <meshBasicMaterial color="#3A3F5C" transparent opacity={0.3} />
         </mesh>
         <mesh rotation={[Math.PI / 2.6, -0.3, 0.15]}>
-          <torusGeometry args={[2.18, 0.008, 16, 160]} />
+          <torusGeometry args={[2.18, 0.008, 12, 96]} />
           <meshBasicMaterial color="#F0674A" transparent opacity={0.34} />
         </mesh>
         <mesh rotation={[-Math.PI / 4, 0.45, 0.2]}>
-          <torusGeometry args={[2.68, 0.007, 16, 160]} />
+          <torusGeometry args={[2.68, 0.007, 12, 96]} />
           <meshBasicMaterial color="#6C74A6" transparent opacity={0.26} />
         </mesh>
       </group>
@@ -265,7 +265,7 @@ export default function HeroSeedCanvas({
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0, 6.2], fov: 45 }}
       gl={{
         antialias: true,

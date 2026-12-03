@@ -9,8 +9,9 @@ const ICONS = [Sprout, Sun, PackageCheck, Rocket];
 
 export function FarmScrollStory() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0.25);
+  const activeIndexRef = useRef(0);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -23,12 +24,20 @@ export function FarmScrollStory() {
       if (!el) return;
 
       const rect = el.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+
       const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
       const passed = Math.min(scrollable, Math.max(0, -rect.top));
-      const p = passed / scrollable;
+      const p = Math.max(0.08, passed / scrollable);
 
-      setProgress(Math.max(0.08, p));
-      setActiveIndex(Math.min(3, Math.floor(p * 3.99)));
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${p})`;
+      }
+      const nextIndex = Math.min(3, Math.floor(p * 3.99));
+      if (nextIndex !== activeIndexRef.current) {
+        activeIndexRef.current = nextIndex;
+        setActiveIndex(nextIndex);
+      }
     };
 
     const onScroll = () => {
@@ -77,8 +86,9 @@ export function FarmScrollStory() {
         {/* Scrubbed progress rail */}
         <div className="mt-8 h-1 w-full overflow-hidden rounded-full bg-surface-2">
           <div
-            className="h-full origin-left rounded-full bg-gradient-to-r from-primary via-secondary to-accent transition-transform duration-150"
-            style={{ transform: `scaleX(${progress})` }}
+            ref={progressBarRef}
+            className="h-full origin-left rounded-full bg-gradient-to-r from-primary via-secondary to-accent transition-transform duration-150 will-change-transform"
+            style={{ transform: 'scaleX(0.25)' }}
           />
         </div>
 
@@ -92,8 +102,11 @@ export function FarmScrollStory() {
                   key={stage.step}
                   type="button"
                   onClick={() => {
+                    activeIndexRef.current = idx;
                     setActiveIndex(idx);
-                    setProgress((idx + 1) / 4);
+                    if (progressBarRef.current) {
+                      progressBarRef.current.style.transform = `scaleX(${(idx + 1) / 4})`;
+                    }
                   }}
                   className={`group rounded-3xl border p-5 text-left transition-colors ${
                     isActive
