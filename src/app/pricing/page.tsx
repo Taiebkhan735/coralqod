@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 import { Check, ArrowRight } from 'lucide-react';
 import { GREENHOUSE_PASS_PLANS, PRICING_TIERS } from '@/lib/apps-data';
@@ -112,18 +111,12 @@ export default function PricingPage() {
                   <p className="mt-2 text-sm text-muted">{tier.description}</p>
 
                   <div className="mt-7 flex items-baseline gap-2 border-y border-border py-5">
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={`${tier.id}-${price}`}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.2 }}
-                        className="font-display text-5xl font-extrabold text-fg"
-                      >
-                        {tier.pricePrefix}${price}
-                      </motion.span>
-                    </AnimatePresence>
+                    <span
+                      key={`${tier.id}-${price}`}
+                      className="font-display text-5xl font-extrabold text-fg"
+                    >
+                      {tier.pricePrefix}${price}
+                    </span>
                     <span className="font-mono text-xs text-muted">{tier.billingLabel}</span>
                   </div>
 

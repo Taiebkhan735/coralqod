@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Search, SlidersHorizontal, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { CORAL_APPS, type AppCategory, type Platform } from '@/lib/apps-data';
@@ -175,23 +174,14 @@ export default function CatalogPage() {
           </div>
         </div>
 
-        {/* Animated Card Grid */}
-        <motion.div layout className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((app, index) => (
-              <motion.div
-                key={app.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25 }}
-              >
-                <AppCard app={app} index={index} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        {/* Card Grid */}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filtered.map((app, index) => (
+            <div key={app.slug}>
+              <AppCard app={app} index={index} />
+            </div>
+          ))}
+        </div>
 
         {filtered.length === 0 && (
           <div className="mt-12 rounded-3xl border border-border bg-surface p-14 text-center">
