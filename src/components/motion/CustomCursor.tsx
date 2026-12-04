@@ -26,10 +26,8 @@ export function CustomCursor() {
       return;
     }
 
-    setEnabled(true);
-    document.documentElement.classList.add('custom-cursor-active');
-
     let rafId = 0;
+    let activated = false;
     const tick = () => {
       const p = posRef.current;
       if (reducedMotion) {
@@ -50,6 +48,11 @@ export function CustomCursor() {
     };
 
     const onMove = (e: MouseEvent) => {
+      if (!activated) {
+        activated = true;
+        setEnabled(true);
+        document.documentElement.classList.add('custom-cursor-active');
+      }
       posRef.current.tx = e.clientX;
       posRef.current.ty = e.clientY;
       if (!rafId) rafId = requestAnimationFrame(tick);

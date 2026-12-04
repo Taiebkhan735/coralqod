@@ -47,7 +47,6 @@ export function FarmScrollStory() {
       }
     };
 
-    updateFromScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     return () => {
