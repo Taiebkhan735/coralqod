@@ -3,7 +3,7 @@ import { CoralqodLogo } from '@/components/ui/CoralqodLogo';
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface/50">
+    <footer className="border-t border-border bg-surface/50 [content-visibility:auto] [contain-intrinsic-size:auto_420px]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">

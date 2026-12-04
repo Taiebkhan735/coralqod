@@ -68,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <CustomCursor />
                 <div className="relative flex min-h-screen flex-col">
                   <Navbar />
-                  <main className="min-w-0 flex-1 overflow-x-clip">
+                  <main className="min-w-0 flex-1 overflow-x-clip [&>div>section:nth-of-type(n+2)]:[content-visibility:auto] [&>div>section:nth-of-type(n+2)]:[contain-intrinsic-size:auto_600px]">
                     <PageTransition>{children}</PageTransition>
                   </main>
                   <Footer />
