@@ -18,16 +18,29 @@ export function HeroSeedScene() {
 
   useEffect(() => {
     if (reduced) return;
+    if (!window.matchMedia('(min-width: 640px)').matches) return;
 
-    // Defer lightweight WebGL canvas until idle (and skip heavy GPU work on narrow phones)
-    const isTabletOrDesktop = window.matchMedia('(min-width: 640px)').matches;
-    let idleId: number | ReturnType<typeof setTimeout> | undefined;
-    if (isTabletOrDesktop) {
-      idleId =
-        'requestIdleCallback' in window
-          ? window.requestIdleCallback(() => setMountCanvas(true), { timeout: 900 })
-          : setTimeout(() => setMountCanvas(true), 250);
-    }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const events: (keyof WindowEventMap)[] = ['pointermove', 'pointerdown', 'scroll', 'keydown', 'touchstart'];
+    const cleanup = () => {
+      if (timer) clearTimeout(timer);
+      events.forEach((ev) => window.removeEventListener(ev, activate));
+    };
+    const activate = () => {
+      cleanup();
+      setMountCanvas(true);
+    };
+
+    events.forEach((ev) => window.addEventListener(ev, activate, { once: true, passive: true }));
+    timer = setTimeout(activate, 5500);
+
+    return cleanup;
+  }, [reduced]);
+
+  useEffect(() => {
+    if (reduced) return;
+
+    const idleId: number | ReturnType<typeof setTimeout> | undefined = undefined;
 
     const el = containerRef.current;
     let observer: IntersectionObserver | null = null;
@@ -78,9 +91,11 @@ export function HeroSeedScene() {
           }}
         />
 
-        {/* Lightweight zero-JS visual orb fallback on narrow mobile */}
+        {/* Lightweight zero-JS visual orb fallback while WebGL is deferred or on narrow mobile */}
         <div
-          className="absolute -right-16 top-1/2 h-60 w-60 -translate-y-1/2 rounded-full opacity-85 sm:hidden"
+          className={`pointer-events-none absolute -right-16 top-1/2 h-60 w-60 -translate-y-1/2 rounded-full transition-opacity duration-500 sm:right-[10%] sm:h-[340px] sm:w-[340px] lg:right-[12%] lg:h-[400px] lg:w-[400px] ${
+            mountCanvas && !reduced ? 'sm:opacity-0' : 'opacity-85'
+          }`}
           style={{
             background:
               'radial-gradient(circle at 35% 35%, rgba(240,103,74,0.85), rgba(58,63,92,0.75) 65%, transparent 72%)',

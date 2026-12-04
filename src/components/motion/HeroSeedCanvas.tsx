@@ -236,7 +236,7 @@ export default function HeroSeedCanvas({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'high-performance' });
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'high-performance' });
     if (!gl) return;
 
     const sphereProg = createProgram(gl, SPHERE_VS, SPHERE_FS);
@@ -244,7 +244,7 @@ export default function HeroSeedCanvas({
     const ringProg = createProgram(gl, RING_VS, RING_FS);
     if (!sphereProg || !particleProg || !ringProg) return;
 
-    const sphere = buildSphere(1.15, 44);
+    const sphere = buildSphere(1.15, 28);
     const sphereVbo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, sphereVbo);
     gl.bufferData(gl.ARRAY_BUFFER, sphere.vertices, gl.STATIC_DRAW);
@@ -319,6 +319,27 @@ export default function HeroSeedCanvas({
     let smoothMy = 0;
     let rotX = 0;
 
+    const sLoc = {
+      pos: gl.getAttribLocation(sphereProg, 'aPosition'),
+      proj: gl.getUniformLocation(sphereProg, 'uProj'),
+      mv: gl.getUniformLocation(sphereProg, 'uModelView'),
+      time: gl.getUniformLocation(sphereProg, 'uTime'),
+      mouse: gl.getUniformLocation(sphereProg, 'uMouse'),
+    };
+    const rLoc = {
+      pos: gl.getAttribLocation(ringProg, 'aPosition'),
+      proj: gl.getUniformLocation(ringProg, 'uProj'),
+      mv: gl.getUniformLocation(ringProg, 'uModelView'),
+      color: gl.getUniformLocation(ringProg, 'uColor'),
+    };
+    const pLoc = {
+      pos: gl.getAttribLocation(particleProg, 'aPosition'),
+      col: gl.getAttribLocation(particleProg, 'aColor'),
+      proj: gl.getUniformLocation(particleProg, 'uProj'),
+      mv: gl.getUniformLocation(particleProg, 'uModelView'),
+      dpr: gl.getUniformLocation(particleProg, 'uDpr'),
+    };
+
     const render = (now: number) => {
       rafId = requestAnimationFrame(render);
       if (!activeRef.current) return;
@@ -338,58 +359,46 @@ export default function HeroSeedCanvas({
       // 1. Draw Sphere
       gl.useProgram(sphereProg);
       gl.bindBuffer(gl.ARRAY_BUFFER, sphereVbo);
-      const sPosLoc = gl.getAttribLocation(sphereProg, 'aPosition');
-      gl.enableVertexAttribArray(sPosLoc);
-      gl.vertexAttribPointer(sPosLoc, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(sLoc.pos);
+      gl.vertexAttribPointer(sLoc.pos, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, sphereIbo);
 
-      gl.uniformMatrix4fv(gl.getUniformLocation(sphereProg, 'uProj'), false, proj);
-      gl.uniformMatrix4fv(
-        gl.getUniformLocation(sphereProg, 'uModelView'),
-        false,
-        modelMatrix(groupX, groupY, camZ, rotX, t * 0.18, 0)
-      );
-      gl.uniform1f(gl.getUniformLocation(sphereProg, 'uTime'), t);
-      gl.uniform2f(gl.getUniformLocation(sphereProg, 'uMouse'), smoothMx, smoothMy);
+      gl.uniformMatrix4fv(sLoc.proj, false, proj);
+      gl.uniformMatrix4fv(sLoc.mv, false, modelMatrix(groupX, groupY, camZ, rotX, t * 0.18, 0));
+      gl.uniform1f(sLoc.time, t);
+      gl.uniform2f(sLoc.mouse, smoothMx, smoothMy);
       gl.drawElements(gl.TRIANGLES, sphere.indices.length, gl.UNSIGNED_SHORT, 0);
 
       // 2. Draw Rings
       gl.useProgram(ringProg);
-      gl.uniformMatrix4fv(gl.getUniformLocation(ringProg, 'uProj'), false, proj);
-      const rPosLoc = gl.getAttribLocation(ringProg, 'aPosition');
+      gl.uniformMatrix4fv(rLoc.proj, false, proj);
       for (const ring of ringData) {
         gl.bindBuffer(gl.ARRAY_BUFFER, ring.vbo);
-        gl.enableVertexAttribArray(rPosLoc);
-        gl.vertexAttribPointer(rPosLoc, 3, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(rLoc.pos);
+        gl.vertexAttribPointer(rLoc.pos, 3, gl.FLOAT, false, 0, 0);
         gl.uniformMatrix4fv(
-          gl.getUniformLocation(ringProg, 'uModelView'),
+          rLoc.mv,
           false,
           modelMatrix(groupX + smoothMx * 0.25, groupY, camZ, ring.rot[0], ring.rot[1] + t * 0.07, ring.rot[2])
         );
-        gl.uniform4fv(gl.getUniformLocation(ringProg, 'uColor'), ring.color);
+        gl.uniform4fv(rLoc.color, ring.color);
         gl.drawArrays(gl.LINE_LOOP, 0, ringSegs);
       }
 
       // 3. Draw Particles
       gl.depthMask(false);
       gl.useProgram(particleProg);
-      gl.uniformMatrix4fv(gl.getUniformLocation(particleProg, 'uProj'), false, proj);
-      gl.uniformMatrix4fv(
-        gl.getUniformLocation(particleProg, 'uModelView'),
-        false,
-        modelMatrix(groupX, groupY, camZ, 0, -t * 0.05, 0)
-      );
-      gl.uniform1f(gl.getUniformLocation(particleProg, 'uDpr'), dpr);
+      gl.uniformMatrix4fv(pLoc.proj, false, proj);
+      gl.uniformMatrix4fv(pLoc.mv, false, modelMatrix(groupX, groupY, camZ, 0, -t * 0.05, 0));
+      gl.uniform1f(pLoc.dpr, dpr);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, pPosVbo);
-      const pPosLoc = gl.getAttribLocation(particleProg, 'aPosition');
-      gl.enableVertexAttribArray(pPosLoc);
-      gl.vertexAttribPointer(pPosLoc, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(pLoc.pos);
+      gl.vertexAttribPointer(pLoc.pos, 3, gl.FLOAT, false, 0, 0);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, pColVbo);
-      const pColLoc = gl.getAttribLocation(particleProg, 'aColor');
-      gl.enableVertexAttribArray(pColLoc);
-      gl.vertexAttribPointer(pColLoc, 3, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(pLoc.col);
+      gl.vertexAttribPointer(pLoc.col, 3, gl.FLOAT, false, 0, 0);
 
       gl.drawArrays(gl.POINTS, 0, pCount);
       gl.depthMask(true);
