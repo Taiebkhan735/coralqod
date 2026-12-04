@@ -4,7 +4,7 @@ const LICENSE_SECRET =
   process.env.LICENSE_SIGNING_SECRET || 'coralqod-dev-license-secret-change-in-prod';
 
 /**
- * Generates a deterministic-format, cryptographically unique Coralqod license key.
+ * Generates a deterministic-format, cryptographically unique CoralQod license key.
  * Example: CQOD-7F9A-3C12-B8E4-91D0
  */
 export function generateLicenseKey(appSlug: string, orderId: string): string {

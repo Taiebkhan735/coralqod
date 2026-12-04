@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -19,59 +18,39 @@ export function MagneticButton({
 }: MagneticButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
   const reduced = useReducedMotion();
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (reduced || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const relX = (e.clientX - rect.left - rect.width / 2) * 0.22;
-    const relY = (e.clientY - rect.top - rect.height / 2) * 0.22;
-    setPos({ x: relX, y: relY });
+    const relX = (e.clientX - rect.left - rect.width / 2) * 0.2;
+    const relY = (e.clientY - rect.top - rect.height / 2) * 0.2;
+    ref.current.style.transform = `translate3d(${relX.toFixed(1)}px, ${relY.toFixed(1)}px, 0)`;
   };
 
-  const handleMouseLeave = () => setPos({ x: 0, y: 0 });
-
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (!reduced && ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      const id = Date.now();
-      setRipples((prev) => [...prev, { id, x: e.clientX - rect.left, y: e.clientY - rect.top }]);
-      setTimeout(() => {
-        setRipples((prev) => prev.filter((r) => r.id !== id));
-      }, 600);
+  const handleMouseLeave = () => {
+    if (ref.current) {
+      ref.current.style.transform = 'translate3d(0, 0, 0)';
     }
-    onClick?.(e);
   };
 
   const baseStyles =
     variant === 'primary'
-      ? 'bg-primary text-primary-fg font-semibold shadow-[0_0_30px_rgba(240,103,74,0.28)] hover:shadow-[0_0_42px_rgba(240,103,74,0.45)]'
+      ? 'bg-primary text-primary-fg font-semibold shadow-[0_0_24px_rgba(240,103,74,0.25)] hover:shadow-[0_0_32px_rgba(240,103,74,0.4)]'
       : variant === 'secondary'
       ? 'glass-panel text-fg border border-border hover:border-primary/50'
       : 'text-fg hover:bg-surface-2';
 
   return (
-    <motion.button
+    <button
       ref={ref}
       type={rest.type ?? 'button'}
-      animate={{ x: pos.x, y: pos.y }}
-      transition={{ type: 'spring', stiffness: 320, damping: 20, mass: 0.4 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      onClick={handleClick}
-      className={`relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm transition-colors focus-visible:outline-none ${baseStyles} ${className}`}
-      {...(rest as Record<string, unknown>)}
+      onClick={onClick}
+      className={`relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm transition-[transform,box-shadow,colors] duration-200 focus-visible:outline-none ${baseStyles} ${className}`}
+      {...rest}
     >
-      {ripples.map((r) => (
-        <span
-          key={r.id}
-          aria-hidden="true"
-          className="pointer-events-none absolute h-24 w-24 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full bg-white/30"
-          style={{ left: r.x, top: r.y, animationDuration: '550ms', animationIterationCount: 1 }}
-        />
-      ))}
       <span className="relative z-10 inline-flex items-center gap-2">{children}</span>
-    </motion.button>
+    </button>
   );
 }

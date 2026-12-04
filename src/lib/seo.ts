@@ -40,7 +40,7 @@ export function organizationJsonLd() {
     name: 'CoralQod',
     url: SITE_URL,
     description:
-      'CoralQod is an organic-tech application farm cultivating fast, local-first software applications sold directly through the web.',
+      'CoralQod is an independent software studio crafting fast, local-first software applications sold directly through the web.',
   };
 }
 

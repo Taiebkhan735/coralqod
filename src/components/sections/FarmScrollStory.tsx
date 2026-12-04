@@ -62,24 +62,24 @@ export function FarmScrollStory() {
     <section
       ref={trackRef}
       aria-labelledby="farm-story-heading"
-      className="relative py-20 lg:min-h-[200vh] lg:py-24"
+      className="relative py-14 lg:min-h-[200vh] lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:sticky lg:top-20 lg:px-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-widest text-primary">
-              [ Cultivation Pipeline ]
+              [ Engineering Workflow ]
             </span>
             <h2
               id="farm-story-heading"
               className="mt-3 font-display text-fluid-2xl font-extrabold text-fg"
             >
-              How the CoralQod farm works
+              How CoralQod builds software
             </h2>
           </div>
           <p className="max-w-md text-sm text-muted">
-            Every application on this website passes through four disciplined cultivation stages
-            before a single license key goes on sale.
+            Every application passes through four engineering stages before a single license key
+            goes on sale.
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export function FarmScrollStory() {
         </div>
 
         <div className="mt-8 grid gap-5 lg:grid-cols-12">
-          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:col-span-7">
             {FARM_STAGES.map((stage, idx) => {
               const Icon = ICONS[idx];
               const isActive = activeIndex === idx;
@@ -131,7 +131,7 @@ export function FarmScrollStory() {
             })}
           </div>
 
-          <div className="glass-panel flex flex-col justify-between rounded-3xl p-7 lg:col-span-5">
+          <div className="glass-panel flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-7 lg:col-span-5">
             <div>
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase tracking-widest text-muted">

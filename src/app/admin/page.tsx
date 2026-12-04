@@ -25,7 +25,7 @@ export default function AdminPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: newName,
-        tagline: newTagline || 'Newly planted Coralqod utility.',
+        tagline: newTagline || 'New CoralQod software release.',
         priceCents: Math.round(Number(newPrice) * 100),
       }),
     });

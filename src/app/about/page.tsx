@@ -1,21 +1,21 @@
 import Link from 'next/link';
-import { ArrowRight, Sprout, ShieldCheck, Cpu, HeartHandshake } from 'lucide-react';
+import { ArrowRight, Layers, ShieldCheck, Cpu, HeartHandshake } from 'lucide-react';
 import { buildPageMetadata } from '@/lib/seo';
 import { SplitText } from '@/components/motion/SplitText';
 
 export const metadata = buildPageMetadata({
-  title: 'Studio & Philosophy — CoralQod Application Farm',
+  title: 'About — CoralQod Software Solutions',
   description:
-    'Learn how CoralQod cultivates fast, local-first software applications and sells them directly through our web storefront.',
+    'Learn how CoralQod builds fast, local-first software applications and sells them directly through our web storefront.',
   path: '/about',
 });
 
 const PRINCIPLES = [
   {
     code: '01',
-    icon: Sprout,
-    title: 'Small Seeds, Deep Roots',
-    body: 'Instead of sprawling suites, we grow sharp, single-purpose applications that feel effortless from minute one.',
+    icon: Layers,
+    title: 'Focused Scope, Zero Bloat',
+    body: 'Instead of sprawling suites, we build sharp, single-purpose applications that feel effortless from minute one.',
   },
   {
     code: '02',
@@ -27,13 +27,13 @@ const PRINCIPLES = [
     code: '03',
     icon: ShieldCheck,
     title: 'Direct Web Storefront',
-    body: 'No app-store middlemen. When you buy on coralqod.com, 100% of your purchase funds future cultivation.',
+    body: 'No app-store middlemen. When you buy on coralqod.com, 100% of your purchase funds future product updates.',
   },
   {
     code: '04',
     icon: HeartHandshake,
     title: 'Transparent Licensing',
-    body: 'Cryptographic keys you can verify offline, clean invoices, and a 14-day harvest guarantee on every order.',
+    body: 'Cryptographic keys you can verify offline, clean invoices, and a 14-day money-back guarantee on every order.',
   },
 ];
 
@@ -45,17 +45,17 @@ export default function AboutPage() {
         <div className="organic-mesh pointer-events-none absolute inset-0 opacity-50" />
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <span className="font-mono text-xs uppercase tracking-widest text-primary">
-            [ 03 / STUDIO MANIFESTO ]
+            [ 03 / STUDIO OVERVIEW ]
           </span>
           <SplitText
             as="h1"
-            text="A digital greenhouse for independent software craft."
+            text="An independent studio for fast, local-first software."
             className="mt-4 max-w-4xl font-display text-fluid-3xl font-extrabold text-fg"
           />
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted">
             CoralQod began with a simple observation: great tools keep getting acquired, bloated,
-            and locked behind mandatory monthly bundles. We built an independent application farm
-            that cultivates focused software and delivers it directly to builders.
+            and locked behind mandatory monthly subscriptions. We build focused software and deliver
+            it directly to builders.
           </p>
         </div>
       </section>
@@ -83,14 +83,14 @@ export default function AboutPage() {
               [ NEXT STEP ]
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">
-              Inspect the latest CoralQod harvest.
+              Explore the CoralQod software catalog.
             </h2>
           </div>
           <Link
             href="/apps"
             className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-widest text-primary-fg"
           >
-            <span>Browse Catalog</span>
+            <span>Browse Apps</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

@@ -12,7 +12,7 @@ export function LogoMarquee() {
 
   return (
     <section
-      aria-label="Coralqod Studio Manifesto Ticker"
+      aria-label="CoralQod Studio Highlights"
       className="relative overflow-hidden border-y border-border bg-surface/50 py-5 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
     >
       <div className="flex w-max animate-marquee items-center gap-10 px-4 hover:[animation-play-state:paused]">

@@ -14,9 +14,9 @@
   ],
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://coralqod.com",
-    "NEXT_PUBLIC_BRAND_NAME": "Coralqod",
+    "NEXT_PUBLIC_BRAND_NAME": "CoralQod",
     "NEXTAUTH_URL": "https://coralqod.com",
-    "EMAIL_FROM": "Coralqod Harvest <harvest@coralqod.com>",
+    "EMAIL_FROM": "CoralQod Store <support@coralqod.com>",
     "NEXT_PUBLIC_PLAUSIBLE_DOMAIN": "coralqod.com"
   }
 }

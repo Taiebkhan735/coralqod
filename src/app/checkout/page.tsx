@@ -111,10 +111,10 @@ export default function CheckoutPage() {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12">
           <form
             onSubmit={handleCheckout}
-            className="space-y-8 rounded-3xl border border-border bg-surface p-8 lg:col-span-7"
+            className="min-w-0 space-y-6 rounded-3xl border border-border bg-surface p-5 sm:space-y-8 sm:p-8 lg:col-span-7"
           >
             <div>
               <span className="font-mono text-xs uppercase tracking-widest text-primary">
@@ -203,9 +203,9 @@ export default function CheckoutPage() {
             </button>
           </form>
 
-          <aside className="rounded-3xl border border-border bg-surface p-8 lg:col-span-5">
+          <aside className="min-w-0 rounded-3xl border border-border bg-surface p-5 sm:p-8 lg:col-span-5">
             <span className="font-mono text-xs uppercase tracking-widest text-muted">
-              [ HARVEST LEDGER ]
+              [ ORDER SUMMARY ]
             </span>
             <h2 className="mt-2 font-display text-xl font-bold text-fg">Order Summary</h2>
 
@@ -234,7 +234,7 @@ export default function CheckoutPage() {
                   type="text"
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
-                  placeholder="HARVEST20"
+                  placeholder="Promo code"
                   className="w-full rounded-full border border-border bg-bg py-2 pl-9 pr-3 font-mono text-xs uppercase text-fg focus:border-primary focus:outline-none"
                 />
               </div>

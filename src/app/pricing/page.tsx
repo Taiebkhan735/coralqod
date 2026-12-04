@@ -30,22 +30,22 @@ export default function PricingPage() {
         <div className="organic-mesh pointer-events-none absolute inset-0 opacity-50" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted">
-            <span className="text-primary">[ LICENSING & PASSES ]</span>
-            <span>14-DAY HARVEST GUARANTEE · INSTANT DELIVERY</span>
+            <span className="text-primary">[ LICENSING & PLANS ]</span>
+            <span>14-DAY MONEY-BACK GUARANTEE · INSTANT DELIVERY</span>
           </div>
 
-          <div className="mt-8 grid items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+          <div className="mt-8 grid items-end gap-6 sm:gap-8 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-8">
               <SplitText
                 as="h1"
                 text="Honest pricing for builders."
                 className="font-display text-fluid-3xl font-extrabold text-fg"
               />
             </div>
-            <div className="lg:col-span-4">
+            <div className="min-w-0 lg:col-span-4">
               <p className="text-sm text-muted">
-                Buy individual apps outright ($24–$39 one-time, or $49/yr for SproutFlow), or unlock
-                all 5 CoralQod applications with the All-Apps Pass.
+                Buy desktop apps one-time ($24–$39 each; SproutFlow $49/year), or unlock all 6
+                CoralQod applications with the All-Apps Pass.
               </p>
 
               {/* Segmented Billing Switch */}
@@ -88,7 +88,7 @@ export default function PricingPage() {
             return (
               <div
                 key={tier.id}
-                className={`flex flex-col justify-between rounded-3xl border p-8 ${
+                className={`flex min-w-0 flex-col justify-between rounded-3xl border p-6 sm:p-8 ${
                   tier.highlighted
                     ? 'border-primary/60 bg-surface shadow-[0_0_50px_rgba(240,103,74,0.12)]'
                     : 'border-border bg-surface/75'
@@ -183,7 +183,36 @@ export default function PricingPage() {
             </h2>
           </div>
 
-          <div className="overflow-x-auto rounded-3xl border border-border bg-surface">
+          {/* Mobile comparison cards (no horizontal table overflow) */}
+          <div className="space-y-3 md:hidden">
+            {COMPARISON_ROWS.map((row) => (
+              <div
+                key={row.feature}
+                className="rounded-2xl border border-border bg-surface p-4"
+              >
+                <p className="font-display text-sm font-bold text-fg">{row.feature}</p>
+                <div className="mt-3 grid grid-cols-3 gap-2 border-t border-border pt-3 text-xs">
+                  <div>
+                    <span className="block font-mono text-[10px] uppercase text-muted">Single</span>
+                    <span className="mt-0.5 block font-mono text-[11px] text-fg">{row.single}</span>
+                  </div>
+                  <div>
+                    <span className="block font-mono text-[10px] uppercase text-primary">Pass</span>
+                    <span className="mt-0.5 block font-mono text-[11px] font-semibold text-primary">
+                      {row.pass}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block font-mono text-[10px] uppercase text-muted">Team</span>
+                    <span className="mt-0.5 block font-mono text-[11px] text-fg">{row.studio}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop specification table */}
+          <div className="hidden overflow-x-auto rounded-3xl border border-border bg-surface md:block">
             <table className="w-full min-w-[600px] text-left text-sm">
               <thead className="border-b border-border bg-surface-2/60 font-mono text-xs uppercase tracking-wider text-muted">
                 <tr>

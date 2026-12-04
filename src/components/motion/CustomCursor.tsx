@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 type CursorMode = 'default' | 'hover' | 'view' | 'drag';
@@ -13,14 +12,11 @@ export function CustomCursor() {
   const [mode, setMode] = useState<CursorMode>('default');
   const [label, setLabel] = useState('');
 
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const posRef = useRef({ x: -100, y: -100, tx: -100, ty: -100 });
   const visibleRef = useRef(false);
   const modeRef = useRef<CursorMode>('default');
   const labelRef = useRef('');
-
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const smoothX = useSpring(x, { damping: 28, stiffness: 450, mass: 0.25 });
-  const smoothY = useSpring(y, { damping: 28, stiffness: 450, mass: 0.25 });
 
   useEffect(() => {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -33,9 +29,30 @@ export function CustomCursor() {
     setEnabled(true);
     document.documentElement.classList.add('custom-cursor-active');
 
+    let rafId = 0;
+    const tick = () => {
+      const p = posRef.current;
+      if (reducedMotion) {
+        p.x = p.tx;
+        p.y = p.ty;
+      } else {
+        p.x += (p.tx - p.x) * 0.28;
+        p.y += (p.ty - p.y) * 0.28;
+      }
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      }
+      if (Math.abs(p.tx - p.x) > 0.2 || Math.abs(p.ty - p.y) > 0.2) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
     const onMove = (e: MouseEvent) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
+      posRef.current.tx = e.clientX;
+      posRef.current.ty = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(tick);
 
       if (!visibleRef.current) {
         visibleRef.current = true;
@@ -69,11 +86,12 @@ export function CustomCursor() {
     window.addEventListener('mousemove', onMove, { passive: true });
     document.documentElement.addEventListener('mouseleave', onLeave);
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMove);
       document.documentElement.removeEventListener('mouseleave', onLeave);
       document.documentElement.classList.remove('custom-cursor-active');
     };
-  }, [x, y]);
+  }, [reducedMotion]);
 
   if (!enabled) return null;
 
@@ -81,19 +99,13 @@ export function CustomCursor() {
   const isExpanded = mode === 'view' || mode === 'drag';
 
   return (
-    <motion.div
+    <div
+      ref={cursorRef}
       aria-hidden="true"
-      className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full border-2 border-primary font-mono text-xs font-bold uppercase tracking-widest text-primary shadow-[0_0_0_1.5px_var(--bg)] transition-opacity duration-150 will-change-transform ${
+      className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full border-2 border-primary font-mono text-xs font-bold uppercase tracking-widest text-primary shadow-[0_0_0_1.5px_var(--bg)] transition-[width,height,opacity] duration-150 will-change-transform ${
         isExpanded ? 'bg-surface/95' : 'bg-primary/20'
       } ${visible ? 'opacity-100' : 'opacity-0'}`}
-      style={{
-        x: reducedMotion ? x : smoothX,
-        y: reducedMotion ? y : smoothY,
-        translateX: '-50%',
-        translateY: '-50%',
-      }}
-      animate={{ width: size, height: size }}
-      transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 28 }}
+      style={{ width: size, height: size }}
     >
       {isExpanded ? (
         <span className="text-xs font-bold tracking-widest text-primary">
@@ -102,6 +114,6 @@ export function CustomCursor() {
       ) : (
         <span className="h-1.5 w-1.5 rounded-full bg-primary ring-1 ring-bg" />
       )}
-    </motion.div>
+    </div>
   );
 }

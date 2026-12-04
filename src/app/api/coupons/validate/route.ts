@@ -19,7 +19,7 @@ export async function GET(req: Request) {
     if (percentOff) {
       return NextResponse.json({ valid: true, code, percentOff });
     }
-    return NextResponse.json({ valid: false, message: 'Unknown code. Try HARVEST20.' });
+    return NextResponse.json({ valid: false, message: 'Invalid or expired promo code.' });
   }
 
   try {

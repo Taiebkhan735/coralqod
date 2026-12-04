@@ -30,7 +30,7 @@ const CAROUSEL_SLIDES = [
   },
   {
     code: '02',
-    title: 'Keyboard Command Reef',
+    title: 'Keyboard Command Palette',
     subtitle: 'Navigate every action and export in under three keystrokes',
   },
   {
@@ -104,13 +104,13 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
                 </li>
               </ol>
             </nav>
-            <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-surface/80 px-3 py-1 text-xs">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1 text-[11px] sm:text-xs">
               <span
-                className="h-1.5 w-1.5 rounded-full"
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
                 style={{ backgroundColor: app.accentColor }}
               />
               <span>
-                RELEASE v{app.latestVersion} · {app.growthStage.toUpperCase()}
+                v{app.latestVersion} · VERIFIED RELEASE
               </span>
             </span>
           </div>
@@ -150,7 +150,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
                   <ShoppingBag className="h-4 w-4" />
                   <span className="text-sm font-bold">
                     Buy · {formatPrice(app.priceCents)}
-                    {app.pricingModel === 'SUBSCRIPTION' ? '/yr' : ''}
+                    {app.pricingModel === 'SUBSCRIPTION' ? '/year' : ' one-time'}
                   </span>
                 </MagneticButton>
 
@@ -175,7 +175,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
               )}
             </div>
 
-            <div id="interactive-preview" className="lg:col-span-6">
+            <div id="interactive-preview" className="min-w-0 lg:col-span-6">
               <DevicePreview app={app} />
 
               <div className="glass-panel mt-4 flex items-center justify-between rounded-2xl px-5 py-3.5">
@@ -240,8 +240,8 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
 
       {/* Changelog & System Specs */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="rounded-3xl border border-border bg-surface p-8 lg:col-span-7">
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12">
+          <div className="min-w-0 rounded-3xl border border-border bg-surface p-5 sm:p-8 lg:col-span-7">
             <span className="font-mono text-xs uppercase tracking-widest text-secondary">
               [ 02 / RELEASE LEDGER ]
             </span>
@@ -268,7 +268,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-border bg-surface p-8 lg:col-span-5">
+          <div className="min-w-0 rounded-3xl border border-border bg-surface p-5 sm:p-8 lg:col-span-5">
             <span className="font-mono text-xs uppercase tracking-widest text-accent">
               [ 03 / ENVIRONMENT ]
             </span>
@@ -295,7 +295,7 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
       {/* Field Reviews & FAQ */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <span className="font-mono text-xs uppercase tracking-widest text-primary">
               [ 04 / VERIFIED GROWERS ]
             </span>
@@ -318,13 +318,13 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
                 ))
               ) : (
                 <div className="rounded-3xl border border-border bg-surface p-6 text-sm text-muted">
-                  Rated {app.rating.toFixed(1)}/5 across {app.reviewCount} verified early growers.
+                  Rated {app.rating.toFixed(1)}/5 across {app.reviewCount} verified customers.
                 </div>
               )}
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <span className="font-mono text-xs uppercase tracking-widest text-secondary">
               [ 05 / ANSWERS ]
             </span>
@@ -356,11 +356,11 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
         </div>
       </section>
 
-      {/* Related Cultivars */}
+      {/* Related Applications */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="border-b border-border pb-5">
           <span className="font-mono text-xs uppercase tracking-widest text-muted">
-            [ NEXT IN THE REEF ]
+            [ MORE APPLICATIONS ]
           </span>
           <h2 className="mt-2 font-display text-2xl font-extrabold text-fg">Related Applications</h2>
         </div>
@@ -372,8 +372,8 @@ export function AppDetailClient({ app }: { app: CoralApp }) {
       </section>
 
       {/* Sticky Purchase Bar */}
-      <div className="fixed bottom-4 left-1/2 z-40 w-[94%] max-w-3xl -translate-x-1/2">
-        <div className="glass-panel flex flex-wrap items-center justify-between gap-3 rounded-full px-5 py-3 shadow-2xl">
+      <div className="fixed bottom-3 left-1/2 z-40 w-[94%] max-w-3xl -translate-x-1/2 sm:bottom-4">
+        <div className="glass-panel flex flex-wrap items-center justify-between gap-2.5 rounded-2xl px-4 py-2.5 shadow-2xl sm:gap-3 sm:rounded-full sm:px-5 sm:py-3">
           <div className="flex items-center gap-3">
             <span
               className="h-2.5 w-2.5 rounded-full"

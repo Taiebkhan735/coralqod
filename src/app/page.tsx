@@ -14,6 +14,46 @@ import { FarmScrollStory } from '@/components/sections/FarmScrollStory';
 import { NewsletterBox } from '@/components/sections/NewsletterBox';
 import { DevicePreview } from '@/components/ui/DevicePreview';
 
+function AuthorAvatar({ initials }: { initials: string }) {
+  if (initials === 'DM') {
+    return (
+      <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0 rounded-full border border-border bg-surface-2" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#232946" />
+        <path d="M9 39c1-7 5.5-10 11-10s10 3 11 10" fill="#F0674A" />
+        <path d="M12.5 16c0-4.5 3.3-7.5 7.5-7.5s7.5 3 7.5 7.5" fill="#121629" />
+        <circle cx="20" cy="18" r="6" fill="#E6B89C" />
+        <path d="M14.5 15.5c1.5-2.5 4.2-3.2 6.8-2.8 1.8.3 3.2 1.2 4.2 2.8-1.3-.9-3-1.4-5.5-1.4-2.4 0-4 .5-5.5 1.4z" fill="#121629" />
+        <circle cx="17.8" cy="18.2" r="0.8" fill="#121629" />
+        <circle cx="22.2" cy="18.2" r="0.8" fill="#121629" />
+      </svg>
+    );
+  }
+  if (initials === 'SC') {
+    return (
+      <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0 rounded-full border border-border bg-surface-2" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#1F2833" />
+        <path d="M9 39c1-7 5.5-10 11-10s10 3 11 10" fill="#38BDF8" />
+        <path d="M12 19c0-5.5 3.6-9.5 8-9.5s8 4 8 9.5v4H12v-4z" fill="#18121E" />
+        <circle cx="20" cy="18" r="5.8" fill="#D9A07E" />
+        <path d="M14 16.5c2-2.8 4.8-3.8 8.2-3.2 1.8.3 3 1.4 3.8 3.2-1.2-1-3-1.5-6-1.5-2.6 0-4.4.5-6 1.5z" fill="#18121E" />
+        <circle cx="18" cy="18.2" r="0.75" fill="#18121E" />
+        <circle cx="22" cy="18.2" r="0.75" fill="#18121E" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 40 40" className="h-10 w-10 shrink-0 rounded-full border border-border bg-surface-2" aria-hidden="true">
+      <circle cx="20" cy="20" r="20" fill="#2A2438" />
+      <path d="M9 39c1-7 5.5-10 11-10s10 3 11 10" fill="#A78BFA" />
+      <path d="M13 15.5c0-4 3.2-7 7-7s7 3 7 7" fill="#3B2F2F" />
+      <circle cx="20" cy="18" r="6" fill="#F1C9B0" />
+      <path d="M14.2 15c1.8-2.2 4-2.8 6.8-2.5 2 .2 3.5 1 4.5 2.5-1.5-.8-3.2-1.2-5.5-1.2-2.4 0-4.2.4-5.8 1.2z" fill="#3B2F2F" />
+      <circle cx="17.8" cy="18.2" r="0.8" fill="#1F2340" />
+      <circle cx="22.2" cy="18.2" r="0.8" fill="#1F2340" />
+    </svg>
+  );
+}
+
 function CompanyLogo({ company }: { company: string }) {
   if (company === 'Northstar Labs') {
     return (
@@ -55,10 +95,10 @@ export default function HomePage() {
   return (
     <div className="relative">
       {/* 1. Focused Hero */}
-      <section className="relative flex min-h-[84vh] items-center overflow-hidden border-b border-border">
+      <section className="relative flex min-h-[70vh] items-center overflow-hidden border-b border-border sm:min-h-[84vh]">
         <HeroSeedScene />
 
-        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="pointer-events-auto max-w-2xl">
             <SplitText
               as="h1"
@@ -116,18 +156,18 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="mt-8 grid gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
             <AppCard app={featured[0]} index={0} featuredLayout />
           </div>
-          <div className="grid gap-6 lg:col-span-5">
+          <div className="grid min-w-0 gap-5 sm:gap-6 lg:col-span-5">
             <AppCard app={featured[1]} index={1} />
             <AppCard app={featured[2]} index={2} />
           </div>
         </div>
 
         {featured.length > 3 && (
-          <div className="mt-6 grid gap-6 md:grid-cols-1">
+          <div className="mt-5 grid gap-5 sm:mt-6 sm:gap-6 md:grid-cols-1">
             {featured.slice(3).map((extraApp, idx) => (
               <AppCard key={extraApp.slug} app={extraApp} index={idx + 3} featuredLayout />
             ))}
@@ -137,7 +177,7 @@ export default function HomePage() {
         {flagship && (
           <div className="mt-14">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-widest text-muted">
-              <span>[ INTERACTIVE PRODUCT PREVIEW · FLAGSHIP SHOWCASE ]</span>
+              <span>[ INTERACTIVE WORKSPACE WALKTHROUGH · SIMULATED DEMO ]</span>
               <Link href={`/apps/${flagship.slug}`} className="text-primary hover:underline">
                 Open {flagship.name} Details &rarr;
               </Link>
@@ -192,21 +232,24 @@ export default function HomePage() {
           {TESTIMONIALS.map((t) => (
             <blockquote
               key={t.author}
-              className="flex flex-col justify-between rounded-3xl border border-border bg-surface p-7"
+              className="flex flex-col justify-between rounded-3xl border border-border bg-surface p-5 sm:p-7"
             >
               <div>
-                <div className="flex items-center gap-2.5 text-xs font-semibold text-muted">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-surface-2">
-                    <CompanyLogo company={t.company} />
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 text-xs font-semibold text-muted">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-surface-2">
+                      <CompanyLogo company={t.company} />
+                    </span>
+                    <span>{t.company}</span>
+                  </div>
+                  <span className="rounded-full border border-border bg-surface-2 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-primary">
+                    {t.appUsed}
                   </span>
-                  <span>{t.company}</span>
                 </div>
                 <p className="mt-5 text-base leading-relaxed text-fg/90">“{t.quote}”</p>
               </div>
               <footer className="mt-8 flex items-center gap-3 border-t border-border pt-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 font-display text-xs font-bold text-primary">
-                  {t.initials}
-                </span>
+                <AuthorAvatar initials={t.initials} />
                 <div>
                   <p className="font-display text-base font-bold text-fg">{t.author}</p>
                   <p className="font-mono text-xs text-muted">{t.role}</p>
@@ -237,7 +280,7 @@ export default function HomePage() {
           {PRICING_TIERS.map((tier) => (
             <div
               key={tier.id}
-              className={`flex flex-col justify-between rounded-3xl border p-8 ${
+              className={`flex flex-col justify-between rounded-3xl border p-6 sm:p-8 ${
                 tier.highlighted
                   ? 'border-primary/60 bg-surface shadow-[0_0_45px_rgba(240,103,74,0.12)]'
                   : 'border-border bg-surface/70'

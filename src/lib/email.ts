@@ -12,8 +12,8 @@ export interface OrderConfirmationPayload {
  */
 export async function sendOrderConfirmationEmail(payload: OrderConfirmationPayload) {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM || 'CoralQod Harvest <harvest@coralqod.com>';
-  const subject = `Your CoralQod Harvest is Ready — Invoice ${payload.invoiceNumber}`;
+  const from = process.env.EMAIL_FROM || 'CoralQod Store <support@coralqod.com>';
+  const subject = `Your CoralQod License & Download Is Ready — Invoice ${payload.invoiceNumber}`;
 
   const licenseRows = payload.items
     .map(

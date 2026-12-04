@@ -25,12 +25,12 @@ export function AppCard({
       accentColor={app.accentColor}
       cursorMode="view"
       cursorLabel="CASE"
-      className={`flex h-full flex-col justify-between ${featuredLayout ? 'p-8 sm:p-10' : 'p-6 sm:p-7'}`}
+      className={`flex h-full min-w-0 flex-col justify-between ${featuredLayout ? 'p-5 sm:p-8 lg:p-10' : 'p-5 sm:p-7'}`}
     >
       <div onMouseEnter={() => playTone(510, 0.05)}>
         <div className="flex items-center justify-between gap-2 border-b border-border pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="font-mono text-xs font-semibold" style={{ color: app.accentColor }}>
+            <span className="font-mono text-xs font-semibold text-primary">
               [{code}]
             </span>
             <span className="font-mono text-xs uppercase tracking-widest text-muted">
@@ -76,7 +76,7 @@ export function AppCard({
           ))}
         </div>
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <span className="font-display text-2xl font-bold text-fg">
               {formatPrice(app.priceCents)}
@@ -104,7 +104,7 @@ export function AppCard({
               className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-fg transition-transform hover:scale-105"
             >
               <Plus className="h-3.5 w-3.5" />
-              <span>Buy Now</span>
+              <span>Buy</span>
             </button>
 
             <Link

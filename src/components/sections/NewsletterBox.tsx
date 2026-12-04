@@ -22,7 +22,7 @@ export function NewsletterBox() {
       const data = await res.json();
       if (res.ok) {
         setStatus('done');
-        setMessage(data.message || 'You are on the CoralQod Harvest Dispatch.');
+        setMessage(data.message || 'You are subscribed to CoralQod Release Updates.');
         setEmail('');
         trackEvent('newsletter_signup', { source: 'footer_cta' });
       } else {
@@ -36,16 +36,16 @@ export function NewsletterBox() {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="relative overflow-hidden rounded-4xl border border-border bg-surface p-8 sm:p-12 lg:p-16">
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-6 sm:rounded-4xl sm:p-12 lg:p-16">
         <div className="organic-mesh pointer-events-none absolute inset-0 opacity-70" />
-        <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="relative z-10 grid items-center gap-6 sm:gap-8 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
             <span className="text-xs font-semibold uppercase tracking-widest text-primary">
-              Harvest Dispatch
+              Release Updates
             </span>
             <h2 className="mt-3 font-display text-fluid-2xl font-bold text-fg">
-              Get notified when new apps sprout.
+              Get notified when new releases ship.
             </h2>
             <p className="mt-3 max-w-xl text-sm text-muted">
               One crisp email per release—early beta invites, launch-day discount codes, and zero
@@ -53,7 +53,7 @@ export function NewsletterBox() {
             </p>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             {status === 'done' ? (
               <div className="flex items-center gap-3 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-sm text-primary">
                 <CheckCircle2 className="h-5 w-5 shrink-0" />

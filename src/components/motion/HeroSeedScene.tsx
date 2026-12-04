@@ -19,10 +19,15 @@ export function HeroSeedScene() {
   useEffect(() => {
     if (reduced) return;
 
-    const idleId =
-      'requestIdleCallback' in window
-        ? window.requestIdleCallback(() => setMountCanvas(true), { timeout: 500 })
-        : setTimeout(() => setMountCanvas(true), 120);
+    // Defer lightweight WebGL canvas until idle (and skip heavy GPU work on narrow phones)
+    const isTabletOrDesktop = window.matchMedia('(min-width: 640px)').matches;
+    let idleId: number | ReturnType<typeof setTimeout> | undefined;
+    if (isTabletOrDesktop) {
+      idleId =
+        'requestIdleCallback' in window
+          ? window.requestIdleCallback(() => setMountCanvas(true), { timeout: 900 })
+          : setTimeout(() => setMountCanvas(true), 250);
+    }
 
     const el = containerRef.current;
     let observer: IntersectionObserver | null = null;
@@ -43,10 +48,12 @@ export function HeroSeedScene() {
     window.addEventListener('mousemove', onMove, { passive: true });
 
     return () => {
-      if (typeof idleId === 'number' && 'cancelIdleCallback' in window) {
-        window.cancelIdleCallback(idleId);
-      } else {
-        clearTimeout(idleId as ReturnType<typeof setTimeout>);
+      if (idleId !== undefined) {
+        if (typeof idleId === 'number' && 'cancelIdleCallback' in window) {
+          window.cancelIdleCallback(idleId);
+        } else {
+          clearTimeout(idleId as ReturnType<typeof setTimeout>);
+        }
       }
       observer?.disconnect();
       window.removeEventListener('mousemove', onMove);
@@ -71,8 +78,17 @@ export function HeroSeedScene() {
           }}
         />
 
+        {/* Lightweight zero-JS visual orb fallback on narrow mobile */}
+        <div
+          className="absolute -right-16 top-1/2 h-60 w-60 -translate-y-1/2 rounded-full opacity-85 sm:hidden"
+          style={{
+            background:
+              'radial-gradient(circle at 35% 35%, rgba(240,103,74,0.85), rgba(58,63,92,0.75) 65%, transparent 72%)',
+          }}
+        />
+
         {!reduced && mountCanvas && (
-          <div className="absolute inset-0 opacity-95">
+          <div className="absolute inset-0 hidden opacity-95 sm:block">
             <HeroSeedCanvas mouseRef={mouseRef} active={inView} />
           </div>
         )}

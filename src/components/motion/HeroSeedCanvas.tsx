@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
+import { useEffect, useRef } from 'react';
 
-const VERTEX_SHADER = /* glsl */ `
+const SPHERE_VS = `
+  attribute vec3 aPosition;
+  uniform mat4 uProj;
+  uniform mat4 uModelView;
   uniform float uTime;
   uniform vec2 uMouse;
   varying vec3 vNormal;
@@ -12,49 +13,45 @@ const VERTEX_SHADER = /* glsl */ `
   varying vec3 vViewDir;
   varying float vWave;
 
-  float organicDisplacement(vec3 p, float t) {
+  float disp(vec3 p, float t) {
     float n1 = sin(p.x * 2.1 + t * 0.9) * cos(p.y * 2.1 + t * 0.7) * sin(p.z * 2.0 + t * 0.6);
     float n2 = sin(p.x * 3.7 - t * 0.6 + 1.4) * sin(p.y * 3.3 + t * 0.8) * 0.35;
     return (n1 + n2) * 0.14;
   }
 
-  vec3 displacePoint(vec3 p, vec3 n, float t, vec2 mouse) {
-    float d = organicDisplacement(p, t);
-    vec3 outPos = p + n * d;
+  vec3 displace(vec3 p, vec3 n, float t, vec2 mouse) {
+    vec3 outPos = p + n * disp(p, t);
     outPos.x += mouse.x * 0.08;
     outPos.y += mouse.y * 0.08;
     return outPos;
   }
 
   void main() {
-    float wave = organicDisplacement(position, uTime);
-    vWave = wave;
+    vec3 n = normalize(aPosition);
+    vWave = disp(aPosition, uTime);
 
-    // Recompute smooth normal via tangent-space finite differences
-    vec3 up = abs(normal.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
-    vec3 tangent = normalize(cross(up, normal));
-    vec3 bitangent = normalize(cross(normal, tangent));
+    vec3 up = abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+    vec3 tangent = normalize(cross(up, n));
+    vec3 bitangent = normalize(cross(n, tangent));
 
     float eps = 0.025;
-    vec3 p0 = displacePoint(position, normal, uTime, uMouse);
-    vec3 p1 = displacePoint(position + tangent * eps, normal, uTime, uMouse);
-    vec3 p2 = displacePoint(position + bitangent * eps, normal, uTime, uMouse);
+    vec3 p0 = displace(aPosition, n, uTime, uMouse);
+    vec3 p1 = displace(aPosition + tangent * eps, n, uTime, uMouse);
+    vec3 p2 = displace(aPosition + bitangent * eps, n, uTime, uMouse);
 
-    vec3 displacedNormal = normalize(cross(p1 - p0, p2 - p0));
-    if (dot(displacedNormal, normal) < 0.0) {
-      displacedNormal = -displacedNormal;
-    }
+    vec3 dNorm = normalize(cross(p1 - p0, p2 - p0));
+    if (dot(dNorm, n) < 0.0) dNorm = -dNorm;
 
-    vNormal = normalize(normalMatrix * displacedNormal);
-    vec4 mvPos = modelViewMatrix * vec4(p0, 1.0);
+    vNormal = normalize(mat3(uModelView) * dNorm);
+    vec4 mvPos = uModelView * vec4(p0, 1.0);
     vWorldPos = p0;
     vViewDir = normalize(-mvPos.xyz);
-
-    gl_Position = projectionMatrix * mvPos;
+    gl_Position = uProj * mvPos;
   }
 `;
 
-const FRAGMENT_SHADER = /* glsl */ `
+const SPHERE_FS = `
+  precision mediump float;
   uniform float uTime;
   varying vec3 vNormal;
   varying vec3 vWorldPos;
@@ -64,11 +61,9 @@ const FRAGMENT_SHADER = /* glsl */ `
   void main() {
     vec3 N = normalize(vNormal);
     vec3 V = normalize(vViewDir);
-
     float ndotv = clamp(dot(N, V), 0.0, 1.0);
     float fresnel = pow(1.0 - ndotv, 2.2);
 
-    // Key light + soft fill light for sculptural depth in both light & dark themes
     vec3 keyDir = normalize(vec3(0.65, 0.8, 0.95));
     vec3 fillDir = normalize(vec3(-0.7, -0.4, 0.6));
     float diffuse = max(dot(N, keyDir), 0.0) * 0.65 + max(dot(N, fillDir), 0.0) * 0.25 + 0.35;
@@ -76,10 +71,9 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 halfVec = normalize(keyDir + V);
     float spec = pow(max(dot(N, halfVec), 0.0), 36.0) * 0.45;
 
-    // Brand Coral, Light Navy-Gray & Deep Navy iridescent palette (zero green)
-    vec3 coral = vec3(0.941, 0.404, 0.290);      // #F0674A
+    vec3 coral = vec3(0.941, 0.404, 0.290);
     vec3 warmCoral = vec3(1.0, 0.54, 0.42);
-    vec3 navyGray = vec3(0.227, 0.247, 0.361);   // #3A3F5C
+    vec3 navyGray = vec3(0.227, 0.247, 0.361);
     vec3 navySlate = vec3(0.38, 0.42, 0.62);
 
     float blend = clamp(vWave * 3.2 + 0.5 + 0.15 * sin(vWorldPos.y * 1.8 + uTime * 0.5), 0.0, 1.0);
@@ -89,170 +83,143 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 rimColor = mix(coral, warmCoral, 0.5 + 0.5 * sin(uTime * 0.6 + vWorldPos.y * 2.2 - vWorldPos.x));
     vec3 shaded = coreColor * diffuse + vec3(spec);
     vec3 finalColor = mix(shaded, rimColor, fresnel * 0.8);
-
-    // Smooth edge alpha so silhouette blends cleanly without harsh pixels
-    float edgeAlpha = mix(0.84, 0.96, fresnel);
-    gl_FragColor = vec4(finalColor, edgeAlpha);
+    float alpha = mix(0.84, 0.96, fresnel);
+    gl_FragColor = vec4(finalColor, alpha);
   }
 `;
 
-function createParticleTexture(): THREE.CanvasTexture {
-  const size = 64;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (ctx) {
-    const half = size / 2;
-    const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.85)');
-    grad.addColorStop(0.7, 'rgba(255, 255, 255, 0.25)');
-    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
+const PARTICLE_VS = `
+  attribute vec3 aPosition;
+  attribute vec3 aColor;
+  uniform mat4 uProj;
+  uniform mat4 uModelView;
+  uniform float uDpr;
+  varying vec3 vColor;
+  void main() {
+    vColor = aColor;
+    vec4 mvPos = uModelView * vec4(aPosition, 1.0);
+    gl_Position = uProj * mvPos;
+    gl_PointSize = clamp((28.0 / max(1.0, -mvPos.z)) * uDpr, 3.0, 12.0);
   }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
-  return tex;
+`;
+
+const PARTICLE_FS = `
+  precision mediump float;
+  varying vec3 vColor;
+  void main() {
+    vec2 d = gl_PointCoord - vec2(0.5);
+    float dist = length(d) * 2.0;
+    if (dist > 1.0) discard;
+    float alpha = (1.0 - smoothstep(0.2, 1.0, dist)) * 0.85;
+    gl_FragColor = vec4(vColor, alpha);
+  }
+`;
+
+const RING_VS = `
+  attribute vec3 aPosition;
+  uniform mat4 uProj;
+  uniform mat4 uModelView;
+  void main() {
+    gl_Position = uProj * uModelView * vec4(aPosition, 1.0);
+  }
+`;
+
+const RING_FS = `
+  precision mediump float;
+  uniform vec4 uColor;
+  void main() {
+    gl_FragColor = uColor;
+  }
+`;
+
+function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
+  const s = gl.createShader(type);
+  if (!s) return null;
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    gl.deleteShader(s);
+    return null;
+  }
+  return s;
 }
 
-function LiquidCrystalSeed({
-  mouseRef,
-}: {
-  mouseRef: React.MutableRefObject<{ x: number; y: number }>;
-}) {
-  const coreRef = useRef<THREE.Mesh>(null);
-  const pointsRef = useRef<THREE.Points>(null);
-  const ringsRef = useRef<THREE.Group>(null);
+function createProgram(gl: WebGLRenderingContext, vsSrc: string, fsSrc: string): WebGLProgram | null {
+  const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram();
+  if (!prog) return null;
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    gl.deleteProgram(prog);
+    return null;
+  }
+  return prog;
+}
 
-  const uniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uMouse: { value: new THREE.Vector2(0, 0) },
-    }),
-    []
-  );
+function perspectiveMatrix(fovDeg: number, aspect: number, near: number, far: number): Float32Array {
+  const f = 1.0 / Math.tan((fovDeg * Math.PI) / 360);
+  const nf = 1 / (near - far);
+  return new Float32Array([
+    f / aspect, 0, 0, 0,
+    0, f, 0, 0,
+    0, 0, (far + near) * nf, -1,
+    0, 0, 2 * far * near * nf, 0,
+  ]);
+}
 
-  const particleMap = useMemo(() => createParticleTexture(), []);
+function modelMatrix(tx: number, ty: number, tz: number, rx: number, ry: number, rz: number): Float32Array {
+  const cx = Math.cos(rx), sx = Math.sin(rx);
+  const cy = Math.cos(ry), sy = Math.sin(ry);
+  const cz = Math.cos(rz), sz = Math.sin(rz);
+  return new Float32Array([
+    cy * cz, cy * sz, -sy, 0,
+    sx * sy * cz - cx * sz, sx * sy * sz + cx * cz, sx * cy, 0,
+    cx * sy * cz + sx * sz, cx * sy * sz - sx * cz, cx * cy, 0,
+    tx, ty, tz, 1,
+  ]);
+}
 
-  useEffect(() => {
-    return () => {
-      particleMap.dispose();
-    };
-  }, [particleMap]);
-
-  const { positions, colors } = useMemo(() => {
-    const count = 140;
-    const pos = new Float32Array(count * 3);
-    const col = new Float32Array(count * 3);
-
-    const c1 = new THREE.Color('#F0674A');
-    const c2 = new THREE.Color('#3A3F5C');
-    const c3 = new THREE.Color('#6C74A6');
-
-    for (let i = 0; i < count; i++) {
-      const t = i / count;
-      const angle = t * Math.PI * 14;
-      const radius = 1.85 + Math.sin(t * Math.PI * 3) * 1.25 + (i % 5) * 0.22;
-      pos[i * 3] = Math.cos(angle) * radius;
-      pos[i * 3 + 1] = (t - 0.5) * 4.0 + Math.cos(angle * 2) * 0.2;
-      pos[i * 3 + 2] = Math.sin(angle) * radius * 0.65;
-
-      const palette = i % 5 === 0 ? c3 : i % 2 === 0 ? c1 : c2;
-      col[i * 3] = palette.r;
-      col[i * 3 + 1] = palette.g;
-      col[i * 3 + 2] = palette.b;
-    }
-    return { positions: pos, colors: col };
-  }, []);
-
-  useFrame((state, delta) => {
-    const t = state.clock.getElapsedTime();
-    uniforms.uTime.value = t;
-    uniforms.uMouse.value.lerp(
-      new THREE.Vector2(mouseRef.current.x, mouseRef.current.y),
-      0.06
-    );
-
-    if (coreRef.current) {
-      coreRef.current.rotation.y += delta * 0.18;
-      coreRef.current.rotation.x = THREE.MathUtils.lerp(
-        coreRef.current.rotation.x,
-        mouseRef.current.y * 0.28,
-        0.04
+function buildSphere(radius: number, segs: number) {
+  const verts: number[] = [];
+  const indices: number[] = [];
+  for (let y = 0; y <= segs; y++) {
+    const v = y / segs;
+    const phi = v * Math.PI;
+    for (let x = 0; x <= segs; x++) {
+      const u = x / segs;
+      const theta = u * Math.PI * 2;
+      verts.push(
+        -radius * Math.cos(theta) * Math.sin(phi),
+        radius * Math.cos(phi),
+        radius * Math.sin(theta) * Math.sin(phi)
       );
     }
-
-    if (pointsRef.current) {
-      pointsRef.current.rotation.y -= delta * 0.05;
+  }
+  for (let y = 0; y < segs; y++) {
+    for (let x = 0; x < segs; x++) {
+      const a = y * (segs + 1) + x;
+      const b = a + segs + 1;
+      indices.push(a, b, a + 1, b, b + 1, a + 1);
     }
+  }
+  return { vertices: new Float32Array(verts), indices: new Uint16Array(indices) };
+}
 
-    if (ringsRef.current) {
-      ringsRef.current.rotation.y = t * 0.07;
-      ringsRef.current.position.x = THREE.MathUtils.lerp(
-        ringsRef.current.position.x,
-        mouseRef.current.x * 0.28,
-        0.05
-      );
-    }
-  });
-
-  return (
-    <group position={[1.65, 0.04, 0]}>
-      <mesh ref={coreRef}>
-        <sphereGeometry args={[1.15, 64, 64]} />
-        <shaderMaterial
-          vertexShader={VERTEX_SHADER}
-          fragmentShader={FRAGMENT_SHADER}
-          uniforms={uniforms}
-          transparent
-        />
-      </mesh>
-
-      <points ref={pointsRef}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            count={positions.length / 3}
-            array={positions}
-            itemSize={3}
-          />
-          <bufferAttribute
-            attach="attributes-color"
-            count={colors.length / 3}
-            array={colors}
-            itemSize={3}
-          />
-        </bufferGeometry>
-        <pointsMaterial
-          size={0.11}
-          map={particleMap}
-          vertexColors
-          transparent
-          opacity={0.85}
-          alphaTest={0.01}
-          sizeAttenuation
-          depthWrite={false}
-        />
-      </points>
-
-      <group ref={ringsRef}>
-        <mesh rotation={[Math.PI / 3, 0.25, 0]}>
-          <torusGeometry args={[1.72, 0.005, 12, 96]} />
-          <meshBasicMaterial color="#3A3F5C" transparent opacity={0.3} />
-        </mesh>
-        <mesh rotation={[Math.PI / 2.6, -0.3, 0.15]}>
-          <torusGeometry args={[2.18, 0.008, 12, 96]} />
-          <meshBasicMaterial color="#F0674A" transparent opacity={0.34} />
-        </mesh>
-        <mesh rotation={[-Math.PI / 4, 0.45, 0.2]}>
-          <torusGeometry args={[2.68, 0.007, 12, 96]} />
-          <meshBasicMaterial color="#6C74A6" transparent opacity={0.26} />
-        </mesh>
-      </group>
-    </group>
-  );
+function buildRing(radius: number, segs: number) {
+  const verts = new Float32Array(segs * 3);
+  for (let i = 0; i < segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    verts[i * 3] = Math.cos(a) * radius;
+    verts[i * 3 + 1] = Math.sin(a) * radius;
+    verts[i * 3 + 2] = 0;
+  }
+  return verts;
 }
 
 export default function HeroSeedCanvas({
@@ -262,20 +229,187 @@ export default function HeroSeedCanvas({
   mouseRef: React.MutableRefObject<{ x: number; y: number }>;
   active?: boolean;
 }) {
-  return (
-    <Canvas
-      frameloop={active ? 'always' : 'never'}
-      dpr={[1, 1.5]}
-      camera={{ position: [0, 0, 6.2], fov: 45 }}
-      gl={{
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance',
-        toneMapping: THREE.ACESFilmicToneMapping,
-      }}
-      className="h-full w-full"
-    >
-      <LiquidCrystalSeed mouseRef={mouseRef} />
-    </Canvas>
-  );
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const activeRef = useRef(active);
+  activeRef.current = active;
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'high-performance' });
+    if (!gl) return;
+
+    const sphereProg = createProgram(gl, SPHERE_VS, SPHERE_FS);
+    const particleProg = createProgram(gl, PARTICLE_VS, PARTICLE_FS);
+    const ringProg = createProgram(gl, RING_VS, RING_FS);
+    if (!sphereProg || !particleProg || !ringProg) return;
+
+    const sphere = buildSphere(1.15, 44);
+    const sphereVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, sphereVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, sphere.vertices, gl.STATIC_DRAW);
+    const sphereIbo = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, sphereIbo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, sphere.indices, gl.STATIC_DRAW);
+
+    // Particles
+    const pCount = 96;
+    const pPos = new Float32Array(pCount * 3);
+    const pCol = new Float32Array(pCount * 3);
+    const palette = [
+      [0.941, 0.404, 0.29],
+      [0.227, 0.247, 0.361],
+      [0.424, 0.455, 0.651],
+    ];
+    for (let i = 0; i < pCount; i++) {
+      const t = i / pCount;
+      const angle = t * Math.PI * 12;
+      const radius = 1.8 + Math.sin(t * Math.PI * 3) * 1.15 + (i % 5) * 0.2;
+      pPos[i * 3] = Math.cos(angle) * radius;
+      pPos[i * 3 + 1] = (t - 0.5) * 3.8 + Math.cos(angle * 2) * 0.18;
+      pPos[i * 3 + 2] = Math.sin(angle) * radius * 0.6;
+      const c = palette[i % 5 === 0 ? 2 : i % 2 === 0 ? 0 : 1];
+      pCol[i * 3] = c[0];
+      pCol[i * 3 + 1] = c[1];
+      pCol[i * 3 + 2] = c[2];
+    }
+    const pPosVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, pPosVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, pPos, gl.STATIC_DRAW);
+    const pColVbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, pColVbo);
+    gl.bufferData(gl.ARRAY_BUFFER, pCol, gl.STATIC_DRAW);
+
+    // Rings
+    const ringSegs = 96;
+    const ringData = [
+      { verts: buildRing(1.72, ringSegs), rot: [Math.PI / 3, 0.25, 0], color: [0.227, 0.247, 0.361, 0.3] },
+      { verts: buildRing(2.18, ringSegs), rot: [Math.PI / 2.6, -0.3, 0.15], color: [0.941, 0.404, 0.29, 0.34] },
+      { verts: buildRing(2.68, ringSegs), rot: [-Math.PI / 4, 0.45, 0.2], color: [0.424, 0.455, 0.651, 0.26] },
+    ].map((r) => {
+      const vbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, r.verts, gl.STATIC_DRAW);
+      return { ...r, vbo };
+    });
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.DEPTH_TEST);
+
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let proj = perspectiveMatrix(45, 1, 0.1, 50);
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (!w || !h) return;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      proj = perspectiveMatrix(45, w / h, 0.1, 50);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let rafId = 0;
+    const start = performance.now();
+    let smoothMx = 0;
+    let smoothMy = 0;
+    let rotX = 0;
+
+    const render = (now: number) => {
+      rafId = requestAnimationFrame(render);
+      if (!activeRef.current) return;
+
+      const t = (now - start) * 0.001;
+      smoothMx += (mouseRef.current.x - smoothMx) * 0.06;
+      smoothMy += (mouseRef.current.y - smoothMy) * 0.06;
+      rotX += (mouseRef.current.y * 0.28 - rotX) * 0.04;
+
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      const groupX = 1.65;
+      const groupY = 0.04;
+      const camZ = -6.2;
+
+      // 1. Draw Sphere
+      gl.useProgram(sphereProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, sphereVbo);
+      const sPosLoc = gl.getAttribLocation(sphereProg, 'aPosition');
+      gl.enableVertexAttribArray(sPosLoc);
+      gl.vertexAttribPointer(sPosLoc, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, sphereIbo);
+
+      gl.uniformMatrix4fv(gl.getUniformLocation(sphereProg, 'uProj'), false, proj);
+      gl.uniformMatrix4fv(
+        gl.getUniformLocation(sphereProg, 'uModelView'),
+        false,
+        modelMatrix(groupX, groupY, camZ, rotX, t * 0.18, 0)
+      );
+      gl.uniform1f(gl.getUniformLocation(sphereProg, 'uTime'), t);
+      gl.uniform2f(gl.getUniformLocation(sphereProg, 'uMouse'), smoothMx, smoothMy);
+      gl.drawElements(gl.TRIANGLES, sphere.indices.length, gl.UNSIGNED_SHORT, 0);
+
+      // 2. Draw Rings
+      gl.useProgram(ringProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(ringProg, 'uProj'), false, proj);
+      const rPosLoc = gl.getAttribLocation(ringProg, 'aPosition');
+      for (const ring of ringData) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, ring.vbo);
+        gl.enableVertexAttribArray(rPosLoc);
+        gl.vertexAttribPointer(rPosLoc, 3, gl.FLOAT, false, 0, 0);
+        gl.uniformMatrix4fv(
+          gl.getUniformLocation(ringProg, 'uModelView'),
+          false,
+          modelMatrix(groupX + smoothMx * 0.25, groupY, camZ, ring.rot[0], ring.rot[1] + t * 0.07, ring.rot[2])
+        );
+        gl.uniform4fv(gl.getUniformLocation(ringProg, 'uColor'), ring.color);
+        gl.drawArrays(gl.LINE_LOOP, 0, ringSegs);
+      }
+
+      // 3. Draw Particles
+      gl.depthMask(false);
+      gl.useProgram(particleProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(particleProg, 'uProj'), false, proj);
+      gl.uniformMatrix4fv(
+        gl.getUniformLocation(particleProg, 'uModelView'),
+        false,
+        modelMatrix(groupX, groupY, camZ, 0, -t * 0.05, 0)
+      );
+      gl.uniform1f(gl.getUniformLocation(particleProg, 'uDpr'), dpr);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, pPosVbo);
+      const pPosLoc = gl.getAttribLocation(particleProg, 'aPosition');
+      gl.enableVertexAttribArray(pPosLoc);
+      gl.vertexAttribPointer(pPosLoc, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, pColVbo);
+      const pColLoc = gl.getAttribLocation(particleProg, 'aColor');
+      gl.enableVertexAttribArray(pColLoc);
+      gl.vertexAttribPointer(pColLoc, 3, gl.FLOAT, false, 0, 0);
+
+      gl.drawArrays(gl.POINTS, 0, pCount);
+      gl.depthMask(true);
+    };
+
+    rafId = requestAnimationFrame(render);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', resize);
+      gl.deleteBuffer(sphereVbo);
+      gl.deleteBuffer(sphereIbo);
+      gl.deleteBuffer(pPosVbo);
+      gl.deleteBuffer(pColVbo);
+      ringData.forEach((r) => gl.deleteBuffer(r.vbo));
+      gl.deleteProgram(sphereProg);
+      gl.deleteProgram(particleProg);
+      gl.deleteProgram(ringProg);
+    };
+  }, [mouseRef]);
+
+  return <canvas ref={canvasRef} className="h-full w-full" />;
 }

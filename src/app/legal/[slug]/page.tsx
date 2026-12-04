@@ -34,7 +34,7 @@ const LEGAL_DOCS: Record<
     ],
   },
   refund: {
-    title: '14-Day Harvest Refund Policy',
+    title: '14-Day Money-Back Refund Policy',
     updated: '2026-11-01',
     sections: [
       {
@@ -58,7 +58,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   if (!doc) return {};
   return buildPageMetadata({
     title: `${doc.title} — CoralQod`,
-    description: `${doc.title} for CoralQod Application Farm.`,
+    description: `${doc.title} for CoralQod Software Solutions.`,
     path: `/legal/${params.slug}`,
   });
 }
