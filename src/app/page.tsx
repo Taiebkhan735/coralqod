@@ -50,7 +50,7 @@ function CompanyLogo({ company }: { company: string }) {
 
 export default function HomePage() {
   const featured = CORAL_APPS.filter((a) => a.featured);
-  const flagship = featured[0];
+  const flagship = featured.find((a) => a.slug === 'labherkhata') ?? featured[0];
 
   return (
     <div className="relative">
@@ -126,15 +126,23 @@ export default function HomePage() {
           </div>
         </div>
 
+        {featured.length > 3 && (
+          <div className="mt-6 grid gap-6 md:grid-cols-1">
+            {featured.slice(3).map((extraApp, idx) => (
+              <AppCard key={extraApp.slug} app={extraApp} index={idx + 3} featuredLayout />
+            ))}
+          </div>
+        )}
+
         {flagship && (
           <div className="mt-14">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-widest text-muted">
-              <span>[ INTERACTIVE PRODUCT PREVIEW · {flagship.name.toUpperCase()} ]</span>
+              <span>[ INTERACTIVE PRODUCT PREVIEW · FLAGSHIP SHOWCASE ]</span>
               <Link href={`/apps/${flagship.slug}`} className="text-primary hover:underline">
-                Open Full App Details &rarr;
+                Open {flagship.name} Details &rarr;
               </Link>
             </div>
-            <DevicePreview app={flagship} />
+            <DevicePreview app={flagship} apps={featured} />
           </div>
         )}
       </section>

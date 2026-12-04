@@ -10,6 +10,7 @@ import { SplitText } from '@/components/motion/SplitText';
 
 const CATEGORIES: ('All' | AppCategory)[] = [
   'All',
+  'Retail & POS',
   'Productivity',
   'Automation',
   'Analytics',
@@ -92,7 +93,7 @@ export default function CatalogPage() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search cultivars (Seedline, webhooks, analytics)..."
+                placeholder="Search apps (LabherKhata, Seedline, POS, analytics)..."
                 aria-label="Search applications"
                 className="w-full rounded-full border border-border bg-bg/90 py-2.5 pl-11 pr-4 font-mono text-xs text-fg placeholder:text-muted focus:border-primary focus:outline-none"
               />

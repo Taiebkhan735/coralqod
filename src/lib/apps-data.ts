@@ -1,5 +1,5 @@
 export type Platform = 'macOS' | 'Windows' | 'Linux' | 'Web';
-export type AppCategory = 'Productivity' | 'Automation' | 'Analytics' | 'Design' | 'Developer Tools';
+export type AppCategory = 'Retail & POS' | 'Productivity' | 'Automation' | 'Analytics' | 'Design' | 'Developer Tools';
 
 export interface AppFeature {
   title: string;
@@ -483,6 +483,126 @@ export const CORAL_APPS: CoralApp[] = [
       { label: 'CPU Footprint', value: '0.2%', trend: 'Native Rust' },
     ],
   },
+  {
+    id: 'app_labherkhata',
+    slug: 'labherkhata',
+    name: 'LabherKhata',
+    tagline: 'Offline-first desktop POS, inventory, Baki credit ledger, and CRM built for retail shops.',
+    description:
+      'Process rapid barcode checkouts, manage batch-tracked stock & size/color variants, print thermal & A4 invoices in Bangla/English, track Baki dues, and sync over local Wi-Fi.',
+    longDescription:
+      'LabherKhata is a complete offline-first retail operating system powered by local SQLite WAL storage and AES-256 encrypted automatic backups. Engineered for fast retail counters, it combines instant barcode and variant matrix scanning, promo coupon campaigns, Bronze-to-Platinum loyalty tiers, FEFO/FIFO expiry batch control, supplier purchase ledgers, P&L reporting, and a local port-8550 LAN sync server for mobile devices.',
+    category: 'Retail & POS',
+    platforms: ['macOS', 'Windows'],
+    priceCents: 3900,
+    pricingModel: 'ONE_TIME',
+    featured: true,
+    popularityScore: 97,
+    rating: 4.9,
+    reviewCount: 64,
+    badge: 'Offline POS',
+    accentColor: '#358280',
+    secondaryColor: '#F0674A',
+    latestVersion: '2.5.0',
+    demoUrl: '/apps/labherkhata#interactive-preview',
+    growthStage: 'Harvested',
+    features: [
+      {
+        title: 'High-Speed POS & Thermal Printing',
+        description:
+          'Code-128 barcode & variant scanning, held carts, split payments, USB/LAN ESC/POS receipts, and bilingual Bangla/English A4 PDF invoices.',
+        icon: 'Zap',
+      },
+      {
+        title: 'Variants, Wholesale Tiers & Batch Control',
+        description:
+          'Size × Color matrix inventory, multi-unit wholesale pricing, production/expiry tracking, and automatic FEFO/FIFO stock deduction.',
+        icon: 'Layers',
+      },
+      {
+        title: 'Customer CRM, Baki Ledger & Loyalty',
+        description:
+          'Full customer due & credit limit tracking, installment repayments, promo coupon campaigns, and Bronze-to-Platinum loyalty point multipliers.',
+        icon: 'CreditCard',
+      },
+      {
+        title: 'LAN Multi-Device Sync & AES-256 Backups',
+        description:
+          'Local port-8550 Wi-Fi server with QR pairing for mobile monitors, Admin/Staff RBAC, audit logs, P&L reports, and encrypted backups.',
+        icon: 'ShieldCheck',
+      },
+    ],
+    requirements: {
+      os: 'macOS 13+ (Apple Silicon / Intel) or Windows 10/11',
+      memory: '4 GB RAM minimum (8 GB recommended)',
+      storage: '180 MB application bundle + local SQLite WAL database',
+      network: '100% offline-first; optional local Wi-Fi (port 8550) for LAN device sync',
+    },
+    changelog: [
+      {
+        version: '2.5.0',
+        date: '2026-11-29',
+        fileSizeMb: 146.0,
+        notes: [
+          'Added Promo Codes & Coupon Campaigns with percentage/fixed caps, expiry dates, and usage limits.',
+          'Added full Customer CRM Profiles, Bronze-to-Platinum Loyalty Tiers, and POS point redemptions.',
+          'Added Size/Color Product Variants matrix generator, per-variant SKU/barcode lookup, and stock sync.',
+          'Switched UI read paths to lock-free SQLite read sessions and pre-extracted Flutter client for instant macOS launch.',
+        ],
+      },
+      {
+        version: '2.4.0',
+        date: '2026-11-12',
+        fileSizeMb: 142.5,
+        notes: [
+          'Added FEFO/FIFO batch expiry enforcement, supplier credit returns, and bilingual 58mm/80mm PDF receipts.',
+          'Hardened AES-256 automated backups and QR-paired port-8550 LAN mobile companion sync.',
+        ],
+      },
+    ],
+    reviews: [
+      {
+        id: 'rev_lk_1',
+        author: 'Tariqul Islam',
+        role: 'Retail Store Owner, Dhaka',
+        rating: 5,
+        comment:
+          'LabherKhata runs smoothly even when internet drops completely. Our cashiers handle barcode billing, Baki dues, and Bangla thermal receipts in seconds.',
+        date: '2026-11-28',
+      },
+      {
+        id: 'rev_lk_2',
+        author: 'Nusrat Jahan',
+        role: 'Operations Manager, CraftBazar',
+        rating: 5,
+        comment:
+          'Size/color variant stock, supplier ledgers, and AES-256 backups on exit saved us hours every single week.',
+        date: '2026-11-22',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does LabherKhata work without an internet connection?',
+        answer:
+          'Yes. LabherKhata is 100% offline-first using a local SQLite database and offline Ed25519 license verification. Optional local Wi-Fi on port 8550 connects mobile devices without cloud dependency.',
+      },
+      {
+        question: 'Does it support thermal printers, barcodes, and Bangla receipts?',
+        answer:
+          'Yes. It prints Code-128 barcode labels (thermal roll & A4 sheets) and supports USB/LAN ESC/POS thermal receipts plus bilingual Bangla/English PDF invoices.',
+      },
+      {
+        question: 'How is store data backed up?',
+        answer:
+          'LabherKhata creates automated AES-256 encrypted backups on exit with one-click verified restore into an isolated recovery copy.',
+      },
+    ],
+    previewMetrics: [
+      { label: 'Catalog Speed', value: '< 50 ms', trend: 'SQLite WAL reads' },
+      { label: 'Retail Modules', value: '22+', trend: 'POS · CRM · P&L' },
+      { label: 'Offline Sync', value: 'Port 8550', trend: 'AES-256 backups' },
+    ],
+  },
 ];
 
 export const FARM_STAGES = [
@@ -525,7 +645,7 @@ export const FARM_STAGES = [
 ];
 
 export const FARM_STATS = [
-  { label: 'Focused Desktop & Web Apps', value: 5, suffix: '' },
+  { label: 'Focused Desktop & Web Apps', value: 6, suffix: '' },
   { label: 'Local Index Search Latency', value: 15, suffix: ' ms' },
   { label: 'Analytics Beacon Weight', value: 1.4, suffix: ' KB' },
   { label: 'Money-Back Guarantee', value: 14, suffix: ' Days' },
@@ -591,7 +711,7 @@ export const PRICING_TIERS = [
     cta: 'Buy All-Apps Pass',
     href: '/checkout?bundle=greenhouse',
     features: [
-      'All 5 CoralQod applications included',
+      'All 6 CoralQod applications included',
       'SproutFlow managed worker quota',
       'Canopy 500k monthly events included',
       'Early access to upcoming releases',

@@ -101,14 +101,61 @@ const APP_VIEWS: Record<
     ],
     statusText: 'Stripe & GitHub release monitor connected',
   },
+  labherkhata: {
+    tabs: ['POS Checkout', 'Baki & Loyalty', 'Batch & Variants'],
+    sidebarTitle: 'Retail Catalog (1,000 SKUs)',
+    sidebarItems: [
+      { title: 'Polo Shirt [White / L]', meta: '৳900 · Variant Stock: 14', active: true },
+      { title: 'Promo Code: EID20', meta: '20% off · Capped at ৳150' },
+      { title: 'CRM · Gold Tier (1.5x)', meta: '220 pts · Baki Due: ৳0' },
+    ],
+    command: 'labherkhata checkout --promo EID20 --redeem-pts 20 --printer escpos-80mm',
+    codeLines: [
+      'Invoice #INV-202612-0048 · Customer: Karim (Gold · 1.5x)',
+      'Items: Polo Shirt [White / L] × 2  |  Subtotal: ৳1,800.00',
+      'Promo (EID20): -৳150.00  |  Loyalty (20 pts): -৳40.00',
+      'Grand Total: ৳1,610.00  |  ESC/POS + AES-256 WAL synced',
+    ],
+    statusText: '100% Offline SQLite WAL · LAN API :8550 ready',
+  },
 };
 
-export function DevicePreview({ app }: { app: CoralApp }) {
-  const view = APP_VIEWS[app.slug] ?? APP_VIEWS.seedline;
+export function DevicePreview({ app, apps }: { app: CoralApp; apps?: CoralApp[] }) {
+  const [selectedSlug, setSelectedSlug] = useState(app.slug);
+  const currentApp = apps?.find((item) => item.slug === selectedSlug) ?? app;
+  const view = APP_VIEWS[currentApp.slug] ?? APP_VIEWS.seedline;
   const [activeTab, setActiveTab] = useState(0);
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-2 shadow-xl">
+      {apps && apps.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-border/80 bg-surface-2/40 px-4 py-2.5">
+          <span className="mr-1 font-mono text-[11px] uppercase tracking-widest text-muted">
+            Preview App:
+          </span>
+          {apps.map((item) => {
+            const isSel = item.slug === currentApp.slug;
+            return (
+              <button
+                key={item.slug}
+                type="button"
+                onClick={() => {
+                  setSelectedSlug(item.slug);
+                  setActiveTab(0);
+                }}
+                className={`rounded-full px-3 py-1 font-mono text-xs transition-colors ${
+                  isSel
+                    ? 'bg-primary font-semibold text-primary-fg'
+                    : 'border border-border bg-surface text-muted hover:text-fg'
+                }`}
+              >
+                {item.name}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {/* Window chrome */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2">
@@ -116,7 +163,7 @@ export function DevicePreview({ app }: { app: CoralApp }) {
           <span className="h-2.5 w-2.5 rounded-full bg-secondary/50" />
           <span className="h-2.5 w-2.5 rounded-full bg-border" />
           <span className="ml-2 font-display text-xs font-bold text-fg">
-            {app.name} Desktop
+            {currentApp.name} Desktop
           </span>
         </div>
 
@@ -137,7 +184,7 @@ export function DevicePreview({ app }: { app: CoralApp }) {
           ))}
         </div>
 
-        <span className="font-mono text-xs text-muted">v{app.latestVersion}</span>
+        <span className="font-mono text-xs text-muted">v{currentApp.latestVersion}</span>
       </div>
 
       {/* App workspace mockup */}
@@ -181,7 +228,7 @@ export function DevicePreview({ app }: { app: CoralApp }) {
               </span>
               <span className="inline-flex items-center gap-1 text-xs text-muted">
                 <GitBranch className="h-3.5 w-3.5" />
-                {app.category}
+                {currentApp.category}
               </span>
             </div>
 
@@ -199,7 +246,7 @@ export function DevicePreview({ app }: { app: CoralApp }) {
               <CheckCircle2 className="h-3.5 w-3.5 text-primary" />
               {view.statusText}
             </span>
-            <span>{app.platforms.join(' · ')}</span>
+            <span>{currentApp.platforms.join(' · ')}</span>
           </div>
         </div>
       </div>

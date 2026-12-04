@@ -28,6 +28,7 @@ export function Footer() {
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-fg/85">
                 <li><Link href="/apps" className="hover:text-primary">All Apps</Link></li>
+                <li><Link href="/apps/labherkhata" className="hover:text-primary">LabherKhata</Link></li>
                 <li><Link href="/apps/seedline" className="hover:text-primary">Seedline</Link></li>
                 <li><Link href="/apps/sproutflow" className="hover:text-primary">SproutFlow</Link></li>
                 <li><Link href="/apps/canopy" className="hover:text-primary">Canopy</Link></li>
