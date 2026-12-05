@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 const SPHERE_VS = `
+  precision mediump float;
   attribute vec3 aPosition;
   uniform mat4 uProj;
   uniform mat4 uModelView;
@@ -225,13 +226,17 @@ function buildRing(radius: number, segs: number) {
 export default function HeroSeedCanvas({
   mouseRef,
   active = true,
+  onReady,
 }: {
   mouseRef: React.MutableRefObject<{ x: number; y: number }>;
   active?: boolean;
+  onReady?: () => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeRef = useRef(active);
   activeRef.current = active;
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -312,8 +317,14 @@ export default function HeroSeedCanvas({
     };
     resize();
     window.addEventListener('resize', resize, { passive: true });
+    let ro: ResizeObserver | undefined;
+    if ('ResizeObserver' in window) {
+      ro = new ResizeObserver(resize);
+      ro.observe(canvas);
+    }
 
     let rafId = 0;
+    let signaledReady = false;
     const start = performance.now();
     let smoothMx = 0;
     let smoothMy = 0;
@@ -402,12 +413,18 @@ export default function HeroSeedCanvas({
 
       gl.drawArrays(gl.POINTS, 0, pCount);
       gl.depthMask(true);
+
+      if (!signaledReady) {
+        signaledReady = true;
+        onReadyRef.current?.();
+      }
     };
 
     rafId = requestAnimationFrame(render);
 
     return () => {
       cancelAnimationFrame(rafId);
+      ro?.disconnect();
       window.removeEventListener('resize', resize);
       gl.deleteBuffer(sphereVbo);
       gl.deleteBuffer(sphereIbo);

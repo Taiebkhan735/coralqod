@@ -14,6 +14,7 @@ export function HeroSeedScene() {
   const containerRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
   const [mountCanvas, setMountCanvas] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
   const [inView, setInView] = useState(true);
 
   useEffect(() => {
@@ -91,20 +92,44 @@ export function HeroSeedScene() {
           }}
         />
 
-        {/* Lightweight zero-JS visual orb fallback while WebGL is deferred or on narrow mobile */}
+        {/* Lightweight zero-JS animated visual orb + orbital rings while WebGL loads or on narrow mobile */}
         <div
-          className={`pointer-events-none absolute -right-16 top-1/2 h-60 w-60 -translate-y-1/2 rounded-full transition-opacity duration-500 sm:right-[10%] sm:h-[340px] sm:w-[340px] lg:right-[12%] lg:h-[400px] lg:w-[400px] ${
-            mountCanvas && !reduced ? 'sm:opacity-0' : 'opacity-85'
+          className={`pointer-events-none absolute -right-12 top-1/2 h-64 w-64 -translate-y-1/2 transition-opacity duration-500 sm:right-[9%] sm:h-[340px] sm:w-[340px] lg:right-[11%] lg:h-[400px] lg:w-[400px] ${
+            canvasReady && !reduced ? 'sm:opacity-0' : 'opacity-95'
           }`}
-          style={{
-            background:
-              'radial-gradient(circle at 35% 35%, rgba(240,103,74,0.85), rgba(58,63,92,0.75) 65%, transparent 72%)',
-          }}
-        />
+        >
+          <div
+            className="absolute inset-[14%] rounded-full shadow-[0_20px_70px_rgba(240,103,74,0.22)]"
+            style={{
+              background:
+                'radial-gradient(circle at 35% 35%, rgba(240,103,74,0.92), rgba(58,63,92,0.88) 62%, rgba(31,35,64,0.9) 100%)',
+            }}
+          />
+          <div
+            className="absolute inset-[4%]"
+            style={{ transform: 'rotateX(64deg) rotateY(14deg)' }}
+          >
+            <div className="h-full w-full rounded-full border border-[#F0674A]/25 border-t-[#F0674A]/80 animate-[spin_24s_linear_infinite]" />
+          </div>
+          <div
+            className="absolute inset-0"
+            style={{ transform: 'rotateX(58deg) rotateY(-22deg)' }}
+          >
+            <div className="h-full w-full rounded-full border border-[#3A3F5C]/25 border-b-[#F0674A]/65 animate-[spin_34s_linear_infinite_reverse]" />
+          </div>
+        </div>
 
         {!reduced && mountCanvas && (
-          <div className="absolute inset-0 hidden opacity-95 sm:block">
-            <HeroSeedCanvas mouseRef={mouseRef} active={inView} />
+          <div
+            className={`absolute inset-0 hidden transition-opacity duration-500 sm:block ${
+              canvasReady ? 'opacity-95' : 'opacity-0'
+            }`}
+          >
+            <HeroSeedCanvas
+              mouseRef={mouseRef}
+              active={inView}
+              onReady={() => setCanvasReady(true)}
+            />
           </div>
         )}
       </div>
