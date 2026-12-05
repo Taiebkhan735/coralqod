@@ -44,7 +44,7 @@ export function AppCard({
           </div>
         </div>
 
-        <Link href={`/apps/${app.slug}`} className="mt-6 block group/link">
+        <Link href={`/apps/${app.slug}`} prefetch={false} className="mt-6 block group/link">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3
               className={`font-display font-extrabold tracking-tight text-fg transition-colors group-hover/link:text-primary ${
@@ -109,6 +109,7 @@ export function AppCard({
 
             <Link
               href={`/apps/${app.slug}`}
+              prefetch={false}
               aria-label={`Inspect ${app.name}`}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface-2 text-fg transition-colors hover:border-primary hover:text-primary"
             >
