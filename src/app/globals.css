@@ -69,14 +69,14 @@
   --muted-rgb: 58 63 92;
   --border: rgba(31, 35, 64, 0.13);
 
-  --primary: #c43e23;
-  --primary-rgb: 196 62 35;
+  --primary: #b4341a;
+  --primary-rgb: 180 52 26;
   --primary-fg: #ffffff;
   --primary-fg-rgb: 255 255 255;
   --secondary: #3a3f5c;
   --secondary-rgb: 58 63 92;
-  --accent: #c43e23;
-  --accent-rgb: 196 62 35;
+  --accent: #b4341a;
+  --accent-rgb: 180 52 26;
 
   --glass-bg: rgba(255, 255, 255, 0.84);
   --glass-border: rgba(31, 35, 64, 0.12);

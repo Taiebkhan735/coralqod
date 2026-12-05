@@ -117,7 +117,7 @@ export function Navbar() {
               playTone(620, 0.07);
               openCart();
             }}
-            aria-label="Open cart"
+            aria-label={`Bag (${count} items)`}
             className="relative flex h-8 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-xs font-semibold text-fg transition-colors hover:border-primary/50 sm:h-9 sm:gap-2 sm:px-4"
           >
             <ShoppingBag className="h-3.5 w-3.5 text-primary" />

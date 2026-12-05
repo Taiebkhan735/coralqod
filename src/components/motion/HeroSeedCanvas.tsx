@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react';
 
 const SPHERE_VS = `
-  precision mediump float;
   attribute vec3 aPosition;
   uniform mat4 uProj;
   uniform mat4 uModelView;
@@ -13,6 +12,7 @@ const SPHERE_VS = `
   varying vec3 vWorldPos;
   varying vec3 vViewDir;
   varying float vWave;
+  varying float vTime;
 
   float disp(vec3 p, float t) {
     float n1 = sin(p.x * 2.1 + t * 0.9) * cos(p.y * 2.1 + t * 0.7) * sin(p.z * 2.0 + t * 0.6);
@@ -47,17 +47,18 @@ const SPHERE_VS = `
     vec4 mvPos = uModelView * vec4(p0, 1.0);
     vWorldPos = p0;
     vViewDir = normalize(-mvPos.xyz);
+    vTime = uTime;
     gl_Position = uProj * mvPos;
   }
 `;
 
 const SPHERE_FS = `
   precision mediump float;
-  uniform float uTime;
   varying vec3 vNormal;
   varying vec3 vWorldPos;
   varying vec3 vViewDir;
   varying float vWave;
+  varying float vTime;
 
   void main() {
     vec3 N = normalize(vNormal);
@@ -77,11 +78,11 @@ const SPHERE_FS = `
     vec3 navyGray = vec3(0.227, 0.247, 0.361);
     vec3 navySlate = vec3(0.38, 0.42, 0.62);
 
-    float blend = clamp(vWave * 3.2 + 0.5 + 0.15 * sin(vWorldPos.y * 1.8 + uTime * 0.5), 0.0, 1.0);
+    float blend = clamp(vWave * 3.2 + 0.5 + 0.15 * sin(vWorldPos.y * 1.8 + vTime * 0.5), 0.0, 1.0);
     vec3 coreColor = mix(navyGray, navySlate, smoothstep(0.15, 0.6, blend));
     coreColor = mix(coreColor, coral, smoothstep(0.45, 1.0, blend));
 
-    vec3 rimColor = mix(coral, warmCoral, 0.5 + 0.5 * sin(uTime * 0.6 + vWorldPos.y * 2.2 - vWorldPos.x));
+    vec3 rimColor = mix(coral, warmCoral, 0.5 + 0.5 * sin(vTime * 0.6 + vWorldPos.y * 2.2 - vWorldPos.x));
     vec3 shaded = coreColor * diffuse + vec3(spec);
     vec3 finalColor = mix(shaded, rimColor, fresnel * 0.8);
     float alpha = mix(0.84, 0.96, fresnel);
@@ -249,7 +250,7 @@ export default function HeroSeedCanvas({
     const ringProg = createProgram(gl, RING_VS, RING_FS);
     if (!sphereProg || !particleProg || !ringProg) return;
 
-    const sphere = buildSphere(1.15, 28);
+    const sphere = buildSphere(1.15, 36);
     const sphereVbo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, sphereVbo);
     gl.bufferData(gl.ARRAY_BUFFER, sphere.vertices, gl.STATIC_DRAW);
@@ -301,6 +302,8 @@ export default function HeroSeedCanvas({
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.cullFace(gl.BACK);
 
     let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     let proj = perspectiveMatrix(45, 1, 0.1, 50);
