@@ -193,6 +193,39 @@
   scrollbar-width: none;
 }
 
+/* Kinetic wordmark: rests at CQ and expands to CoralQod on hover/focus */
+.cq-brand .cq-anchor-c {
+  padding-right: 0.06em;
+  transition: padding-right 0.45s cubic-bezier(0.6, 0, 0.2, 1) 0.38s;
+}
+.cq-brand:hover .cq-anchor-c,
+.cq-brand:focus-visible .cq-anchor-c {
+  padding-right: 0;
+  transition: padding-right 0.38s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.cq-brand .cq-ext {
+  display: inline-block;
+  font-style: normal;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(0.45em);
+  transition:
+    transform 0.36s cubic-bezier(0.5, 0, 0.9, 0.4) calc(var(--n, 0) * 0.04s),
+    opacity 0.3s ease-in calc(var(--n, 0) * 0.04s),
+    max-width 0.44s cubic-bezier(0.6, 0, 0.2, 1) 0.34s;
+}
+.cq-brand:hover .cq-ext,
+.cq-brand:focus-visible .cq-ext {
+  max-width: 1.2em;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    max-width 0.42s cubic-bezier(0.6, 0, 0.2, 1),
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.16s + var(--n, 0) * 0.03s),
+    opacity 0.34s ease calc(0.16s + var(--n, 0) * 0.03s);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

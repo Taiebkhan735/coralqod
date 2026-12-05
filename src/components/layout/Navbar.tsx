@@ -75,9 +75,13 @@ export function Navbar() {
         <Link
           href="/"
           onMouseEnter={() => playTone(560, 0.06)}
-          className="group flex items-center gap-3"
+          className="cq-brand group flex items-center gap-3"
         >
-          <CoralqodLogo markClassName="h-7 w-auto transition-transform group-hover:scale-105" textClassName="text-lg" />
+          <CoralqodLogo
+            markClassName="h-7 w-auto transition-transform group-hover:scale-105"
+            textClassName="text-lg"
+            expandOnHover
+          />
           <span className="hidden whitespace-nowrap font-mono text-xs tracking-wider text-muted lg:inline">
             / SOFTWARE SOLUTIONS
           </span>

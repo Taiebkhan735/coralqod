@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 export function CoralqodMark({ className = 'h-8 w-auto' }: { className?: string }) {
   return (
     <svg
@@ -55,20 +57,43 @@ export function CoralqodLogo({
   markClassName = 'h-7 w-auto',
   textClassName = 'text-lg',
   layout = 'horizontal',
+  expandOnHover = false,
 }: {
   showSubtitle?: boolean;
   markClassName?: string;
   textClassName?: string;
   layout?: 'horizontal' | 'stacked';
+  expandOnHover?: boolean;
 }) {
+  const wordmark = expandOnHover ? (
+    <>
+      <span className="sr-only">CoralQod</span>
+      <span
+        aria-hidden="true"
+        className={`inline-flex whitespace-nowrap font-display font-extrabold leading-[1.15] tracking-normal text-fg ${textClassName}`}
+      >
+        <i className="cq-anchor-c not-italic text-primary">C</i>
+        <i className="cq-ext" style={{ '--n': 0 } as CSSProperties}>o</i>
+        <i className="cq-ext" style={{ '--n': 1 } as CSSProperties}>r</i>
+        <i className="cq-ext" style={{ '--n': 2 } as CSSProperties}>a</i>
+        <i className="cq-ext" style={{ '--n': 3 } as CSSProperties}>l</i>
+        <i className="not-italic text-primary">Q</i>
+        <i className="cq-ext" style={{ '--n': 4 } as CSSProperties}>o</i>
+        <i className="cq-ext" style={{ '--n': 5 } as CSSProperties}>d</i>
+      </span>
+    </>
+  ) : (
+    <span className={`font-display font-extrabold tracking-tight text-fg ${textClassName}`}>
+      CoralQod
+    </span>
+  );
+
   if (layout === 'stacked') {
     return (
       <span className="inline-flex flex-col items-start gap-2">
         <CoralqodMark className={markClassName} />
         <span className="flex flex-col leading-none">
-          <span className={`font-display font-extrabold tracking-tight text-fg ${textClassName}`}>
-            CoralQod
-          </span>
+          {wordmark}
           {showSubtitle && (
             <span className="mt-1.5 font-mono text-xs tracking-[0.22em] text-muted">
               SOFTWARE SOLUTIONS
@@ -83,9 +108,7 @@ export function CoralqodLogo({
     <span className="inline-flex items-center gap-2.5">
       <CoralqodMark className={markClassName} />
       <span className="flex flex-col leading-none">
-        <span className={`font-display font-extrabold tracking-tight text-fg ${textClassName}`}>
-          CoralQod
-        </span>
+        {wordmark}
         {showSubtitle && (
           <span className="mt-0.5 font-mono text-xs tracking-[0.2em] text-muted">
             SOFTWARE SOLUTIONS
