@@ -53,9 +53,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-theme="dark"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-bg text-fg antialiased selection:bg-primary selection:text-primary-fg">
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var s=localStorage.getItem('coralqod-theme'),p=s||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');if(p!=='dark')document.documentElement.setAttribute('data-theme',p);}catch(e){}",
+          }}
+        />
         <GoogleTagManager gtmId="GTM-T96KX5MS" />
         <script
           type="application/ld+json"

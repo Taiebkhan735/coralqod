@@ -21,8 +21,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const saved = window.localStorage.getItem('coralqod-theme') as Theme | null;
     const preferred =
       saved ?? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    setTheme(preferred);
-    document.documentElement.setAttribute('data-theme', preferred);
+    if (document.documentElement.getAttribute('data-theme') !== preferred) {
+      document.documentElement.setAttribute('data-theme', preferred);
+    }
+    setTheme((prev) => (prev === preferred ? prev : preferred));
   }, []);
 
   const toggleTheme = () => {
