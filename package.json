@@ -12,7 +12,7 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "cf:build": "prisma generate && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion",
+    "cf:build": "prisma generate && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion && node -e \"const fs=require('fs');const id=fs.readFileSync('.open-next/assets/BUILD_ID','utf8').trim();fs.writeFileSync('.open-next/build-id.js','export const BUILD_ID = '+JSON.stringify(id)+';\\n');\"",
     "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
     "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"
   },
