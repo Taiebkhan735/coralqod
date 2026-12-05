@@ -200,7 +200,7 @@
 }
 .cq-brand:hover .cq-mark-q,
 .cq-brand:focus-visible .cq-mark-q {
-  margin-left: 0.14em;
+  margin-left: 0.06em;
   transition: margin-left 0.4s cubic-bezier(0.6, 0, 0.2, 1);
 }
 .cq-brand .cq-part-oral {
@@ -209,7 +209,7 @@
 }
 .cq-brand:hover .cq-part-oral,
 .cq-brand:focus-visible .cq-part-oral {
-  margin-left: 0.04em;
+  margin-left: -0.02em;
   transition: margin-left 0.4s cubic-bezier(0.6, 0, 0.2, 1);
 }
 .cq-brand .cq-part-od {
@@ -218,7 +218,7 @@
 }
 .cq-brand:hover .cq-part-od,
 .cq-brand:focus-visible .cq-part-od {
-  margin-left: -0.04em;
+  margin-left: -0.14em;
   transition: margin-left 0.4s cubic-bezier(0.6, 0, 0.2, 1);
 }
 .cq-brand .cq-ext {
