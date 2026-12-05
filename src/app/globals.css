@@ -193,15 +193,33 @@
   scrollbar-width: none;
 }
 
-/* Kinetic wordmark: rests at CQ and expands to CoralQod on hover/focus */
-.cq-brand .cq-anchor-c {
-  padding-right: 0.06em;
-  transition: padding-right 0.45s cubic-bezier(0.6, 0, 0.2, 1) 0.38s;
+/* Kinetic split-mark: rests as interlocked CQ SVG logo and splits open to spell [C]oral[Q]od on hover */
+.cq-brand .cq-mark-q {
+  margin-left: calc(var(--cq-mark-h, 1.75rem) * -0.2593);
+  transition: margin-left 0.44s cubic-bezier(0.6, 0, 0.2, 1) 0.34s;
 }
-.cq-brand:hover .cq-anchor-c,
-.cq-brand:focus-visible .cq-anchor-c {
-  padding-right: 0;
-  transition: padding-right 0.38s cubic-bezier(0.6, 0, 0.2, 1);
+.cq-brand:hover .cq-mark-q,
+.cq-brand:focus-visible .cq-mark-q {
+  margin-left: 0.14em;
+  transition: margin-left 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.cq-brand .cq-part-oral {
+  margin-left: 0;
+  transition: margin-left 0.44s cubic-bezier(0.6, 0, 0.2, 1) 0.34s;
+}
+.cq-brand:hover .cq-part-oral,
+.cq-brand:focus-visible .cq-part-oral {
+  margin-left: 0.04em;
+  transition: margin-left 0.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.cq-brand .cq-part-od {
+  margin-left: 0;
+  transition: margin-left 0.44s cubic-bezier(0.6, 0, 0.2, 1) 0.34s;
+}
+.cq-brand:hover .cq-part-od,
+.cq-brand:focus-visible .cq-part-od {
+  margin-left: -0.04em;
+  transition: margin-left 0.4s cubic-bezier(0.6, 0, 0.2, 1);
 }
 .cq-brand .cq-ext {
   display: inline-block;
