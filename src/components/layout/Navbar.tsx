@@ -342,14 +342,13 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Floating Flagship Release Pill (bottom-right in Hero, glides to top-right on scroll) */}
+      {/* Floating Flagship Release Pill (bottom-right in Hero, glides to top-right on scroll via compositor transform to avoid CLS) */}
       <Link
         href="/apps/labherkhata"
         prefetch={false}
-        style={{
-          top: isHome && !scrolled ? 'calc(100vh - 88px)' : '16px',
-        }}
-        className="traced-frosted fixed right-6 z-40 hidden items-center gap-3.5 rounded-2xl p-2 pl-2.5 pr-2 text-[#1F2340] transition-[top] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] lg:flex xl:right-8"
+        className={`traced-frosted fixed right-6 top-4 z-40 hidden items-center gap-3.5 rounded-2xl p-2 pl-2.5 pr-2 text-[#1F2340] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.01] lg:flex xl:right-8 ${
+          isHome && !scrolled ? 'translate-y-[calc(100vh-104px)]' : 'translate-y-0'
+        }`}
       >
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#1F2340] shadow-inner">
           <CoralqodMark className="h-5 w-auto" />
