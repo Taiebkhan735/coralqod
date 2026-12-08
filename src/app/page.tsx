@@ -1,9 +1,23 @@
+import dynamic from 'next/dynamic';
 import { TracedHero } from '@/components/sections/TracedHero';
-import { WhyRevealSection } from '@/components/sections/WhyRevealSection';
-import { DifferenceCarousel } from '@/components/sections/DifferenceCarousel';
-import { TracedWorkflowSection } from '@/components/sections/TracedWorkflowSection';
 import { CraftSection } from '@/components/sections/CraftSection';
-import { NewsletterBox } from '@/components/sections/NewsletterBox';
+
+const WhyRevealSection = dynamic(
+  () => import('@/components/sections/WhyRevealSection').then((m) => m.WhyRevealSection),
+  { ssr: true }
+);
+const DifferenceCarousel = dynamic(
+  () => import('@/components/sections/DifferenceCarousel').then((m) => m.DifferenceCarousel),
+  { ssr: true }
+);
+const TracedWorkflowSection = dynamic(
+  () => import('@/components/sections/TracedWorkflowSection').then((m) => m.TracedWorkflowSection),
+  { ssr: true }
+);
+const NewsletterBox = dynamic(
+  () => import('@/components/sections/NewsletterBox').then((m) => m.NewsletterBox),
+  { ssr: true }
+);
 
 export default function HomePage() {
   return (

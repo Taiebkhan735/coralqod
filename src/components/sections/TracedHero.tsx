@@ -1,15 +1,7 @@
-'use client';
-
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { HeroSeedScene } from '@/components/motion/HeroSeedScene';
-
-const TIMELINE_TAGS = [
-  'LOCAL-FIRST ENGINE',
-  'OFFLINE LICENSE KEYS',
-  'SUB-15MS INDEXING',
-];
+import { TimelinePillTicker } from '@/components/sections/TimelinePillTicker';
 
 const SPECS = [
   'Local-first desktop tools',
@@ -19,15 +11,6 @@ const SPECS = [
 ];
 
 export function TracedHero() {
-  const [tagIndex, setTagIndex] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setTagIndex((prev) => (prev + 1) % TIMELINE_TAGS.length);
-    }, 3200);
-    return () => clearInterval(id);
-  }, []);
-
   return (
     <section className="relative flex min-h-[86vh] flex-col justify-between overflow-hidden bg-[#1B1F38] text-white sm:min-h-screen">
       {/* Split 50/50 Atmospheric Backdrop */}
@@ -61,10 +44,7 @@ export function TracedHero() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/25"
           />
-          <div className="traced-pill-white relative z-10">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#F0674A]" aria-hidden="true" />
-            <span>{TIMELINE_TAGS[tagIndex]}</span>
-          </div>
+          <TimelinePillTicker />
 
           <div className="relative z-10 hidden items-center gap-10 md:flex" aria-hidden="true">
             <span className="h-1 w-10 rounded-full bg-white/80" />

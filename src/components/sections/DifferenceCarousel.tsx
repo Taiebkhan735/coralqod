@@ -25,7 +25,7 @@ export function DifferenceCarousel() {
     <section
       id="featured-apps"
       aria-labelledby="difference-heading"
-      className="overflow-hidden py-20 text-[#1F2340] sm:py-28"
+      className="overflow-hidden py-20 text-[#1F2340] sm:py-28 [content-visibility:auto] [contain-intrinsic-size:auto_920px]"
       style={{
         background: 'linear-gradient(180deg, #F7F5F2 0%, #F4E6E0 100%)',
       }}

@@ -42,7 +42,7 @@ export function WhyRevealSection() {
     <section
       ref={sectionRef}
       aria-labelledby="why-coralqod-heading"
-      className="traced-mesh-dark relative overflow-hidden py-24 text-white sm:py-36"
+      className="traced-mesh-dark relative overflow-hidden py-24 text-white sm:py-36 [content-visibility:auto] [contain-intrinsic-size:auto_620px]"
     >
       <div className="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
