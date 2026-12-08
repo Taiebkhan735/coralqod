@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter, JetBrains_Mono, Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
 import { MotionProvider } from '@/components/providers/MotionProvider';
@@ -41,6 +41,14 @@ const jetbrainsMono = JetBrains_Mono({
   preload: false,
 });
 
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  variable: '--font-editorial',
+  display: 'swap',
+  preload: false,
+});
+
 export const metadata: Metadata = buildPageMetadata({
   title: 'CoralQod — Software Solutions & Direct Software Studio',
   description:
@@ -52,15 +60,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`}
     >
       <body className="min-h-screen bg-bg text-fg antialiased selection:bg-primary selection:text-primary-fg">
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var s=localStorage.getItem('coralqod-theme'),p=s||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');if(p!=='dark')document.documentElement.setAttribute('data-theme',p);}catch(e){}",
+              "try{var s=localStorage.getItem('coralqod-theme');if(s==='dark'||s==='light')document.documentElement.setAttribute('data-theme',s);}catch(e){}",
           }}
         />
         <GoogleTagManager gtmId="GTM-T96KX5MS" />
@@ -75,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <CustomCursor />
                 <div className="relative flex min-h-screen flex-col">
                   <Navbar />
-                  <main className="min-w-0 flex-1 overflow-x-clip [&>div>section:nth-of-type(n+2)]:[content-visibility:auto] [&>div>section:nth-of-type(n+2)]:[contain-intrinsic-size:auto_600px]">
+                  <main className="min-w-0 flex-1 overflow-x-clip">
                     <PageTransition>{children}</PageTransition>
                   </main>
                   <Footer />

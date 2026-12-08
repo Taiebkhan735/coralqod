@@ -10,17 +10,16 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
     const saved = window.localStorage.getItem('coralqod-theme') as Theme | null;
-    const preferred =
-      saved ?? (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    const preferred: Theme = saved === 'dark' ? 'dark' : 'light';
     if (document.documentElement.getAttribute('data-theme') !== preferred) {
       document.documentElement.setAttribute('data-theme', preferred);
     }

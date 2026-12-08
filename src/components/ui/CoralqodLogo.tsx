@@ -118,12 +118,14 @@ export function CoralqodLogo({
   showSubtitle = false,
   markClassName = 'h-7 w-auto',
   textClassName = 'text-lg',
+  wordClassName = 'text-fg',
   layout = 'horizontal',
   expandOnHover = false,
 }: {
   showSubtitle?: boolean;
   markClassName?: string;
   textClassName?: string;
+  wordClassName?: string;
   layout?: 'horizontal' | 'stacked';
   expandOnHover?: boolean;
 }) {
@@ -133,18 +135,18 @@ export function CoralqodLogo({
         <span className="sr-only">CoralQod</span>
         <span
           aria-hidden="true"
-          className={`inline-flex items-end whitespace-nowrap font-display font-extrabold leading-none tracking-tight text-fg ${textClassName}`}
-          style={{ '--cq-mark-h': '1.75rem' } as CSSProperties}
+          className={`inline-flex items-end whitespace-nowrap font-display font-extrabold leading-none tracking-tight ${wordClassName} ${textClassName}`}
+          style={{ '--cq-mark-h': '1.65rem' } as CSSProperties}
         >
           <CoralqodCMark className="h-[var(--cq-mark-h)] w-auto shrink-0" />
-          <span className="cq-part-oral inline-flex items-baseline pb-[0.26rem] text-[1.28rem] leading-none">
+          <span className="cq-part-oral inline-flex items-baseline pb-[0.24rem] text-[1.22rem] leading-none">
             <i className="cq-ext" style={{ '--n': 0 } as CSSProperties}>o</i>
             <i className="cq-ext" style={{ '--n': 1 } as CSSProperties}>r</i>
             <i className="cq-ext" style={{ '--n': 2 } as CSSProperties}>a</i>
             <i className="cq-ext" style={{ '--n': 3 } as CSSProperties}>l</i>
           </span>
           <CoralqodQMark className="cq-mark-q h-[var(--cq-mark-h)] w-auto shrink-0" />
-          <span className="cq-part-od inline-flex items-baseline pb-[0.26rem] text-[1.28rem] leading-none">
+          <span className="cq-part-od inline-flex items-baseline pb-[0.24rem] text-[1.22rem] leading-none">
             <i className="cq-ext" style={{ '--n': 4 } as CSSProperties}>o</i>
             <i className="cq-ext" style={{ '--n': 5 } as CSSProperties}>d</i>
           </span>
@@ -154,7 +156,7 @@ export function CoralqodLogo({
   }
 
   const wordmark = (
-    <span className={`font-display font-extrabold tracking-tight text-fg ${textClassName}`}>
+    <span className={`font-display font-extrabold tracking-tight ${wordClassName} ${textClassName}`}>
       CoralQod
     </span>
   );
