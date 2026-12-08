@@ -10,21 +10,6 @@ const SPECS = [
   '14-day money-back guarantee',
 ];
 
-const TIMELINE_BARS = [
-  { w: 128, mr: 24 },
-  { w: 40, mr: 148 },
-  { w: 60, mr: 76 },
-  { w: 126, mr: 26 },
-  { w: 104, mr: 196 },
-  { w: 128, mr: 28 },
-  { w: 64, mr: 82 },
-  { w: 96, mr: 44 },
-  { w: 48, mr: 132 },
-  { w: 118, mr: 32 },
-  { w: 72, mr: 96 },
-  { w: 140, mr: 56 },
-];
-
 export function TracedHero() {
   return (
     <section className="relative flex min-h-[86vh] flex-col justify-between overflow-hidden bg-[#1B1F38] text-white sm:min-h-screen">
@@ -53,31 +38,7 @@ export function TracedHero() {
       <div className="h-24 sm:h-28" aria-hidden="true" />
 
       {/* Cross-Panel Full-Width Continuous Sliding Timeline Track */}
-      <div className="relative z-10 w-full py-4">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-1/2 flex h-8 -translate-y-1/2 items-center overflow-hidden"
-        >
-          <span className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/30" />
-          <div className="ptl-ticker flex w-max items-center will-change-transform">
-            {[0, 1].map((dup) => (
-              <div key={dup} className="flex w-max items-center">
-                {TIMELINE_BARS.map((bar, idx) => (
-                  <span
-                    key={`${dup}-${idx}`}
-                    className="block h-[7px] shrink-0 rounded-full bg-white/90"
-                    style={{ width: `${bar.w}px`, marginRight: `${bar.mr}px` }}
-                  />
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="relative z-10 mx-auto flex w-full max-w-[1680px] items-center px-4 sm:px-6 lg:px-8">
-          <TimelinePillTicker />
-        </div>
-      </div>
+      <TimelinePillTicker />
 
       {/* Split Hero Editorial Headline & CTA */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 items-center px-4 py-10 sm:px-6 lg:px-8">
