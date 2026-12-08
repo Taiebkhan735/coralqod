@@ -74,7 +74,7 @@ export function WhyRevealSection() {
                   className={`font-editorial text-2xl font-normal leading-[1.3] tracking-tight transition-[opacity,filter] duration-700 sm:text-4xl lg:text-[2.55rem] ${
                     revealed
                       ? 'text-white opacity-100 blur-0'
-                      : 'text-white/60 opacity-40 blur-[2px]'
+                      : 'text-white opacity-65 blur-[2px]'
                   }`}
                 >
                   {line}

@@ -73,10 +73,8 @@ export function DifferenceCarousel() {
                   <div
                     key={app.slug}
                     onClick={() => setActiveIdx(idx)}
-                    className={`w-[88vw] max-w-[430px] shrink-0 cursor-pointer space-y-3 transition-[filter,opacity,transform] duration-500 ${
-                      isActive
-                        ? 'opacity-100 blur-0'
-                        : 'opacity-80 lg:scale-[0.985] lg:opacity-70 lg:blur-[3.5px]'
+                    className={`w-[88vw] max-w-[430px] shrink-0 cursor-pointer space-y-3 transition-[filter,transform] duration-500 ${
+                      isActive ? 'blur-0' : 'lg:scale-[0.985] lg:blur-[3.5px]'
                     }`}
                   >
                     {/* Top Visual + Headline Card */}
@@ -97,7 +95,7 @@ export function DifferenceCarousel() {
                             />
                             {app.category}
                           </span>
-                          <span className="font-mono text-xs text-white/80">
+                          <span className="font-mono text-xs text-white/90">
                             v{app.latestVersion}
                           </span>
                         </div>
@@ -109,7 +107,7 @@ export function DifferenceCarousel() {
                                 key={m.label}
                                 className="rounded-xl border border-white/10 bg-white/5 p-2.5"
                               >
-                                <p className="truncate font-mono text-[10px] uppercase tracking-wider text-white/70">
+                                <p className="truncate font-mono text-[10px] uppercase tracking-wider text-white/85">
                                   {m.label}
                                 </p>
                                 <p className="mt-1 truncate font-display text-sm font-bold text-white">
@@ -118,7 +116,7 @@ export function DifferenceCarousel() {
                               </div>
                             ))}
                           </div>
-                          <div className="flex items-center justify-between text-xs text-white/75">
+                          <div className="flex items-center justify-between text-xs text-white/90">
                             <span>{app.platforms.join(' · ')}</span>
                             <span className="font-mono">{app.rating.toFixed(1)} ★</span>
                           </div>
